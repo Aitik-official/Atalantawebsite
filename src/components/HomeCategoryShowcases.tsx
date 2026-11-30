@@ -427,12 +427,9 @@ export default function HomeCategoryShowcases() {
             <div className="flex flex-wrap gap-2 mb-8 pb-4 border-b border-stone-200/80">
               {[
                 { name: "ALL INSTITUTIONAL", key: "all" },
-                { name: "STUDENT BENCHES", key: "student-benches" },
                 { name: "COMPUTER TABLE", key: "computer-table" },
-                { name: "STUDENT DESK", key: "student-desk" },
                 { name: "OFFICE DESK", key: "office-desk" },
                 { name: "VISITOR CHAIR", key: "visitor-chair" },
-                { name: "STORAGE", key: "storage" },
                 { name: "HOSTEL BEDS", key: "hostel-beds" },
               ].map((pill) => (
                 <button

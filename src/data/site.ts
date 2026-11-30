@@ -3,6 +3,8 @@ import atlantaProducts from "./atlanta-furniture.json";
 export type ProductColor = {
   name: string;
   hex: string;
+  /** Optional second colour, used for two-tone combinations such as "RED / BLUE". */
+  hex2?: string;
   image?: string;
 };
 
@@ -112,7 +114,10 @@ export const navCategories: NavCategory[] = [
       { name: "PLASTIC CHAIRS", slug: "plastic-chairs", filterKey: "Plastic Chairs", href: "/plastic-furniture/plastic-chairs", count: 14, desc: "High-grade molded armless & arm-rest virgin polypropylene chairs." },
       { name: "DINING TABLES", slug: "dining-tables", filterKey: "Dining Tables", href: "/plastic-furniture/dining-tables", count: 4, desc: "Heavy-duty 4-seater & 6-seater banquet and cafeteria polymer tables." },
       { name: "STOOLS", slug: "stools", filterKey: "Stools", href: "/plastic-furniture/stools", count: 3, desc: "Rhino step stools, Deo round stools, and Duke utility stools." },
-      { name: "PARTY HALLS", slug: "party-halls", filterKey: "Party Halls", href: "/plastic-furniture/party-halls", count: 3, desc: "Stackable banquet seating, lawn and event venue polymer series." },
+      { name: "PARTY HALLS", slug: "party-halls", filterKey: "Party Halls", href: "/plastic-furniture/party-halls", count: 6, desc: "Stackable banquet seating, lawn and event venue polymer series." },
+      { name: "CABINETS", slug: "cabinets", filterKey: "Cabinets", href: "/plastic-furniture/cabinets", count: 5, desc: "Plastic cabinets in 2, 3, 4, 5 and 6 feet sizes with multiple colour combinations." },
+      { name: "SHOE RACKS", slug: "shoe-racks", filterKey: "Shoe Racks", href: "/plastic-furniture/shoe-racks", count: 1, desc: "Plastic shoe racks available in multiple colour combinations." },
+      { name: "OTHERS", slug: "others", filterKey: "Others", href: "/plastic-furniture/others", count: 4, desc: "CT Teatime table, baby chair, bath stool and baby desk." },
     ],
   },
   {
@@ -122,11 +127,11 @@ export const navCategories: NavCategory[] = [
     href: "/office-furniture",
     categoryKey: "Office Furniture",
     subcategories: [
-      { name: "WARD ROBES", slug: "wardrobes", filterKey: "Wardrobes", href: "/office-furniture/wardrobes", count: 3, desc: "Executive CRCA steel lockers, almirahs, and file storage cupboards." },
+      { name: "WARDROBES & STORAGE", slug: "wardrobes", filterKey: "Wardrobes & Storage", href: "/office-furniture/wardrobes", count: 9, desc: "Executive CRCA steel wardrobes and almirahs, personal lockers (12/15/18 doors), library, pigeon-hole and file storage cupboards." },
       { name: "DIRECTOR CHAIR", slug: "director-chair", filterKey: "Director Chairs", href: "/office-furniture/director-chair", count: 4, desc: "Luxury high-back ergonomic leatherette & mesh director thrones." },
       { name: "EXECUTIVE CHAIRS", slug: "executive-chairs", filterKey: "Executive Chairs", href: "/office-furniture/executive-chairs", count: 3, desc: "Synchro-tilt mid-back breathable mesh ergonomic task chairs." },
       { name: "VISITOR CHAIRS", slug: "visitor-chairs", filterKey: "Visitor Chairs", href: "/office-furniture/visitor-chairs", count: 3, desc: "Heavy-gauge cantilever and 4-leg guest conference chairs." },
-      { name: "STUDENT DEST", slug: "student-desk", filterKey: "Student Desks", href: "/office-furniture/student-desk", count: 1, desc: "Ergonomic study desks with integrated book baskets." },
+      { name: "STUDENT DESKS & BENCHES", slug: "student-desk", filterKey: "Student Desks & Benches", href: "/office-furniture/student-desk", count: 9, desc: "Dual student benches, single and dual student desks, and ergonomic study desks." },
     ],
   },
   {
@@ -136,12 +141,9 @@ export const navCategories: NavCategory[] = [
     href: "/office-institutional",
     categoryKey: "Institutional Furniture",
     subcategories: [
-      { name: "STUDENT BENCHES", slug: "student-benches", filterKey: "Student Benches", href: "/office-institutional/student-benches", count: 3, desc: "Heavy-duty dual-seater CRCA powder-coated school classroom benches." },
       { name: "COMPUTER TABLE", slug: "computer-table", filterKey: "Computer Tables", href: "/office-institutional/computer-table", count: 3, desc: "IT lab workstations with keyboard trays and CPU storage compartments." },
-      { name: "STUDENT DESK", slug: "student-desk", filterKey: "Student Desks", href: "/office-institutional/student-desk", count: 5, desc: "Single and dual student desks with durable post-formed tops." },
       { name: "OFFICE DESK", slug: "office-desk", filterKey: "Office Desks", href: "/office-institutional/office-desk", count: 6, desc: "Italia, Glare, Impression, and Swiss corporate executive desks." },
       { name: "VISITOR CHAIR", slug: "visitor-chair", filterKey: "Institutional Visitor Chairs", href: "/office-institutional/visitor-chair", count: 11, desc: "Conference and airport-style multi-seater waiting area tandem chairs." },
-      { name: "STORAGE", slug: "storage", filterKey: "Lockers & Storage Units", href: "/office-institutional/storage", count: 6, desc: "Personal lockers (12/15/18 doors), library and pigeon-hole cupboards." },
       { name: "HOSTEL BEDS", slug: "hostel-beds", filterKey: "Hostel Beds", href: "/office-institutional/hostel-beds", count: 4, desc: "Heavy steel single and bunk dual-deck hostel beds with safety rails." },
     ],
   },
@@ -169,6 +171,9 @@ export const navItems: NavItem[] = [
       { label: "DINING TABLES", href: "/plastic-furniture/dining-tables", slug: "dining-tables" },
       { label: "STOOLS", href: "/plastic-furniture/stools", slug: "stools" },
       { label: "PARTY HALLS", href: "/plastic-furniture/party-halls", slug: "party-halls" },
+      { label: "CABINETS", href: "/plastic-furniture/cabinets", slug: "cabinets" },
+      { label: "SHOE RACKS", href: "/plastic-furniture/shoe-racks", slug: "shoe-racks" },
+      { label: "OTHERS", href: "/plastic-furniture/others", slug: "others" },
     ],
   },
   {
@@ -177,11 +182,11 @@ export const navItems: NavItem[] = [
     slug: "office-furniture",
     categoryKey: "Office Furniture",
     children: [
-      { label: "WARD ROBES", href: "/office-furniture/wardrobes", slug: "wardrobes" },
+      { label: "WARDROBES & STORAGE", href: "/office-furniture/wardrobes", slug: "wardrobes" },
       { label: "DIRECTOR CHAIR", href: "/office-furniture/director-chair", slug: "director-chair" },
       { label: "EXECUTIVE CHAIRS", href: "/office-furniture/executive-chairs", slug: "executive-chairs" },
       { label: "VISITOR CHAIRS", href: "/office-furniture/visitor-chairs", slug: "visitor-chairs" },
-      { label: "STUDENT DEST", href: "/office-furniture/student-desk", slug: "student-desk" },
+      { label: "STUDENT DESKS & BENCHES", href: "/office-furniture/student-desk", slug: "student-desk" },
     ],
   },
   {
@@ -190,12 +195,9 @@ export const navItems: NavItem[] = [
     slug: "office-institutional",
     categoryKey: "Institutional Furniture",
     children: [
-      { label: "STUDENT BENCHES", href: "/office-institutional/student-benches", slug: "student-benches" },
       { label: "COMPUTER TABLE", href: "/office-institutional/computer-table", slug: "computer-table" },
-      { label: "STUDENT DESK", href: "/office-institutional/student-desk", slug: "student-desk" },
       { label: "OFFICE DESK", href: "/office-institutional/office-desk", slug: "office-desk" },
       { label: "VISITOR CHAIR", href: "/office-institutional/visitor-chair", slug: "visitor-chair" },
-      { label: "STORAGE", href: "/office-institutional/storage", slug: "storage" },
       { label: "HOSTEL BEDS", href: "/office-institutional/hostel-beds", slug: "hostel-beds" },
     ],
   },
@@ -209,7 +211,6 @@ export const navItems: NavItem[] = [
     ],
   },
   { label: "ABOUT US", href: "/about" },
-  { label: "TESTIMONIAL", href: "/testimonials" },
   { label: "CONTACT", href: "/contact" },
 ];
 
@@ -220,10 +221,9 @@ export const footerLinks = [
   { label: "Office Furniture", href: "/office-furniture" },
   { label: "Director & Executive Chairs", href: "/office-furniture/director-chair" },
   { label: "Office & Institutional", href: "/office-institutional" },
-  { label: "Student Desks & Benches", href: "/office-institutional/student-benches" },
+  { label: "Student Desks & Benches", href: "/office-furniture/student-desk" },
   { label: "Commercial Dustbins", href: "/waste-management/dustbin" },
   { label: "About Us", href: "/about" },
-  { label: "Testimonials", href: "/testimonials" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
 
@@ -291,11 +291,11 @@ export const categoriesData = [
     name: "Institutional Furniture",
     slug: "Institutional Furniture",
     count: "38+ Models",
-    description: "Heavy-gauge CRCA powder-coated dual student benches, computer tables, hostel beds, and lockers.",
+    description: "Heavy-gauge CRCA powder-coated computer tables, office desks, institutional visitor chairs, and hostel beds.",
     image: "/admin/products/17188714390.jpg",
     accent: "from-emerald-600/20 to-stone-900/40",
     badge: "Schools & IT Labs",
-    popularItems: ["Student Bench I, II, III", "Computer Lab Table", "Double Deck Hostel Bed", "Classroom Desk"],
+    popularItems: ["Computer Lab Table", "Office Desk", "Institutional Visitor Chair", "Double Deck Hostel Bed"],
   },
   {
     id: "waste",

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { ProductColor } from "@/data/site";
 import ProductColorSwatches from "@/components/ProductColorSwatches";
 import { mediaUrl } from "@/lib/media";
+import { swatchStyle } from "@/lib/color-style";
 
 function matchUrl(a?: string, b?: string) {
   const left = mediaUrl(a || "") || (a || "").trim();
@@ -51,7 +52,7 @@ export default function ProductColorImage({
           <span className="absolute right-4 top-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/95 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm">
             <span
               className="h-3.5 w-3.5 rounded-full border border-slate-200"
-              style={{ backgroundColor: active.hex }}
+              style={swatchStyle(active)}
             />
             {active.name}
           </span>

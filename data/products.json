@@ -29,14 +29,16 @@
     "subcategory": "Plastic Chairs",
     "tags": [
       "Bestseller",
-      "ISO Certified",
       "Heavy Duty"
     ],
     "price": "₹1,999",
     "priceNumber": 1999,
     "mrp": "₹2,699",
     "image": "https://atlantaworld.in/admin/products/17164641970.png",
-    "gallery": [],
+    "gallery": [
+      "https://atlantaworld.in/admin/products/17164641970.png",
+      "/api/uploads/431c1dcf-ee62-7694-062f-c38d7ffdd6e4"
+    ],
     "inStock": true,
     "rating": "4.6",
     "reviewsCount": 15,
@@ -46,13 +48,42 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Diamond-cut lattice backrest with ergonomic curve",
       "Dimensions": "840mm (H) x 440mm (W) x 480mm (D)",
       "Load Capacity": "200 kg Tested",
       "Stackability": "Up to 12 chairs high"
-    }
+    },
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f4f5"
+      },
+      {
+        "name": "Black",
+        "hex": "#1a1a1a"
+      },
+      {
+        "name": "Red",
+        "hex": "#c41e3a"
+      },
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "P.Green",
+        "hex": "#3aa655"
+      },
+      {
+        "name": "A.Green",
+        "hex": "#9acd32"
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b"
+      }
+    ]
   },
   {
     "id": "Mw==",
@@ -79,7 +110,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "High-back ergonomic armchair with curved lumbar support",
       "Dimensions": "880mm (H) x 560mm (W) x 540mm (D)",
@@ -112,7 +142,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Traditional motif backrest with ribbed reinforcement",
       "Dimensions": "860mm (H) x 430mm (W) x 460mm (D)",
@@ -145,7 +174,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Reinforced banquet seating with contoured seat pan",
       "Dimensions": "860mm (H) x 435mm (W) x 465mm (D)",
@@ -158,9 +186,7 @@
     "title": "MARINA",
     "category": "Plastic Furniture",
     "subcategory": "Plastic Chairs",
-    "tags": [
-      "ISO Certified"
-    ],
+    "tags": [],
     "price": "₹1,999",
     "priceNumber": 1999,
     "mrp": "₹2,699",
@@ -177,7 +203,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Modern curved armchair with drainage seat grooves",
       "Dimensions": "820mm (H) x 540mm (W) x 520mm (D)",
@@ -209,12 +234,21 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Woven textured decorative backrest",
       "Dimensions": "870mm (H) x 550mm (W) x 530mm (D)",
       "Load Capacity": "200 kg"
-    }
+    },
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#1a1a1a"
+      },
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      }
+    ]
   },
   {
     "id": "OA==",
@@ -241,7 +275,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Contoured wide armchair with reinforced legs",
       "Dimensions": "850mm (H) x 570mm (W) x 550mm (D)",
@@ -273,7 +306,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Lightweight stackable polymer chair",
       "Dimensions": "830mm (H) x 420mm (W) x 450mm (D)",
@@ -286,15 +318,14 @@
     "title": "WEB",
     "category": "Plastic Furniture",
     "subcategory": "Plastic Chairs",
-    "tags": [
-      "ISO Certified"
-    ],
+    "tags": [],
     "price": "₹1,499",
     "priceNumber": 1499,
     "mrp": "₹2,024",
     "image": "https://atlantaworld.in/admin/products/17134389540.png",
     "gallery": [
-      "https://atlantaworld.in/admin/products/17134389540.png"
+      "https://atlantaworld.in/admin/products/17134389540.png",
+      "/api/uploads/820bcef6-4b52-93fe-3283-3cf679800f3d"
     ],
     "inStock": true,
     "rating": "4.6",
@@ -305,12 +336,25 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Bio-mimetic web pattern backrest",
       "Dimensions": "835mm (H) x 460mm (W) x 490mm (D)",
       "Ventilation": "360-degree all-weather airflow"
-    }
+    },
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#1a1a1a"
+      },
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "P.Green",
+        "hex": "#3aa655"
+      }
+    ]
   },
   {
     "id": "MTE=",
@@ -337,7 +381,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Vertical slatted ergonomic backrest",
       "Dimensions": "845mm (H) x 440mm (W) x 470mm (D)",
@@ -349,15 +392,18 @@
     "slug": "coral-baby-chair-MTI",
     "title": "CORAL BABY CHAIR",
     "category": "Plastic Furniture",
-    "subcategory": "Plastic Chairs",
+    "subcategory": "Others",
     "tags": [
       "Heavy Duty"
     ],
     "price": "₹499",
     "priceNumber": 499,
     "mrp": "₹674",
-    "image": "https://atlantaworld.in/admin/products/17134393900.png",
+    "image": "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03",
     "gallery": [
+      "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03",
+      "/api/uploads/ac46abb0-9727-98fb-7595-eab2f1912490",
+      "/api/uploads/e6166f0c-3baa-fe47-d8ed-069667e95f80",
       "https://atlantaworld.in/admin/products/17134393900.png"
     ],
     "inStock": true,
@@ -369,12 +415,28 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Kids ergonomic safety chair with anti-tip base",
       "Dimensions": "540mm (H) x 340mm (W) x 320mm (D)",
       "Safety": "BPA-Free, Non-Toxic Virgin PP, Rounded Corners"
-    }
+    },
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#4caf50",
+        "image": "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03"
+      },
+      {
+        "name": "Orange",
+        "hex": "#ea580c",
+        "image": "/api/uploads/ac46abb0-9727-98fb-7595-eab2f1912490"
+      },
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/e6166f0c-3baa-fe47-d8ed-069667e95f80"
+      }
+    ]
   },
   {
     "id": "MTM=",
@@ -401,7 +463,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Ergonomic armchair with under-seat gussets",
       "Dimensions": "860mm (H) x 550mm (W) x 530mm (D)",
@@ -415,8 +476,7 @@
     "category": "Plastic Furniture",
     "subcategory": "Plastic Chairs",
     "tags": [
-      "Bestseller",
-      "ISO Certified"
+      "Bestseller"
     ],
     "price": "₹599",
     "priceNumber": 599,
@@ -434,7 +494,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Compact minimalist stackable chair",
       "Dimensions": "820mm (H) x 430mm (W) x 450mm (D)",
@@ -466,7 +525,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Luxury armchair with textured backrest",
       "Dimensions": "890mm (H) x 580mm (W) x 560mm (D)",
@@ -498,7 +556,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Dual-step heavy duty utility stool",
       "Dimensions": "420mm (H) x 380mm (W) x 360mm (D)",
@@ -532,7 +589,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Circular stackable stool with center finger grip",
       "Dimensions": "450mm (H) x 310mm (Diameter)",
@@ -545,9 +601,7 @@
     "title": "DUKE STOOL",
     "category": "Plastic Furniture",
     "subcategory": "Stools",
-    "tags": [
-      "ISO Certified"
-    ],
+    "tags": [],
     "price": "₹499",
     "priceNumber": 499,
     "mrp": "₹674",
@@ -564,7 +618,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Design": "Square heavy-gauge multi-purpose stool",
       "Dimensions": "460mm (H) x 330mm (W) x 330mm (D)",
@@ -596,7 +649,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Chair Type": "High-Back Executive Director Chair",
       "Mechanism": "Synchro-Tilt with Multi-Position Lock & Tension Control",
@@ -630,7 +682,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Chair Type": "High-Back Executive Director Chair",
       "Mechanism": "Synchro-Tilt with Multi-Position Lock & Tension Control",
@@ -664,7 +715,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Chair Type": "High-Back Executive Director Chair",
       "Mechanism": "Synchro-Tilt with Multi-Position Lock & Tension Control",
@@ -680,7 +730,6 @@
     "category": "Office Furniture",
     "subcategory": "Director Chairs",
     "tags": [
-      "ISO Certified",
       "Heavy Duty"
     ],
     "price": "₹6,799",
@@ -699,7 +748,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Chair Type": "High-Back Executive Director Chair",
       "Mechanism": "Synchro-Tilt with Multi-Position Lock & Tension Control",
@@ -733,7 +781,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Chair Type": "Mid/High-Back Ergonomic Task Chair",
       "Mesh": "Breathable High-Tensile Korean Nylon Mesh",
@@ -767,7 +814,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Chair Type": "Mid/High-Back Ergonomic Task Chair",
       "Mesh": "Breathable High-Tensile Korean Nylon Mesh",
@@ -801,7 +847,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Chair Type": "Mid/High-Back Ergonomic Task Chair",
       "Mesh": "Breathable High-Tensile Korean Nylon Mesh",
@@ -817,8 +862,7 @@
     "category": "Office Furniture",
     "subcategory": "Visitor Chairs",
     "tags": [
-      "Bestseller",
-      "ISO Certified"
+      "Bestseller"
     ],
     "price": "₹3,800",
     "priceNumber": 3800,
@@ -836,7 +880,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Frame": "Anti-Rust Chrome / Powder Coated Tubular Steel Cantilever",
       "Cushioning": "High Resilience 45-Density Molded PU Foam",
@@ -869,7 +912,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Frame": "Anti-Rust Chrome / Powder Coated Tubular Steel Cantilever",
       "Cushioning": "High Resilience 45-Density Molded PU Foam",
@@ -902,7 +944,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Frame": "Anti-Rust Chrome / Powder Coated Tubular Steel Cantilever",
       "Cushioning": "High Resilience 45-Density Molded PU Foam",
@@ -914,8 +955,8 @@
     "id": "Mzg=",
     "slug": "student-bench-i-Mzg",
     "title": "STUDENT  BENCH  I",
-    "category": "Institutional Furniture",
-    "subcategory": "Student Benches",
+    "category": "Office Furniture",
+    "subcategory": "Student Desks & Benches",
     "tags": [
       "Bestseller"
     ],
@@ -935,7 +976,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Seating Capacity": "Dual Seater (2 Students)",
       "Steel Frame": "25mm x 25mm / 32mm Heavy CRCA Square Tubular Steel",
@@ -948,11 +988,9 @@
     "id": "Nzg=",
     "slug": "student-bench-ii-Nzg",
     "title": "STUDENT BENCH  II",
-    "category": "Institutional Furniture",
-    "subcategory": "Student Benches",
-    "tags": [
-      "ISO Certified"
-    ],
+    "category": "Office Furniture",
+    "subcategory": "Student Desks & Benches",
+    "tags": [],
     "price": "₹3,300",
     "priceNumber": 3300,
     "mrp": "₹4,455",
@@ -969,7 +1007,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Seating Capacity": "Dual Seater (2 Students)",
       "Steel Frame": "25mm x 25mm / 32mm Heavy CRCA Square Tubular Steel",
@@ -982,8 +1019,8 @@
     "id": "Nzk=",
     "slug": "student-bench-iii-Nzk",
     "title": "STUDENT BENCH  III",
-    "category": "Institutional Furniture",
-    "subcategory": "Student Benches",
+    "category": "Office Furniture",
+    "subcategory": "Student Desks & Benches",
     "tags": [
       "Popular"
     ],
@@ -1003,7 +1040,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Seating Capacity": "Dual Seater (2 Students)",
       "Steel Frame": "25mm x 25mm / 32mm Heavy CRCA Square Tubular Steel",
@@ -1038,7 +1074,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "School IT Labs, University Computer Centers, Training Rooms",
       "Features": "Heavy Slide Keyboard Tray, CPU Stand, Cable Grommets",
@@ -1071,7 +1106,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "School IT Labs, University Computer Centers, Training Rooms",
       "Features": "Heavy Slide Keyboard Tray, CPU Stand, Cable Grommets",
@@ -1085,9 +1119,7 @@
     "title": "COMPUTER TABLE. MODEL NO CT 305",
     "category": "Institutional Furniture",
     "subcategory": "Computer Tables",
-    "tags": [
-      "ISO Certified"
-    ],
+    "tags": [],
     "price": "₹5,859",
     "priceNumber": 5859,
     "mrp": "₹7,910",
@@ -1104,7 +1136,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "School IT Labs, University Computer Centers, Training Rooms",
       "Features": "Heavy Slide Keyboard Tray, CPU Stand, Cable Grommets",
@@ -1116,8 +1147,8 @@
     "id": "Mzk=",
     "slug": "student-desk-atl-sd-101-s-Mzk",
     "title": "STUDENT  DESK :- ATL SD 101 ( S)",
-    "category": "Institutional Furniture",
-    "subcategory": "Student Desks",
+    "category": "Office Furniture",
+    "subcategory": "Student Desks & Benches",
     "tags": [
       "Bestseller"
     ],
@@ -1137,7 +1168,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Desk Type": "Modular Institutional Student Study Desk",
       "Edge Finish": "2mm Seamless PVC Edge Banded Corners",
@@ -1149,8 +1179,8 @@
     "id": "NDA=",
     "slug": "student-desk-atl-sd-101-d-NDA",
     "title": "STUDENT  DESK : ATL SD 101 (D)",
-    "category": "Institutional Furniture",
-    "subcategory": "Student Desks",
+    "category": "Office Furniture",
+    "subcategory": "Student Desks & Benches",
     "tags": [
       "Popular"
     ],
@@ -1170,7 +1200,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Desk Type": "Modular Institutional Student Study Desk",
       "Edge Finish": "2mm Seamless PVC Edge Banded Corners",
@@ -1182,8 +1211,8 @@
     "id": "NDE=",
     "slug": "student-desk-atl-sd-102-h-NDE",
     "title": "STUDENT  DESK :- ATL SD 102 (H)",
-    "category": "Institutional Furniture",
-    "subcategory": "Student Desks",
+    "category": "Office Furniture",
+    "subcategory": "Student Desks & Benches",
     "tags": [
       "Heavy Duty"
     ],
@@ -1203,7 +1232,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Desk Type": "Modular Institutional Student Study Desk",
       "Edge Finish": "2mm Seamless PVC Edge Banded Corners",
@@ -1215,11 +1243,10 @@
     "id": "NDI=",
     "slug": "student-desk-atl-sd-102-f-NDI",
     "title": "STUDENT  DESK :- ATL SD 102 (F)",
-    "category": "Institutional Furniture",
-    "subcategory": "Student Desks",
+    "category": "Office Furniture",
+    "subcategory": "Student Desks & Benches",
     "tags": [
-      "Bestseller",
-      "ISO Certified"
+      "Bestseller"
     ],
     "price": "₹7,379",
     "priceNumber": 7379,
@@ -1237,7 +1264,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Desk Type": "Modular Institutional Student Study Desk",
       "Edge Finish": "2mm Seamless PVC Edge Banded Corners",
@@ -1249,8 +1275,8 @@
     "id": "NDM=",
     "slug": "student-desk-atl-sd-102-f-s-NDM",
     "title": "STUDENT  DESK :- ATL SD 102 (F&S)",
-    "category": "Institutional Furniture",
-    "subcategory": "Student Desks",
+    "category": "Office Furniture",
+    "subcategory": "Student Desks & Benches",
     "tags": [
       "Popular"
     ],
@@ -1270,7 +1296,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Desk Type": "Modular Institutional Student Study Desk",
       "Edge Finish": "2mm Seamless PVC Edge Banded Corners",
@@ -1303,7 +1328,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Executive Cabins, Managerial Workstations, Reception Desks",
       "Top Thickness": "25mm / 36mm High-Density Engineered Melamine Top",
@@ -1336,7 +1360,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Executive Cabins, Managerial Workstations, Reception Desks",
       "Top Thickness": "25mm / 36mm High-Density Engineered Melamine Top",
@@ -1351,7 +1374,6 @@
     "category": "Institutional Furniture",
     "subcategory": "Office Desks",
     "tags": [
-      "ISO Certified",
       "Heavy Duty"
     ],
     "price": "₹4,099",
@@ -1370,7 +1392,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Executive Cabins, Managerial Workstations, Reception Desks",
       "Top Thickness": "25mm / 36mm High-Density Engineered Melamine Top",
@@ -1403,7 +1424,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Executive Cabins, Managerial Workstations, Reception Desks",
       "Top Thickness": "25mm / 36mm High-Density Engineered Melamine Top",
@@ -1436,7 +1456,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Executive Cabins, Managerial Workstations, Reception Desks",
       "Top Thickness": "25mm / 36mm High-Density Engineered Melamine Top",
@@ -1469,7 +1488,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Executive Cabins, Managerial Workstations, Reception Desks",
       "Top Thickness": "25mm / 36mm High-Density Engineered Melamine Top",
@@ -1483,9 +1501,7 @@
     "title": "VISTOR & CONFERENCE CHAIRS  : ATL – V 101",
     "category": "Institutional Furniture",
     "subcategory": "Institutional Visitor Chairs",
-    "tags": [
-      "ISO Certified"
-    ],
+    "tags": [],
     "price": "₹4,490",
     "priceNumber": 4490,
     "mrp": "₹6,062",
@@ -1502,7 +1518,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1535,7 +1550,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1567,7 +1581,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1599,7 +1612,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1613,8 +1625,7 @@
     "category": "Institutional Furniture",
     "subcategory": "Institutional Visitor Chairs",
     "tags": [
-      "Bestseller",
-      "ISO Certified"
+      "Bestseller"
     ],
     "price": "₹7,139",
     "priceNumber": 7139,
@@ -1632,7 +1643,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1664,7 +1674,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1696,7 +1705,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1728,7 +1736,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1741,9 +1748,7 @@
     "title": "VISITOR 2 SEATER ROYAL",
     "category": "Institutional Furniture",
     "subcategory": "Institutional Visitor Chairs",
-    "tags": [
-      "ISO Certified"
-    ],
+    "tags": [],
     "price": "₹3,859",
     "priceNumber": 3859,
     "mrp": "₹5,210",
@@ -1760,7 +1765,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1792,7 +1796,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1824,7 +1827,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Application": "Auditoriums, Waiting Lounges, Seminar Halls, Hospitals",
       "Structure": "Heavy-Duty Steel Beam & Perforated Breathable Back / Cushioned Seat",
@@ -1835,8 +1837,8 @@
     "id": "NjQ=",
     "slug": "file-cupboard-NjQ",
     "title": "FILE CUPBOARD",
-    "category": "Institutional Furniture",
-    "subcategory": "Lockers & Storage Units",
+    "category": "Office Furniture",
+    "subcategory": "Wardrobes & Storage",
     "tags": [
       "Heavy Duty"
     ],
@@ -1856,7 +1858,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Locking System": "Multi-Point Centralized Key Lock with Master Key Option",
       "Ventilation": "Louvers for Constant Internal Air Circulation",
@@ -1868,11 +1869,9 @@
     "id": "NjU=",
     "slug": "library-cupboard-NjU",
     "title": "LIBRARY CUPBOARD",
-    "category": "Institutional Furniture",
-    "subcategory": "Lockers & Storage Units",
-    "tags": [
-      "ISO Certified"
-    ],
+    "category": "Office Furniture",
+    "subcategory": "Wardrobes & Storage",
+    "tags": [],
     "price": "₹5,379",
     "priceNumber": 5379,
     "mrp": "₹7,262",
@@ -1889,7 +1888,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Locking System": "Multi-Point Centralized Key Lock with Master Key Option",
       "Ventilation": "Louvers for Constant Internal Air Circulation",
@@ -1901,8 +1899,8 @@
     "id": "NjY=",
     "slug": "personal-locker-12-NjY",
     "title": "PERSONAL LOCKER  12",
-    "category": "Institutional Furniture",
-    "subcategory": "Lockers & Storage Units",
+    "category": "Office Furniture",
+    "subcategory": "Wardrobes & Storage",
     "tags": [
       "Bestseller"
     ],
@@ -1922,7 +1920,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Locking System": "Multi-Point Centralized Key Lock with Master Key Option",
       "Ventilation": "Louvers for Constant Internal Air Circulation",
@@ -1934,8 +1931,8 @@
     "id": "Njc=",
     "slug": "personal-locker-15-Njc",
     "title": "PERSONAL LOCKER 15",
-    "category": "Institutional Furniture",
-    "subcategory": "Lockers & Storage Units",
+    "category": "Office Furniture",
+    "subcategory": "Wardrobes & Storage",
     "tags": [
       "Popular"
     ],
@@ -1955,7 +1952,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Locking System": "Multi-Point Centralized Key Lock with Master Key Option",
       "Ventilation": "Louvers for Constant Internal Air Circulation",
@@ -1967,8 +1963,8 @@
     "id": "Njg=",
     "slug": "personal-locker-18-Njg",
     "title": "PERSONAL LOCKER 18",
-    "category": "Institutional Furniture",
-    "subcategory": "Lockers & Storage Units",
+    "category": "Office Furniture",
+    "subcategory": "Wardrobes & Storage",
     "tags": [
       "Popular"
     ],
@@ -1988,7 +1984,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Locking System": "Multi-Point Centralized Key Lock with Master Key Option",
       "Ventilation": "Louvers for Constant Internal Air Circulation",
@@ -2000,11 +1995,10 @@
     "id": "Njk=",
     "slug": "pigeon-hole-cupboard-Njk",
     "title": "PIGEON HOLE CUPBOARD",
-    "category": "Institutional Furniture",
-    "subcategory": "Lockers & Storage Units",
+    "category": "Office Furniture",
+    "subcategory": "Wardrobes & Storage",
     "tags": [
       "Bestseller",
-      "ISO Certified",
       "Heavy Duty"
     ],
     "price": "₹6,899",
@@ -2023,7 +2017,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Locking System": "Multi-Point Centralized Key Lock with Master Key Option",
       "Ventilation": "Louvers for Constant Internal Air Circulation",
@@ -2056,7 +2049,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Bed Type": "Institutional Single / Bunk Double-Deck Hostel Bed",
       "Frame Material": "50mm Diameter / 40x40mm Heavy Gauge Steel Tubing",
@@ -2089,7 +2081,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Bed Type": "Institutional Single / Bunk Double-Deck Hostel Bed",
       "Frame Material": "50mm Diameter / 40x40mm Heavy Gauge Steel Tubing",
@@ -2122,7 +2113,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Bed Type": "Institutional Single / Bunk Double-Deck Hostel Bed",
       "Frame Material": "50mm Diameter / 40x40mm Heavy Gauge Steel Tubing",
@@ -2136,9 +2126,7 @@
     "title": "HOSTEL BED 4",
     "category": "Institutional Furniture",
     "subcategory": "Hostel Beds",
-    "tags": [
-      "ISO Certified"
-    ],
+    "tags": [],
     "price": "₹3,619",
     "priceNumber": 3619,
     "mrp": "₹4,886",
@@ -2155,7 +2143,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Bed Type": "Institutional Single / Bunk Double-Deck Hostel Bed",
       "Frame Material": "50mm Diameter / 40x40mm Heavy Gauge Steel Tubing",
@@ -2188,7 +2175,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Material": "100% Virgin HDPE (UV Stabilized, Acid & Alkali Resistant)",
       "Wheels": "Solid Rubber Tyres on High-Tensile Steel Axle",
@@ -2222,7 +2208,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Material": "100% Virgin HDPE (UV Stabilized, Acid & Alkali Resistant)",
       "Wheels": "Solid Rubber Tyres on High-Tensile Steel Axle",
@@ -2256,7 +2241,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Material": "100% Virgin HDPE (UV Stabilized, Acid & Alkali Resistant)",
       "Wheels": "Solid Rubber Tyres on High-Tensile Steel Axle",
@@ -2271,9 +2255,7 @@
     "title": "100 Liter",
     "category": "Waste Management",
     "subcategory": "Commercial Dustbins",
-    "tags": [
-      "ISO Certified"
-    ],
+    "tags": [],
     "price": "₹4,419",
     "priceNumber": 4419,
     "mrp": "₹5,966",
@@ -2290,7 +2272,6 @@
     "specifications": {
       "Manufacturer": "Atlanta Furniture / Atlanta World",
       "Country of Origin": "India (Made in India)",
-      "Certification": "ISO 9001:2015 Certified Quality Standard",
       "Warranty": "1 to 3 Years Factory Warranty",
       "Material": "100% Virgin HDPE (UV Stabilized, Acid & Alkali Resistant)",
       "Wheels": "Solid Rubber Tyres on High-Tensile Steel Axle",
@@ -2530,7 +2511,7 @@
     "slug": "atlanta-steel-2-door-office-wardrobe",
     "title": "ATLANTA STEEL 2-DOOR OFFICE WARDROBE",
     "category": "Office Furniture",
-    "subcategory": "Wardrobes",
+    "subcategory": "Wardrobes & Storage",
     "tags": [
       "CRCA Steel",
       "Lockable",
@@ -2562,7 +2543,7 @@
     "slug": "atlanta-executive-3-door-steel-almirah",
     "title": "ATLANTA EXECUTIVE 3-DOOR STEEL ALMIRAH",
     "category": "Office Furniture",
-    "subcategory": "Wardrobes",
+    "subcategory": "Wardrobes & Storage",
     "tags": [
       "Executive Tier",
       "Triple Door",
@@ -2593,7 +2574,7 @@
     "slug": "atlanta-industrial-storage-wardrobe-with-locker",
     "title": "ATLANTA INDUSTRIAL STORAGE WARDROBE WITH LOCKER",
     "category": "Office Furniture",
-    "subcategory": "Wardrobes",
+    "subcategory": "Wardrobes & Storage",
     "tags": [
       "Factory Grade",
       "Heavy Duty",
@@ -2624,7 +2605,7 @@
     "slug": "atlanta-ergonomic-study-desk-office-series",
     "title": "ATLANTA ERGONOMIC EXECUTIVE STUDY DESK",
     "category": "Office Furniture",
-    "subcategory": "Student Desks",
+    "subcategory": "Student Desks & Benches",
     "tags": [
       "Study Series",
       "Ergonomic Desk",
@@ -2650,5 +2631,787 @@
       "Dimensions": "900mm (W) x 600mm (D) x 750mm (H)",
       "Storage": "Integrated Metal Wire Book Basket"
     }
+  },
+  {
+    "id": "xl-vintage",
+    "slug": "vintage",
+    "title": "VINTAGE",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/491c3adb-94bd-1976-e3ba-461ef4c9a0a6",
+    "gallery": [
+      "/api/uploads/491c3adb-94bd-1976-e3ba-461ef4c9a0a6"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "VINTAGE from the Atlanta plastic furniture range. Available in White, Black and Brown.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f4f5"
+      },
+      {
+        "name": "Black",
+        "hex": "#1a1a1a"
+      },
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-hd-5001",
+    "slug": "spine-series-hd-5001",
+    "title": "SPINE SERIES HD 5001",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75",
+    "gallery": [
+      "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series HD 5001 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "HD 5001"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b"
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-hd-5002",
+    "slug": "spine-series-hd-5002",
+    "title": "SPINE SERIES HD 5002",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e",
+    "gallery": [
+      "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series HD 5002 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "HD 5002"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b"
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-hd-5003",
+    "slug": "spine-series-hd-5003",
+    "title": "SPINE SERIES HD 5003",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77",
+    "gallery": [
+      "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series HD 5003 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "HD 5003"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b"
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-hd-6001",
+    "slug": "spine-series-hd-6001",
+    "title": "SPINE SERIES HD 6001",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7",
+    "gallery": [
+      "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series HD 6001 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "HD 6001"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b"
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-mb-7001",
+    "slug": "spine-series-mb-7001",
+    "title": "SPINE SERIES MB 7001",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf",
+    "gallery": [
+      "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series MB 7001 from the Atlanta Spine Series of plastic chairs. Available in Brown, Wooden and MBG.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "MB 7001"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b"
+      },
+      {
+        "name": "MBG",
+        "hex": "#d9c3a0"
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-mb-7002",
+    "slug": "spine-series-mb-7002",
+    "title": "SPINE SERIES MB 7002",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88",
+    "gallery": [
+      "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series MB 7002 from the Atlanta Spine Series of plastic chairs. Available in Brown, Wooden and MBG.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "MB 7002"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b"
+      },
+      {
+        "name": "MBG",
+        "hex": "#d9c3a0"
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-2-feet",
+    "slug": "cabinet-2-feet",
+    "title": "CABINET 2 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0",
+    "gallery": [
+      "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 2 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "2 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0"
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26"
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a"
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0"
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-3-feet",
+    "slug": "cabinet-3-feet",
+    "title": "CABINET 3 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf",
+    "gallery": [
+      "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 3 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "3 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0"
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26"
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a"
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0"
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-4-feet",
+    "slug": "cabinet-4-feet",
+    "title": "CABINET 4 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616",
+    "gallery": [
+      "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 4 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "4 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0"
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26"
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a"
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0"
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-5-feet",
+    "slug": "cabinet-5-feet",
+    "title": "CABINET 5 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013",
+    "gallery": [
+      "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 5 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "5 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0"
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26"
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a"
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0"
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-6-feet",
+    "slug": "cabinet-6-feet",
+    "title": "CABINET 6 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd",
+    "gallery": [
+      "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 6 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "6 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0"
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26"
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a"
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0"
+      }
+    ]
+  },
+  {
+    "id": "xl-shoe-rack",
+    "slug": "shoe-rack",
+    "title": "SHOE RACK",
+    "category": "Plastic Furniture",
+    "subcategory": "Shoe Racks",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677",
+    "gallery": [
+      "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic shoe rack. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0"
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26"
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a"
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0"
+      }
+    ]
+  },
+  {
+    "id": "xl-ct-teatime",
+    "slug": "ct-teatime",
+    "title": "CT - TEATIME",
+    "category": "Plastic Furniture",
+    "subcategory": "Others",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2",
+    "gallery": [
+      "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "CT - TEATIME from the Atlanta plastic furniture range.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": []
+  },
+  {
+    "id": "xl-bath-stool",
+    "slug": "bath-stool",
+    "title": "BATH STOOL",
+    "category": "Plastic Furniture",
+    "subcategory": "Others",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c",
+    "gallery": [
+      "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c",
+      "/api/uploads/635216e2-6637-d221-a753-39939242c0a0",
+      "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "BATH STOOL from the Atlanta plastic furniture range. Available in Blue, Red and Orange.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#1e5fd0",
+        "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c"
+      },
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/635216e2-6637-d221-a753-39939242c0a0"
+      },
+      {
+        "name": "Orange",
+        "hex": "#ea580c",
+        "image": "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9"
+      }
+    ]
+  },
+  {
+    "id": "xl-baby-desk",
+    "slug": "baby-desk",
+    "title": "BABY DESK",
+    "category": "Plastic Furniture",
+    "subcategory": "Others",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725",
+    "gallery": [
+      "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725",
+      "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "BABY DESK from the Atlanta plastic furniture range. Available in Green and Red.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#4caf50",
+        "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725"
+      },
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46"
+      }
+    ]
+  },
+  {
+    "id": "xl-premium-chairs",
+    "slug": "premium-chairs",
+    "title": "PREMIUM CHAIRS",
+    "category": "Plastic Furniture",
+    "subcategory": "Party Halls",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591",
+    "gallery": [
+      "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591",
+      "/api/uploads/0f2643c6-88cf-1533-edf8-86d28d0107c8",
+      "/api/uploads/69ac6a0a-9202-d0cd-d668-cefe8dc20ad0",
+      "/api/uploads/4ea324be-99a4-5b5c-9f6c-fb2b83ec7ed6"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Premium chairs from the Atlanta party hall range. Available in a Gold / White colour combination.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "Gold / White",
+        "hex": "#c9a227",
+        "hex2": "#f4f4f5"
+      }
+    ]
+  },
+  {
+    "id": "xl-traditional-chairs-hd",
+    "slug": "traditional-chairs-hd",
+    "title": "TRADITIONAL CHAIRS (HD)",
+    "category": "Plastic Furniture",
+    "subcategory": "Party Halls",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3",
+    "gallery": [
+      "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3",
+      "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d",
+      "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "TRADITIONAL CHAIRS (HD) from the Atlanta plastic furniture range. Available in Green, Red and Yellow.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Traditional (HD)"
+    },
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#4caf50",
+        "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3"
+      },
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d"
+      },
+      {
+        "name": "Yellow",
+        "hex": "#eab308",
+        "image": "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629"
+      }
+    ]
+  },
+  {
+    "id": "xl-traditional-chairs-reg",
+    "slug": "traditional-chairs-reg",
+    "title": "TRADITIONAL CHAIRS (REG)",
+    "category": "Plastic Furniture",
+    "subcategory": "Party Halls",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595",
+    "gallery": [
+      "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595",
+      "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687",
+      "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "TRADITIONAL CHAIRS (REG) from the Atlanta plastic furniture range. Available in Red, White and P.Blue.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Traditional (REG)"
+    },
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f5",
+        "image": "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687"
+      },
+      {
+        "name": "P.Blue",
+        "hex": "#2563eb",
+        "image": "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9"
+      }
+    ]
   }
 ]

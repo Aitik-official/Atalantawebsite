@@ -10,7 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { site, hero } from "@/data/site";
+import { hero } from "@/data/site";
 import Reveal from "./Reveal";
 
 export default function Hero() {
@@ -77,7 +77,7 @@ export default function Hero() {
       tabLabel: "Office Furniture",
       subcategories: [
         {
-          name: "WARD ROBES",
+          name: "WARDROBES & STORAGE",
           href: "/office-furniture/wardrobes",
           productTitle: "Steel 2-Door Office Wardrobe",
           price: "Starting from ₹12,499",
@@ -105,7 +105,7 @@ export default function Hero() {
           image: "/admin/products/17161210760.jpg",
         },
         {
-          name: "STUDENT DESK",
+          name: "STUDENT DESKS & BENCHES",
           href: "/office-furniture/student-desk",
           productTitle: "Ergonomic Student Study Desk",
           price: "Starting from ₹3,150",
@@ -125,8 +125,8 @@ export default function Hero() {
       tabLabel: "Office & Institutional",
       subcategories: [
         {
-          name: "STUDENT BENCHES",
-          href: "/office-institutional/student-benches",
+          name: "STUDENT DESKS & BENCHES",
+          href: "/office-furniture/student-desk",
           productTitle: "Dual Student Bench Series I",
           price: "Starting from ₹2,850",
           image: "/admin/products/17169780110.jpg",
@@ -137,13 +137,6 @@ export default function Hero() {
           productTitle: "IT Lab Workstation Table",
           price: "Starting from ₹5,400",
           image: "/admin/products/17169788090.jpg",
-        },
-        {
-          name: "STUDENT DESK",
-          href: "/office-institutional/student-desk",
-          productTitle: "Single & Dual Classroom Desk",
-          price: "Starting from ₹3,300",
-          image: "/admin/products/17188714390.jpg",
         },
         {
           name: "OFFICE DESK",
@@ -160,8 +153,8 @@ export default function Hero() {
           image: "/admin/products/17161211600.jpg",
         },
         {
-          name: "STORAGE",
-          href: "/office-institutional/storage",
+          name: "WARDROBES & STORAGE",
+          href: "/office-furniture/wardrobes",
           productTitle: "Heavy Steel Personal Locker Unit",
           price: "Starting from ₹14,200",
           image: "/admin/products/17169790490.jpg",
@@ -273,9 +266,9 @@ export default function Hero() {
             {/* Dynamic Animated Title */}
             <Reveal variant="up" delay={150}>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-5 drop-shadow-md">
-                {activeCategory.title}{" "}
+                Furniture for Work, Learning and{" "}
                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#0090d0] via-sky-300 to-[#e31e24]">
-                  {activeCategory.highlight}
+                  Everyday Living
                 </span>
               </h1>
             </Reveal>
@@ -283,7 +276,7 @@ export default function Hero() {
             {/* Subtitle */}
             <Reveal variant="up" delay={250}>
               <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-xl font-normal drop-shadow">
-                {activeCategory.subtitle}
+                Find practical furniture and facility solutions for homes, offices, schools and commercial spaces with Atlanta World. Explore plastic chairs and tables, ergonomic office seating, classroom desks, institutional furniture, steel storage and commercial dustbins—all designed to meet the needs of busy, everyday environments.
               </p>
             </Reveal>
 
@@ -291,35 +284,29 @@ export default function Hero() {
             <Reveal variant="up" delay={350}>
               <div className="flex flex-wrap items-center gap-4 mb-8">
                 <Link
-                  href={activeSubcategory.href}
+                  href="/products"
                   className="inline-flex items-center gap-2 rounded-2xl bg-[#0090d0] px-7 py-4 text-sm sm:text-base font-bold uppercase tracking-wider text-white shadow-xl shadow-sky-950/40 hover:bg-[#0073ab] hover:shadow-2xl hover:scale-105 transition-all duration-300 group"
                 >
-                  <span>Explore {activeSubcategory.name}</span>
+                  <span>Explore Products</span>
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
-                <a
-                  href={site.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contact"
                   className="inline-flex items-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-950/60 backdrop-blur-md px-6 py-4 text-sm sm:text-base font-bold text-emerald-300 hover:bg-emerald-900/80 shadow-lg transition duration-300 hover:scale-105"
                 >
                   <MessageSquare className="h-4 w-4 text-emerald-400" />
-                  <span>WhatsApp RFQ</span>
-                </a>
+                  <span>Request a Quote</span>
+                </Link>
               </div>
             </Reveal>
 
             {/* Key trust badges */}
             <Reveal variant="up" delay={450}>
-              <div className="grid grid-cols-3 gap-3 pt-6 border-t border-white/15 text-xs sm:text-sm text-slate-200 font-semibold">
+              <div className="grid grid-cols-2 gap-3 pt-6 border-t border-white/15 text-xs sm:text-sm text-slate-200 font-semibold">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-[#0090d0] shrink-0" />
                   <span>100% Virgin Polymer</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[#e31e24] shrink-0" />
-                  <span>ISO 9001:2015</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-[#0090d0] shrink-0" />

@@ -42,6 +42,30 @@
         "filterKey": "Party Halls",
         "href": "/plastic-furniture/party-halls",
         "desc": "Stackable banquet seating, lawn and event venue polymer series."
+      },
+      {
+        "id": "plastic-furniture--cabinets",
+        "name": "Cabinets",
+        "slug": "cabinets",
+        "filterKey": "Cabinets",
+        "href": "/plastic-furniture/cabinets",
+        "desc": "Plastic cabinets in 2, 3, 4, 5 and 6 feet sizes with multiple colour combinations."
+      },
+      {
+        "id": "plastic-furniture--shoe-racks",
+        "name": "Shoe Racks",
+        "slug": "shoe-racks",
+        "filterKey": "Shoe Racks",
+        "href": "/plastic-furniture/shoe-racks",
+        "desc": "Plastic shoe racks available in multiple colour combinations."
+      },
+      {
+        "id": "plastic-furniture--others",
+        "name": "Others",
+        "slug": "others",
+        "filterKey": "Others",
+        "href": "/plastic-furniture/others",
+        "desc": "CT Teatime table, baby chair, bath stool and baby desk."
       }
     ]
   },
@@ -59,11 +83,11 @@
     "subcategories": [
       {
         "id": "office-furniture--wardrobes",
-        "name": "Wardrobes",
+        "name": "Wardrobes & Storage",
         "slug": "wardrobes",
-        "filterKey": "Wardrobes",
+        "filterKey": "Wardrobes & Storage",
         "href": "/office-furniture/wardrobes",
-        "desc": "Executive CRCA steel lockers, almirahs, and file storage cupboards."
+        "desc": "Executive CRCA steel wardrobes and almirahs, personal lockers (12/15/18 doors), library, pigeon-hole and file storage cupboards."
       },
       {
         "id": "office-furniture--director-chair",
@@ -91,11 +115,11 @@
       },
       {
         "id": "office-furniture--student-desk",
-        "name": "Student Desk",
+        "name": "Student Desks & Benches",
         "slug": "student-desk",
-        "filterKey": "Student Desks",
+        "filterKey": "Student Desks & Benches",
         "href": "/office-furniture/student-desk",
-        "desc": "Ergonomic study desks with integrated book baskets."
+        "desc": "Dual student benches, single and dual student desks, and ergonomic study desks."
       }
     ]
   },
@@ -107,18 +131,10 @@
     "slug": "office-institutional",
     "href": "/office-institutional",
     "categoryKey": "Institutional Furniture",
-    "description": "Heavy-gauge CRCA powder-coated dual student benches, computer tables, hostel beds, and lockers.",
+    "description": "Heavy-gauge CRCA powder-coated computer tables, office desks, institutional visitor chairs, and hostel beds.",
     "image": "https://atlantaworld.in/admin/products/17188714390.jpg",
     "badge": "Schools & IT Labs",
     "subcategories": [
-      {
-        "id": "office-institutional--student-benches",
-        "name": "Student Benches",
-        "slug": "student-benches",
-        "filterKey": "Student Benches",
-        "href": "/office-institutional/student-benches",
-        "desc": "Heavy-duty dual-seater CRCA powder-coated school classroom benches."
-      },
       {
         "id": "office-institutional--computer-table",
         "name": "Computer Table",
@@ -126,14 +142,6 @@
         "filterKey": "Computer Tables",
         "href": "/office-institutional/computer-table",
         "desc": "IT lab workstations with keyboard trays and CPU storage compartments."
-      },
-      {
-        "id": "office-institutional--student-desk",
-        "name": "Student Desk",
-        "slug": "student-desk",
-        "filterKey": "Student Desks",
-        "href": "/office-institutional/student-desk",
-        "desc": "Single and dual student desks with durable post-formed tops."
       },
       {
         "id": "office-institutional--office-desk",
@@ -150,14 +158,6 @@
         "filterKey": "Institutional Visitor Chairs",
         "href": "/office-institutional/visitor-chair",
         "desc": "Conference and airport-style multi-seater waiting area tandem chairs."
-      },
-      {
-        "id": "office-institutional--storage",
-        "name": "Storage",
-        "slug": "storage",
-        "filterKey": "Lockers & Storage Units",
-        "href": "/office-institutional/storage",
-        "desc": "Personal lockers (12/15/18 doors), library and pigeon-hole cupboards."
       },
       {
         "id": "office-institutional--hostel-beds",

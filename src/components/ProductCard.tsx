@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Eye, MessageSquare, Star, ArrowRight } from "lucide-react";
 import { ProductItem, whatsappHref } from "@/data/site";
 import { mediaUrl } from "@/lib/media";
+import { swatchStyle } from "@/lib/color-style";
 
 interface ProductCardProps {
   product: ProductItem;
@@ -89,7 +90,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                 key={`${color.name}-${color.hex}`}
                 title={color.name}
                 className="h-3.5 w-3.5 rounded-full border border-slate-200"
-                style={{ backgroundColor: color.hex }}
+                style={swatchStyle(color)}
               />
             ))}
             {(product.colors || []).length > 6 ? (

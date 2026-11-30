@@ -6,18 +6,29 @@ import {
   Mail,
   MapPin,
   MessageSquare,
-  ShieldCheck,
-  CheckCircle2,
   Clock,
   ArrowRight,
   Sparkles,
   Download,
-  ExternalLink,
-  Award,
   Truck,
 } from "lucide-react";
 import Logo from "./Logo";
 import { site } from "@/data/site";
+
+const furnitureLinks = [
+  { label: "Premium Plastic chairs", href: "/plastic-furniture/plastic-chairs" },
+  { label: "Party Hall & Banquet Seating", href: "/plastic-furniture/party-halls" },
+  { label: "Commercial dustbins with wheels", href: "/waste-management/dustbin" },
+  { label: "Institutional furniture", href: "/office-institutional" },
+];
+
+const officeLinks = [
+  { label: "Executive and director chairs", href: "/office-furniture/executive-chairs" },
+  { label: "School furniture and student desks", href: "/office-furniture/student-desk" },
+  { label: "Institutional furniture", href: "/office-institutional" },
+  { label: "Student Dual Benches", href: "/office-furniture/student-desk" },
+  { label: "Office furniture supplier", href: "/office-furniture" },
+];
 
 export default function Footer() {
   return (
@@ -78,19 +89,11 @@ export default function Footer() {
               <Logo />
             </div>
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-              Atlanta Furniture is India’s trusted manufacturer of 100% virgin polymer molded seating, ergonomic corporate office chairs, heavy-duty classroom dual-desks, and commercial mobile waste management systems.
+              Atlanta Furniture is a trusted manufacturer of plastic furniture and office furniture in India. Our range includes ergonomic office chairs, heavy-duty classroom desks and mobile waste management solutions. Contact us for product enquiries, customized solutions and bulk orders.
             </p>
 
             {/* Quality & Manufacturing Badges */}
             <div className="grid grid-cols-2 gap-2 mb-6">
-              <div className="flex items-center gap-2 rounded-xl bg-slate-800/80 border border-slate-700/80 p-2.5 shadow-xs">
-                <ShieldCheck className="h-4 w-4 text-[#0090d0] shrink-0" />
-                <span className="text-[11px] font-bold text-slate-200">ISO 9001:2015</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-xl bg-slate-800/80 border border-slate-700/80 p-2.5 shadow-xs">
-                <Award className="h-4 w-4 text-[#e31e24] shrink-0" />
-                <span className="text-[11px] font-bold text-slate-200">BIFMA Ergonomics</span>
-              </div>
               <div className="flex items-center gap-2 rounded-xl bg-slate-800/80 border border-slate-700/80 p-2.5 shadow-xs">
                 <Sparkles className="h-4 w-4 text-[#0090d0] shrink-0" />
                 <span className="text-[11px] font-bold text-slate-200">100% Virgin Polymer</span>
@@ -106,130 +109,45 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Plastic & Waste Divisions (3 Cols) */}
+          {/* Column 2: Furniture & Waste Management (3 Cols) */}
           <div className="lg:col-span-3">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-4 flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#0090d0]" />
-              Polymer & Waste Management
+              Furniture & waste management
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 font-medium">
-              <li>
-                <Link
-                  href="/plastic-furniture/plastic-chairs"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Plastic Chairs (14 Models)</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/plastic-furniture/dining-tables"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>4 & 6-Seater Dining Tables</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/plastic-furniture/stools"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Rhino & Deo Utility Stools</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/plastic-furniture/party-halls"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Party Hall & Banquet Seating</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/waste-management/dustbin"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>240L / 120L Wheeled Mobile Dustbins</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/plastic-furniture"
-                  className="text-[#0090d0] font-bold hover:underline flex items-center gap-1 pt-1.5"
-                >
-                  <span>Explore All Plastic Models &rarr;</span>
-                </Link>
-              </li>
+              {furnitureLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#0090d0] transition flex items-center gap-1.5"
+                  >
+                    <ArrowRight className="h-3 w-3 text-[#0090d0]" />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Column 3: Office & Institutional (2 Cols) */}
+          {/* Column 3: Office & Institutional Furniture (2 Cols) */}
           <div className="lg:col-span-2">
             <h4 className="text-xs font-extrabold uppercase tracking-wider text-sky-400 mb-4 flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#0090d0]" />
-              Office & Institutional
+              Office & Institutional Furniture
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300 font-medium">
-              <li>
-                <Link
-                  href="/office-furniture/director-chair"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Director Chairs</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/office-furniture/executive-chairs"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Executive Mesh Chairs</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/office-furniture/visitor-chairs"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Visitor Sledge Chairs</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/office-furniture/wardrobes"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Steel Wardrobes</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/office-institutional/student-benches"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Student Dual Benches</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/office-institutional/computer-table"
-                  className="hover:text-[#0090d0] transition flex items-center gap-1.5"
-                >
-                  <ArrowRight className="h-3 w-3 text-[#0090d0]" />
-                  <span>Computer Lab Tables</span>
-                </Link>
-              </li>
+              {officeLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#0090d0] transition flex items-center gap-1.5"
+                  >
+                    <ArrowRight className="h-3 w-3 text-[#0090d0]" />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -289,15 +207,6 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-6 text-slate-300">
             <Link href="/about" className="hover:text-[#0090d0] transition">
               About Us
-            </Link>
-            <Link href="/certificates" className="hover:text-[#0090d0] transition">
-              Certificates & ISO
-            </Link>
-            <Link href="/clients" className="hover:text-[#0090d0] transition">
-              Clients
-            </Link>
-            <Link href="/testimonials" className="hover:text-[#0090d0] transition">
-              Testimonials
             </Link>
             <Link href="/contact" className="hover:text-[#0090d0] transition">
               Contact & RFQ

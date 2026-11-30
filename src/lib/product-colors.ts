@@ -17,8 +17,15 @@ export const PRESET_PRODUCT_COLORS: ProductColor[] = [
   { name: "Maroon", hex: "#7f1d1d" },
 ];
 
+function cleanHex(value?: string) {
+  let hex = (value || "").trim();
+  if (!hex) return "";
+  if (!hex.startsWith("#")) hex = `#${hex}`;
+  return /^#[0-9a-fA-F]{3,8}$/.test(hex) ? hex.toLowerCase() : "";
+}
+
 export function normalizeProductColors(
-  input?: Array<{ name?: string; hex?: string; image?: string }> | null,
+  input?: Array<{ name?: string; hex?: string; hex2?: string; image?: string }> | null,
 ): ProductColor[] {
   if (!Array.isArray(input)) return [];
   const seen = new Set<string>();
@@ -36,9 +43,11 @@ export function normalizeProductColors(
     if (seen.has(key)) continue;
     seen.add(key);
     const image = (item?.image || "").trim();
+    const hex2 = cleanHex(item?.hex2);
     colors.push({
       name,
       hex: hex.toLowerCase(),
+      ...(hex2 ? { hex2 } : {}),
       ...(image ? { image } : {}),
     });
   }

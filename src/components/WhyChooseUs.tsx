@@ -44,7 +44,7 @@ export default function WhyChooseUs() {
               Why Architects & Institutions <span className="gold-gradient-text">Trust Atlanta</span>
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              From precision injection molds to ISO 9001 certified QA laboratories, Atlanta Furniture sets the benchmark in structural endurance, aesthetic refinement, and cost efficiency.
+              From precision injection molds to strict quality checks, Atlanta Furniture sets the benchmark in structural endurance, aesthetic refinement, and cost efficiency.
             </p>
           </div>
         </Reveal>

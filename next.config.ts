@@ -17,6 +17,31 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Testimonials page was removed; send old links to the Clients page.
+      { source: "/testimonials", destination: "/clients", permanent: true },
+      { source: "/testimonial", destination: "/clients", permanent: true },
+      // Office & Institutional sub-categories merged into Office Furniture.
+      ...["office-institutional", "institutional-furniture"].flatMap((base) => [
+        {
+          source: `/${base}/student-benches`,
+          destination: "/office-furniture/student-desk",
+          permanent: true,
+        },
+        {
+          source: `/${base}/student-desk`,
+          destination: "/office-furniture/student-desk",
+          permanent: true,
+        },
+        {
+          source: `/${base}/storage`,
+          destination: "/office-furniture/wardrobes",
+          permanent: true,
+        },
+      ]),
+    ];
+  },
   async rewrites() {
     return [
       {

@@ -5,17 +5,11 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Quality Certifications & Standards | Atlanta Furniture",
-  description: "ISO 9001:2015, 100% Virgin Polymer Testing, and Safety Compliance Certifications of Atlanta Furniture.",
+  description: "100% Virgin Polymer Testing and Safety Compliance Certifications of Atlanta Furniture.",
 };
 
 export default function CertificatesPage() {
   const certifications = [
-    {
-      title: "ISO 9001:2015 Quality Management System",
-      issuer: "International Quality Accreditation Council",
-      desc: "Certified manufacturing processes governing raw polymer grading, robotic pipe bending, and electrostatic powder coating.",
-      tag: "Active Quality System",
-    },
     {
       title: "100% Virgin Polypropylene Testing Certificate",
       issuer: "Polymer Material Testing Lab",

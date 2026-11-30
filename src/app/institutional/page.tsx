@@ -206,7 +206,7 @@ export default function InstitutionalPage() {
                 Volume Manufacturing
               </h4>
               <p className="text-xs text-slate-500">
-                High-capacity automated polymer molding and robotic steel fabrication with strict ISO QA checks.
+                High-capacity automated polymer molding and robotic steel fabrication with strict QA checks.
               </p>
             </div>
 

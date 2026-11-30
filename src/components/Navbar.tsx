@@ -261,7 +261,7 @@ export default function Navbar() {
 
             {/* Mobile Categories Accordion */}
             {navItems
-              .filter((item) => item.href !== "/" && item.href !== "/about" && item.href !== "/testimonials" && item.href !== "/contact")
+              .filter((item) => item.href !== "/" && item.href !== "/about" && item.href !== "/contact")
               .map((item) => {
                 const children = item.children || [];
                 const isAccordionOpen = mobileAccordion === item.label;
@@ -338,15 +338,6 @@ export default function Navbar() {
               }`}
             >
               ABOUT US
-            </Link>
-
-            <Link
-              href="/testimonials"
-              className={`px-3 py-2.5 rounded-lg text-sm font-bold uppercase ${
-                pathname === "/testimonials" ? "bg-sky-50 text-[#0090d0]" : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              TESTIMONIAL
             </Link>
 
             <Link

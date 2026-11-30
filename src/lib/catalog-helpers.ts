@@ -76,7 +76,6 @@ export function categoriesToNavItems(categories: StoredCategory[]): NavItem[] {
     { label: "HOME", href: "/" },
     ...catalogItems,
     { label: "ABOUT US", href: "/about" },
-    { label: "TESTIMONIAL", href: "/testimonials" },
     { label: "CONTACT", href: "/contact" },
   ];
 }

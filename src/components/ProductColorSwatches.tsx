@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { ProductColor } from "@/data/site";
 import { mediaUrl } from "@/lib/media";
+import { swatchStyle } from "@/lib/color-style";
 
 export default function ProductColorSwatches({
   colors,
@@ -56,7 +57,7 @@ export default function ProductColorSwatches({
               className={`relative overflow-hidden rounded-full border border-slate-200 shadow-sm ${swatch} ${
                 isActive ? "ring-2 ring-[#0090d0] ring-offset-2" : ""
               }`}
-              style={{ backgroundColor: color.hex }}
+              style={swatchStyle(color)}
               aria-label={color.name}
             >
               {color.image ? (

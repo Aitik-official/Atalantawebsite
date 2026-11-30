@@ -43,6 +43,8 @@ function displayPrice(value?: string, fallback = 0) {
   const trimmed = value?.trim() ?? "";
   if (!trimmed) return fallback ? formatPrice(fallback) : "";
   if (trimmed.includes("₹")) return trimmed;
+  // Keep text-only prices such as "Price on request" instead of turning them into ₹0.
+  if (!/\d/.test(trimmed)) return trimmed;
   return formatPrice(parsePrice(trimmed));
 }
 

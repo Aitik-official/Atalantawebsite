@@ -37,6 +37,7 @@ import type {
 } from "@/lib/catalog-types";
 import { mediaUrl } from "@/lib/media";
 import { PRESET_PRODUCT_COLORS } from "@/lib/product-colors";
+import { swatchStyle } from "@/lib/color-style";
 
 type Tab = "overview" | "products" | "categories" | "enquiries";
 
@@ -62,7 +63,14 @@ type CategoryFormState = {
   description: string;
   image: string;
   badge: string;
-  subcategories: Array<{ name: string; desc: string }>;
+  /** id/slug/filterKey are carried through edits so URLs and product matching stay stable. */
+  subcategories: Array<{
+    id?: string;
+    slug?: string;
+    filterKey?: string;
+    name: string;
+    desc: string;
+  }>;
 };
 
 const emptyProductForm = (): ProductFormState => ({
@@ -447,7 +455,13 @@ export default function AdminDashboard() {
       badge: category.badge,
       subcategories:
         category.subcategories.length > 0
-          ? category.subcategories.map((sub) => ({ name: sub.name, desc: sub.desc }))
+          ? category.subcategories.map((sub) => ({
+              id: sub.id,
+              slug: sub.slug,
+              filterKey: sub.filterKey,
+              name: sub.name,
+              desc: sub.desc,
+            }))
           : [{ name: "", desc: "" }],
     });
     setCategoryModal("edit");
@@ -1051,7 +1065,7 @@ export default function AdminDashboard() {
                                       key={`${color.name}-${color.hex}`}
                                       title={color.name}
                                       className="h-3 w-3 rounded-full border border-slate-200"
-                                      style={{ backgroundColor: color.hex }}
+                                      style={swatchStyle(color)}
                                     />
                                   ))}
                                 </span>
@@ -1744,6 +1758,8 @@ function ProductColorFields({
 }) {
   const [customName, setCustomName] = useState("");
   const [customHex, setCustomHex] = useState("#0090d0");
+  const [twoTone, setTwoTone] = useState(false);
+  const [customHex2, setCustomHex2] = useState("#ffffff");
 
   function togglePreset(preset: ProductColor) {
     const exists = colors.some(
@@ -1760,7 +1776,12 @@ function ProductColorFields({
     const name = customName.trim();
     if (!name) return;
     const existing = colors.find((color) => color.name.toLowerCase() === name.toLowerCase());
-    const next = { name, hex: customHex, image: existing?.image };
+    const next: ProductColor = {
+      name,
+      hex: customHex,
+      ...(twoTone ? { hex2: customHex2 } : {}),
+      ...(existing?.image ? { image: existing.image } : {}),
+    };
     const without = colors.filter((color) => color.name.toLowerCase() !== name.toLowerCase());
     onChange([...without, next]);
     setCustomName("");
@@ -1816,6 +1837,23 @@ function ProductColorFields({
           className="h-10 w-14 cursor-pointer rounded-lg border border-slate-300 bg-white p-1"
           aria-label="Custom colour"
         />
+        {twoTone ? (
+          <input
+            type="color"
+            value={customHex2}
+            onChange={(event) => setCustomHex2(event.target.value)}
+            className="h-10 w-14 cursor-pointer rounded-lg border border-slate-300 bg-white p-1"
+            aria-label="Second colour"
+          />
+        ) : null}
+        <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+          <input
+            type="checkbox"
+            checked={twoTone}
+            onChange={(event) => setTwoTone(event.target.checked)}
+          />
+          Two-tone
+        </label>
         <input
           value={customName}
           onChange={(event) => setCustomName(event.target.value)}
@@ -1844,7 +1882,7 @@ function ProductColorFields({
                 <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-800">
                   <span
                     className="h-4 w-4 rounded-full border border-slate-200"
-                    style={{ backgroundColor: color.hex }}
+                    style={swatchStyle(color)}
                   />
                   {color.name}
                 </span>
@@ -2071,10 +2109,15 @@ function sameImage(a?: string, b?: string) {
   return Boolean(left) && left === right;
 }
 
+function withoutImage(color: ProductColor): ProductColor {
+  const { image: _image, ...rest } = color;
+  return rest;
+}
+
 function stripImageFromColors(colors: ProductColor[], src: string): ProductColor[] {
   return colors.map((color) => {
     if (!sameImage(color.image, src)) return color;
-    return { name: color.name, hex: color.hex };
+    return withoutImage(color);
   });
 }
 
@@ -2107,7 +2150,7 @@ function ProductImagesField({
       if (!color.image) return color;
       const stillThere = nextImages.some((src) => sameImage(src, color.image));
       if (stillThere) return color;
-      return { name: color.name, hex: color.hex };
+      return withoutImage(color);
     });
     onChange({
       image: nextImages[0] || "",
@@ -2128,7 +2171,7 @@ function ProductImagesField({
     if (existing) {
       next = next.map((color) =>
         color.name.toLowerCase() === preset.name.toLowerCase()
-          ? { name: color.name, hex: preset.hex, image: src }
+          ? { ...color, hex: preset.hex, image: src }
           : color,
       );
     } else {
