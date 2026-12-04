@@ -37,7 +37,7 @@
     "image": "https://atlantaworld.in/admin/products/17164641970.png",
     "gallery": [
       "https://atlantaworld.in/admin/products/17164641970.png",
-      "/api/uploads/431c1dcf-ee62-7694-062f-c38d7ffdd6e4"
+      "/api/uploads/431c1dcf-ee62-7694-062f-c38d7ffdd6e4?v=2"
     ],
     "inStock": true,
     "rating": "4.6",
@@ -325,7 +325,7 @@
     "image": "https://atlantaworld.in/admin/products/17134389540.png",
     "gallery": [
       "https://atlantaworld.in/admin/products/17134389540.png",
-      "/api/uploads/820bcef6-4b52-93fe-3283-3cf679800f3d"
+      "/api/uploads/820bcef6-4b52-93fe-3283-3cf679800f3d?v=2"
     ],
     "inStock": true,
     "rating": "4.6",
@@ -399,11 +399,11 @@
     "price": "₹499",
     "priceNumber": 499,
     "mrp": "₹674",
-    "image": "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03",
+    "image": "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03?v=2",
     "gallery": [
-      "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03",
-      "/api/uploads/ac46abb0-9727-98fb-7595-eab2f1912490",
-      "/api/uploads/e6166f0c-3baa-fe47-d8ed-069667e95f80",
+      "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03?v=2",
+      "/api/uploads/ac46abb0-9727-98fb-7595-eab2f1912490?v=2",
+      "/api/uploads/e6166f0c-3baa-fe47-d8ed-069667e95f80?v=2",
       "https://atlantaworld.in/admin/products/17134393900.png"
     ],
     "inStock": true,
@@ -424,17 +424,17 @@
       {
         "name": "Green",
         "hex": "#4caf50",
-        "image": "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03"
+        "image": "/api/uploads/6feb0568-156e-1e0f-e067-12e19b20bc03?v=2"
       },
       {
         "name": "Orange",
         "hex": "#ea580c",
-        "image": "/api/uploads/ac46abb0-9727-98fb-7595-eab2f1912490"
+        "image": "/api/uploads/ac46abb0-9727-98fb-7595-eab2f1912490?v=2"
       },
       {
         "name": "Red",
         "hex": "#c41e3a",
-        "image": "/api/uploads/e6166f0c-3baa-fe47-d8ed-069667e95f80"
+        "image": "/api/uploads/e6166f0c-3baa-fe47-d8ed-069667e95f80?v=2"
       }
     ]
   },
@@ -2642,9 +2642,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/491c3adb-94bd-1976-e3ba-461ef4c9a0a6",
+    "image": "/api/uploads/491c3adb-94bd-1976-e3ba-461ef4c9a0a6?v=2",
     "gallery": [
-      "/api/uploads/491c3adb-94bd-1976-e3ba-461ef4c9a0a6"
+      "/api/uploads/491c3adb-94bd-1976-e3ba-461ef4c9a0a6?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -2682,9 +2682,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75",
+    "image": "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75?v=2",
     "gallery": [
-      "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75"
+      "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -2720,9 +2720,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e",
+    "image": "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e?v=2",
     "gallery": [
-      "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e"
+      "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -2758,9 +2758,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77",
+    "image": "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77?v=2",
     "gallery": [
-      "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77"
+      "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -2796,9 +2796,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7",
+    "image": "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7?v=2",
     "gallery": [
-      "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7"
+      "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -2834,9 +2834,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf",
+    "image": "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf?v=2",
     "gallery": [
-      "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf"
+      "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -2876,9 +2876,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88",
+    "image": "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88?v=2",
     "gallery": [
-      "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88"
+      "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -2916,9 +2916,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0",
+    "image": "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0?v=2",
     "gallery": [
-      "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0"
+      "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -2963,9 +2963,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf",
+    "image": "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf?v=2",
     "gallery": [
-      "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf"
+      "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3010,9 +3010,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616",
+    "image": "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616?v=2",
     "gallery": [
-      "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616"
+      "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3057,9 +3057,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013",
+    "image": "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013?v=2",
     "gallery": [
-      "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013"
+      "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3104,9 +3104,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd",
+    "image": "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd?v=2",
     "gallery": [
-      "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd"
+      "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3151,9 +3151,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677",
+    "image": "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677?v=2",
     "gallery": [
-      "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677"
+      "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3197,9 +3197,9 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2",
+    "image": "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2?v=2",
     "gallery": [
-      "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2"
+      "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3222,11 +3222,11 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c",
+    "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=2",
     "gallery": [
-      "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c",
-      "/api/uploads/635216e2-6637-d221-a753-39939242c0a0",
-      "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9"
+      "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=2",
+      "/api/uploads/635216e2-6637-d221-a753-39939242c0a0?v=2",
+      "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3241,17 +3241,17 @@
       {
         "name": "Blue",
         "hex": "#1e5fd0",
-        "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c"
+        "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=2"
       },
       {
         "name": "Red",
         "hex": "#c41e3a",
-        "image": "/api/uploads/635216e2-6637-d221-a753-39939242c0a0"
+        "image": "/api/uploads/635216e2-6637-d221-a753-39939242c0a0?v=2"
       },
       {
         "name": "Orange",
         "hex": "#ea580c",
-        "image": "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9"
+        "image": "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9?v=2"
       }
     ]
   },
@@ -3265,10 +3265,10 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725",
+    "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=2",
     "gallery": [
-      "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725",
-      "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46"
+      "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=2",
+      "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3283,12 +3283,12 @@
       {
         "name": "Green",
         "hex": "#4caf50",
-        "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725"
+        "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=2"
       },
       {
         "name": "Red",
         "hex": "#c41e3a",
-        "image": "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46"
+        "image": "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46?v=2"
       }
     ]
   },
@@ -3302,12 +3302,12 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591",
+    "image": "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591?v=2",
     "gallery": [
-      "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591",
-      "/api/uploads/0f2643c6-88cf-1533-edf8-86d28d0107c8",
-      "/api/uploads/69ac6a0a-9202-d0cd-d668-cefe8dc20ad0",
-      "/api/uploads/4ea324be-99a4-5b5c-9f6c-fb2b83ec7ed6"
+      "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591?v=2",
+      "/api/uploads/0f2643c6-88cf-1533-edf8-86d28d0107c8?v=2",
+      "/api/uploads/69ac6a0a-9202-d0cd-d668-cefe8dc20ad0?v=2",
+      "/api/uploads/4ea324be-99a4-5b5c-9f6c-fb2b83ec7ed6?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3336,11 +3336,11 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3",
+    "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=2",
     "gallery": [
-      "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3",
-      "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d",
-      "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629"
+      "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=2",
+      "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d?v=2",
+      "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3356,17 +3356,17 @@
       {
         "name": "Green",
         "hex": "#4caf50",
-        "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3"
+        "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=2"
       },
       {
         "name": "Red",
         "hex": "#c41e3a",
-        "image": "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d"
+        "image": "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d?v=2"
       },
       {
         "name": "Yellow",
         "hex": "#eab308",
-        "image": "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629"
+        "image": "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629?v=2"
       }
     ]
   },
@@ -3380,11 +3380,11 @@
     "price": "Price on request",
     "priceNumber": 0,
     "mrp": "",
-    "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595",
+    "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=2",
     "gallery": [
-      "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595",
-      "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687",
-      "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9"
+      "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=2",
+      "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687?v=2",
+      "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9?v=2"
     ],
     "inStock": true,
     "rating": "5.0",
@@ -3400,17 +3400,17 @@
       {
         "name": "Red",
         "hex": "#c41e3a",
-        "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595"
+        "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=2"
       },
       {
         "name": "White",
         "hex": "#f4f4f5",
-        "image": "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687"
+        "image": "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687?v=2"
       },
       {
         "name": "P.Blue",
         "hex": "#2563eb",
-        "image": "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9"
+        "image": "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9?v=2"
       }
     ]
   }

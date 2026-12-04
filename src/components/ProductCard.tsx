@@ -27,14 +27,14 @@ export default function ProductCard({ product, onQuickView, priority = false }: 
 
   return (
     <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
-      {/* Larger image area so product photos fill the card */}
-      <div className="relative aspect-[5/4] w-full min-h-[220px] sm:min-h-[260px] bg-gradient-to-b from-slate-50 to-white px-1.5 pt-1.5 pb-1 flex items-center justify-center overflow-hidden border-b border-slate-100">
+      {/* Tall image area: full product visible, no crop/zoom */}
+      <div className="relative aspect-square w-full min-h-[240px] sm:min-h-[280px] bg-gradient-to-b from-slate-50 to-white p-5 sm:p-6 flex items-center justify-center border-b border-slate-100">
         <img
           src={imgSrc}
           alt={product.title}
-          width={640}
-          height={512}
-          className="h-full w-full object-contain scale-110 transition-transform duration-300 group-hover:scale-125"
+          width={800}
+          height={800}
+          className="max-h-full max-w-full h-auto w-auto object-contain"
           onError={() => {
             setImgSrc("/admin/products/17164641970.png");
           }}
@@ -43,13 +43,13 @@ export default function ProductCard({ product, onQuickView, priority = false }: 
           fetchPriority={priority ? "high" : "auto"}
         />
 
-        {/* Badge Tags */}
-        <div className="absolute left-3 top-3 flex flex-col gap-1.5 z-10">
-          <span className="rounded-md bg-white/95 backdrop-blur-md px-2.5 py-1 text-[10px] font-bold text-[#0090d0] uppercase tracking-wider border border-[#0090d0]/30 shadow-sm">
+        {/* Badge Tags — kept small so they don't cover the product */}
+        <div className="absolute left-2.5 top-2.5 flex flex-col gap-1 z-10 pointer-events-none">
+          <span className="rounded-md bg-white/95 backdrop-blur-md px-2 py-0.5 text-[9px] font-bold text-[#0090d0] uppercase tracking-wider border border-[#0090d0]/30 shadow-sm">
             {product.subcategory}
           </span>
           {product.tags && product.tags[0] && (
-            <span className="rounded-md bg-[#e31e24] px-2 py-0.5 text-[9px] font-extrabold text-white uppercase tracking-wider shadow-sm">
+            <span className="rounded-md bg-[#e31e24] px-1.5 py-0.5 text-[8px] font-extrabold text-white uppercase tracking-wider shadow-sm w-fit">
               {product.tags[0]}
             </span>
           )}
