@@ -27,14 +27,14 @@ export default function ProductCard({ product, onQuickView, priority = false }: 
 
   return (
     <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
-      {/* Tall image area: full product visible, no crop/zoom */}
-      <div className="relative aspect-square w-full min-h-[240px] sm:min-h-[280px] bg-gradient-to-b from-slate-50 to-white p-5 sm:p-6 flex items-center justify-center border-b border-slate-100">
+      {/* Large product photo — fills the card so customers can see the item clearly */}
+      <div className="relative aspect-[4/5] w-full min-h-[260px] sm:min-h-[300px] bg-gradient-to-b from-slate-50 to-white p-2 sm:p-2.5 flex items-center justify-center overflow-hidden border-b border-slate-100">
         <img
           src={imgSrc}
           alt={product.title}
           width={800}
-          height={800}
-          className="max-h-full max-w-full h-auto w-auto object-contain"
+          height={1000}
+          className="h-full w-full object-contain"
           onError={() => {
             setImgSrc("/admin/products/17164641970.png");
           }}

@@ -39,7 +39,7 @@ export default function ProductColorImage({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 to-white p-4 sm:p-5 shadow-sm">
+      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 to-white p-2 sm:p-3 shadow-sm">
         <img
           src={current}
           alt={active ? `${title} - ${active.name}` : title}

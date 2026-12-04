@@ -11,7 +11,7 @@ import { MongoClient } from "mongodb";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const apply = process.argv.includes("--apply");
-const VERSION = "2";
+const VERSION = "3";
 const RE = /(\/api\/uploads\/[0-9a-f-]{36})(?:\?[^"'\s]*)?/gi;
 
 function versioned(url) {
