@@ -253,11 +253,12 @@ export default function ProductCatalog({
       {/* Products Grid */}
       {displayedProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
-          {displayedProducts.map((product) => (
+          {displayedProducts.map((product, index) => (
             <ProductCard
               key={product.id}
               product={product}
               onQuickView={(p) => setQuickViewProduct(p)}
+              priority={index < 4}
             />
           ))}
         </div>

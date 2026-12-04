@@ -39,11 +39,15 @@ export default function ProductColorImage({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-8 shadow-sm">
+      <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-3xl border border-slate-200/90 bg-gradient-to-b from-slate-50 to-white p-4 sm:p-5 shadow-sm">
         <img
           src={current}
           alt={active ? `${title} - ${active.name}` : title}
-          className="max-h-full max-w-full object-contain"
+          width={800}
+          height={800}
+          className="h-full w-full object-contain"
+          decoding="async"
+          fetchPriority="high"
         />
         <span className="absolute left-4 top-4 rounded-full bg-[#0090d0] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
           {subcategory}
@@ -85,11 +89,19 @@ export default function ProductColorImage({
                   }
                   setManualImage(img);
                 }}
-                className={`flex aspect-square items-center justify-center overflow-hidden rounded-xl border bg-white p-2 shadow-sm ${
+                className={`flex aspect-square items-center justify-center overflow-hidden rounded-xl border bg-white p-1.5 shadow-sm ${
                   isActive ? "border-[#0090d0]" : "border-slate-200"
                 }`}
               >
-                <img src={img} alt="" className="h-full w-full object-contain" />
+                <img
+                  src={img}
+                  alt=""
+                  width={160}
+                  height={160}
+                  className="h-full w-full object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
               </button>
             );
           })}

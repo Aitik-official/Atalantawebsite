@@ -41,11 +41,14 @@ export default function ProductQuickViewModal({ product, onClose }: QuickViewPro
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {/* Left: Product Images */}
           <div className="flex flex-col gap-3">
-            <div className="relative aspect-square w-full rounded-2xl bg-slate-50 border border-slate-200 p-4 flex items-center justify-center overflow-hidden">
+            <div className="relative aspect-square w-full rounded-2xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 p-3 flex items-center justify-center overflow-hidden">
               <img
                 src={currentImg}
                 alt={product.title}
-                className="max-h-full max-w-full object-contain transition duration-300 hover:scale-105"
+                width={640}
+                height={640}
+                className="h-full w-full object-contain transition duration-300 hover:scale-105"
+                decoding="async"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
                     "/admin/products/17164641970.png";

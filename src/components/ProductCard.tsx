@@ -10,9 +10,11 @@ import { swatchStyle } from "@/lib/color-style";
 interface ProductCardProps {
   product: ProductItem;
   onQuickView: (product: ProductItem) => void;
+  /** Eager-load the first visible cards so the grid paints faster. */
+  priority?: boolean;
 }
 
-export default function ProductCard({ product, onQuickView }: ProductCardProps) {
+export default function ProductCard({ product, onQuickView, priority = false }: ProductCardProps) {
   const [imgSrc, setImgSrc] = useState(mediaUrl(product.image));
 
   useEffect(() => {
@@ -25,16 +27,20 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
 
   return (
     <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
-      {/* Top Image Container - Full Fit & No Cutting */}
-      <div className="relative h-48 sm:h-52 w-full bg-white p-3 flex items-center justify-center overflow-hidden border-b border-slate-100">
+      {/* Larger image area so product photos fill the card */}
+      <div className="relative aspect-[5/4] w-full min-h-[220px] sm:min-h-[260px] bg-gradient-to-b from-slate-50 to-white px-1.5 pt-1.5 pb-1 flex items-center justify-center overflow-hidden border-b border-slate-100">
         <img
           src={imgSrc}
           alt={product.title}
-          className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          width={640}
+          height={512}
+          className="h-full w-full object-contain scale-110 transition-transform duration-300 group-hover:scale-125"
           onError={() => {
             setImgSrc("/admin/products/17164641970.png");
           }}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          fetchPriority={priority ? "high" : "auto"}
         />
 
         {/* Badge Tags */}
