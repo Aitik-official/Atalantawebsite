@@ -1919,9 +1919,34 @@ function ProductColorFields({
 }
 
 async function uploadAdminImage(file: File) {
+  const { compressImageForUpload, looksLikeImageFile } = await import("@/lib/compress-image");
+  if (!looksLikeImageFile(file)) {
+    throw new Error("Use a JPG, PNG, or WebP image.");
+  }
+
+  let prepared: File;
+  try {
+    prepared = await compressImageForUpload(file);
+  } catch (error) {
+    throw new Error(error instanceof Error ? error.message : "Could not prepare image.");
+  }
+
   const form = new FormData();
-  form.append("image", file);
-  const response = await fetch("/api/admin/upload", { method: "POST", body: form });
+  form.append("image", prepared, prepared.name);
+
+  let response: Response;
+  try {
+    response = await fetch("/api/admin/upload", {
+      method: "POST",
+      body: form,
+      credentials: "same-origin",
+    });
+  } catch {
+    throw new Error(
+      "Upload failed to reach the server. The photo may be too large or your session expired — sign in again and retry.",
+    );
+  }
+
   const text = await response.text();
   let data: { ok?: boolean; image?: string; error?: string } = {};
   try {
@@ -1930,7 +1955,9 @@ async function uploadAdminImage(file: File) {
     throw new Error(
       response.status === 413
         ? "Image is too large. Use a file under 4 MB."
-        : "Upload failed. Check MongoDB is configured on the server.",
+        : response.status === 401
+          ? "Sign in required. Refresh the admin page and log in again."
+          : "Upload failed. Check MongoDB is configured on the server.",
     );
   }
   if (!response.ok || !data?.ok || !data.image) {
