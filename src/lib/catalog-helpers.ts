@@ -157,28 +157,29 @@ export function normalizeSubcategories(
   items: CategorySubInput[] = [],
 ): StoredSubcategory[] {
   const taken = new Set<string>();
-  return items
-    .map((item, index) => {
-      const name = item.name.trim();
-      if (!name) return null;
-      const slug = uniqueSlug(slugify(item.slug || name), taken);
-      taken.add(slug);
-      return {
-        id: item.id || `${parent.slug}--${slug}`,
-        name,
-        slug,
-        filterKey: (item.filterKey || name).trim(),
-        desc: (item.desc || "").trim(),
-        href: item.href || `${parent.href.replace(/\/$/, "")}/${slug}`,
-        visible: item.visible !== false,
-        displayOrder:
-          typeof item.displayOrder === "number" && Number.isFinite(item.displayOrder)
-            ? item.displayOrder
-            : index,
-      };
-    })
-    .filter((item): item is StoredSubcategory => Boolean(item))
-    .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+  const normalized: StoredSubcategory[] = [];
+
+  items.forEach((item, index) => {
+    const name = item.name.trim();
+    if (!name) return;
+    const slug = uniqueSlug(slugify(item.slug || name), taken);
+    taken.add(slug);
+    normalized.push({
+      id: item.id || `${parent.slug}--${slug}`,
+      name,
+      slug,
+      filterKey: (item.filterKey || name).trim(),
+      desc: (item.desc || "").trim(),
+      href: item.href || `${parent.href.replace(/\/$/, "")}/${slug}`,
+      visible: item.visible !== false,
+      displayOrder:
+        typeof item.displayOrder === "number" && Number.isFinite(item.displayOrder)
+          ? item.displayOrder
+          : index,
+    });
+  });
+
+  return normalized.sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
 }
 
 function toTitle(value: string) {
