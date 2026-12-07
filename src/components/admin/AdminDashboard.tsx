@@ -418,6 +418,11 @@ export default function AdminDashboard() {
       }
       setProductModal(null);
       setNotice(editingProduct ? "Product updated." : "Product added to the catalog.");
+      try {
+        sessionStorage.removeItem("atlanta-catalog-v1");
+      } catch {
+        // ignore
+      }
       await loadAll();
     } catch {
       setError("Could not save product.");

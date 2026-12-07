@@ -12,14 +12,24 @@ import type {
   ProductItem,
   StoredCategory,
 } from "./catalog-types";
-import { readFallbackCategories, readFallbackProducts } from "./json-store";
+import {
+  readFallbackCategories,
+  readFallbackProducts,
+  writeFallbackCategories,
+  writeFallbackProducts,
+} from "./json-store";
 import { ensureMongoSeeded } from "./mongo-seed";
 import { mediaUrl, withProductMedia } from "./media";
-import { describeMongoError, getCollection, stripMongoId } from "./mongodb";
+import {
+  describeMongoError,
+  getCollection,
+  isMongoConfigured,
+  stripMongoId,
+} from "./mongodb";
 import { normalizeProductColors } from "./product-colors";
 
-type ProductDoc = ProductItem & { createdAt: string };
-type CategoryDoc = StoredCategory & { createdAt: string };
+type ProductDoc = ProductItem & { createdAt: string; updatedAt?: string };
+type CategoryDoc = StoredCategory & { createdAt: string; updatedAt?: string };
 
 async function productsCol() {
   return getCollection<ProductDoc>("products");
@@ -65,6 +75,12 @@ function toCategory(doc: CategoryDoc): StoredCategory {
 }
 
 export async function getProducts(): Promise<ProductItem[]> {
+  // Only use the bundled JSON when Mongo is not configured. If Mongo is configured
+  // but fails, throw — silently returning stale JSON made admin edits look like
+  // they "reverted" after every refresh on the live site.
+  if (!isMongoConfigured()) {
+    return readFallbackProducts();
+  }
   try {
     const col = await productsCol();
     let docs = await col.find({}).sort({ createdAt: -1 }).toArray();
@@ -76,11 +92,14 @@ export async function getProducts(): Promise<ProductItem[]> {
     return docs.map(toProduct);
   } catch (error) {
     console.error("[catalog] getProducts failed:", describeMongoError(error));
-    return readFallbackProducts();
+    throw error;
   }
 }
 
 export async function getCategories(): Promise<StoredCategory[]> {
+  if (!isMongoConfigured()) {
+    return readFallbackCategories();
+  }
   try {
     const col = await categoriesCol();
     let docs = await col.find({}).sort({ createdAt: 1 }).toArray();
@@ -92,7 +111,29 @@ export async function getCategories(): Promise<StoredCategory[]> {
     return docs.map(toCategory);
   } catch (error) {
     console.error("[catalog] getCategories failed:", describeMongoError(error));
-    return readFallbackCategories();
+    throw error;
+  }
+}
+
+async function syncProductFallback() {
+  try {
+    if (!isMongoConfigured()) return;
+    const col = await productsCol();
+    const docs = await col.find({}).sort({ createdAt: -1 }).toArray();
+    await writeFallbackProducts(docs.map(toProduct));
+  } catch {
+    // ignore
+  }
+}
+
+async function syncCategoryFallback() {
+  try {
+    if (!isMongoConfigured()) return;
+    const col = await categoriesCol();
+    const docs = await col.find({}).sort({ createdAt: 1 }).toArray();
+    await writeFallbackCategories(docs.map(toCategory));
+  } catch {
+    // ignore
   }
 }
 
@@ -137,6 +178,7 @@ export async function createProduct(input: ProductInput) {
   };
 
   await col.insertOne(product);
+  await syncProductFallback();
   return toProduct(product);
 }
 
@@ -148,7 +190,8 @@ export async function updateProduct(id: string, input: ProductInput) {
   const title = input.title.trim() || current.title;
   const category = input.category.trim() || current.category;
   const priceNumber = input.priceNumber ?? parsePrice(input.price ?? current.price);
-  const image = input.image?.trim() ?? current.image;
+  // Keep the existing image when the form sends an empty string.
+  const image = (input.image ?? current.image)?.trim() || current.image;
   const gallery = (input.gallery || current.gallery || [])
     .map((item) => item.trim())
     .filter(Boolean);
@@ -174,15 +217,19 @@ export async function updateProduct(id: string, input: ProductInput) {
     specifications: input.specifications ?? current.specifications,
     colors:
       input.colors != null ? normalizeProductColors(input.colors) : current.colors || [],
+    createdAt: current.createdAt,
+    updatedAt: new Date().toISOString(),
   };
 
   await col.replaceOne({ _id: current._id }, next);
+  await syncProductFallback();
   return toProduct(next);
 }
 
 export async function deleteProduct(id: string) {
   const col = await productsColReady();
   const result = await col.deleteOne({ $or: [{ id }, { slug: id }] });
+  if (result.deletedCount > 0) await syncProductFallback();
   return result.deletedCount > 0;
 }
 
@@ -214,6 +261,7 @@ export async function createCategory(input: CategoryInput) {
   category.subcategories = normalizeSubcategories(category, input.subcategories);
 
   await col.insertOne(category);
+  await syncCategoryFallback();
   return toCategory(category);
 }
 
@@ -238,6 +286,7 @@ export async function updateCategory(id: string, input: CategoryInput) {
   next.subcategories = normalizeSubcategories(next, input.subcategories ?? current.subcategories);
 
   await col.replaceOne({ _id: current._id }, next);
+  await syncCategoryFallback();
   return toCategory(next);
 }
 
@@ -258,6 +307,7 @@ export async function deleteCategory(id: string) {
   }
 
   await categories.deleteOne({ _id: target._id });
+  await syncCategoryFallback();
   return { ok: true as const };
 }
 

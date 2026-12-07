@@ -2,22 +2,22 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from "react";
-import { products as seedProducts } from "@/data/site";
-import { withProductMedia } from "@/lib/media";
 import {
   categoriesToNavItems,
   filterProductsForCategory,
   findCategoryBySlug,
   findSubcategoryBySlug,
-  seedCategories,
 } from "@/lib/catalog-helpers";
 import type { ProductItem, StoredCategory } from "@/lib/catalog-types";
+
+const CATALOG_CACHE_KEY = "atlanta-catalog-v1";
 
 type CatalogContextValue = {
   products: ProductItem[];
@@ -30,25 +30,67 @@ type CatalogContextValue = {
     subSlug: string,
   ) => ReturnType<typeof findSubcategoryBySlug>;
   productsFor: (categorySlug: string, subcategorySlug?: string) => ProductItem[];
+  refreshCatalog: () => Promise<void>;
 };
 
 const CatalogContext = createContext<CatalogContextValue | null>(null);
 
+function writeCachedCatalog(products: ProductItem[], categories: StoredCategory[]) {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(
+      CATALOG_CACHE_KEY,
+      JSON.stringify({ products, categories, savedAt: Date.now() }),
+    );
+  } catch {
+    // ignore quota / private mode
+  }
+}
+
+async function fetchCatalog() {
+  const response = await fetch("/api/catalog", { cache: "no-store" });
+  const data = (await response.json()) as {
+    ok?: boolean;
+    products?: ProductItem[];
+    categories?: StoredCategory[];
+  };
+  if (!response.ok || !data?.ok) {
+    throw new Error("Could not load catalog.");
+  }
+  return {
+    products: Array.isArray(data.products) ? data.products : [],
+    categories: Array.isArray(data.categories) ? data.categories : [],
+  };
+}
+
 export function CatalogProvider({ children }: { children: ReactNode }) {
-  const [products, setProducts] = useState<ProductItem[]>(() =>
-    seedProducts.map((product) => withProductMedia(product)),
-  );
-  const [categories, setCategories] = useState<StoredCategory[]>(() => seedCategories());
+  // Never seed from the bundled atlanta-furniture.json — that stale copy was
+  // overwriting admin/Mongo edits after every refresh.
+  const [products, setProducts] = useState<ProductItem[]>([]);
+  const [categories, setCategories] = useState<StoredCategory[]>([]);
   const [ready, setReady] = useState(false);
+
+  const applyCatalog = useCallback((next: {
+    products: ProductItem[];
+    categories: StoredCategory[];
+  }) => {
+    setProducts(next.products);
+    setCategories(next.categories);
+    writeCachedCatalog(next.products, next.categories);
+  }, []);
+
+  const refreshCatalog = useCallback(async () => {
+    const next = await fetchCatalog();
+    applyCatalog(next);
+    setReady(true);
+  }, [applyCatalog]);
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/catalog")
-      .then((response) => response.json())
-      .then((data) => {
-        if (cancelled || !data?.ok) return;
-        if (Array.isArray(data.products)) setProducts(data.products);
-        if (Array.isArray(data.categories)) setCategories(data.categories);
+    // Fetch live Mongo catalog on every mount; never keep the old bundled seed.
+    void fetchCatalog()
+      .then((next) => {
+        if (!cancelled) applyCatalog(next);
       })
       .catch(() => undefined)
       .finally(() => {
@@ -57,7 +99,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [applyCatalog]);
 
   const value = useMemo<CatalogContextValue>(
     () => ({
@@ -70,8 +112,9 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
         findSubcategoryBySlug(categories, categorySlug, subSlug),
       productsFor: (categorySlug, subcategorySlug) =>
         filterProductsForCategory(products, categories, categorySlug, subcategorySlug),
+      refreshCatalog,
     }),
-    [products, categories, ready],
+    [products, categories, ready, refreshCatalog],
   );
 
   return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;
