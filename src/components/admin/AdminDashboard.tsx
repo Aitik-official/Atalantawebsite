@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowRightLeft,
   Filter,
   Inbox,
   Layers,
@@ -152,6 +153,13 @@ export default function AdminDashboard() {
   const [editingProduct, setEditingProduct] = useState<ProductItem | null>(null);
   const [productForm, setProductForm] = useState<ProductFormState>(emptyProductForm);
   const [savingProduct, setSavingProduct] = useState(false);
+  const [selectedProductIds, setSelectedProductIds] = useState<string[]>([]);
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [transferModal, setTransferModal] = useState<{
+    ids: string[];
+    category: string;
+    subcategory: string;
+  } | null>(null);
 
   const [categoryModal, setCategoryModal] = useState<"create" | "edit" | null>(null);
   const [editingCategory, setEditingCategory] = useState<StoredCategory | null>(null);
@@ -262,6 +270,9 @@ export default function AdminDashboard() {
   const selectedCategorySubs =
     categories.find((category) => category.categoryKey === productForm.category)?.subcategories ||
     [];
+  const transferCategorySubs =
+    categories.find((category) => category.categoryKey === transferModal?.category)
+      ?.subcategories || [];
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -278,6 +289,17 @@ export default function AdminDashboard() {
       );
     });
   }, [products, query, productCategory]);
+
+  const filteredProductIds = useMemo(
+    () => filteredProducts.map((product) => product.id),
+    [filteredProducts],
+  );
+  const allFilteredSelected =
+    filteredProductIds.length > 0 &&
+    filteredProductIds.every((id) => selectedProductIds.includes(id));
+  const someFilteredSelected = filteredProductIds.some((id) =>
+    selectedProductIds.includes(id),
+  );
 
   const productGroups = useMemo(() => {
     const groups = categories.map((category) => ({
@@ -447,8 +469,115 @@ export default function AdminDashboard() {
       setError(data?.error || "Could not delete product.");
       return;
     }
+    setSelectedProductIds((ids) => ids.filter((id) => id !== product.id));
     setNotice("Product deleted.");
     await loadAll();
+  }
+
+  function toggleProductSelected(productId: string) {
+    setSelectedProductIds((ids) =>
+      ids.includes(productId) ? ids.filter((id) => id !== productId) : [...ids, productId],
+    );
+  }
+
+  function toggleSelectAllFiltered() {
+    setSelectedProductIds((ids) => {
+      if (allFilteredSelected) {
+        return ids.filter((id) => !filteredProductIds.includes(id));
+      }
+      return Array.from(new Set([...ids, ...filteredProductIds]));
+    });
+  }
+
+  function openTransferModal(ids: string[]) {
+    if (ids.length === 0) return;
+    const first = products.find((product) => product.id === ids[0]);
+    setTransferModal({
+      ids,
+      category: first?.category || categories[0]?.categoryKey || "",
+      subcategory: ids.length === 1 ? first?.subcategory || "" : "",
+    });
+  }
+
+  async function runBulkDelete(ids: string[]) {
+    if (ids.length === 0) return;
+    if (
+      !confirm(
+        `Delete ${ids.length} selected product${ids.length === 1 ? "" : "s"} from the catalog?`,
+      )
+    ) {
+      return;
+    }
+    setBulkBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/admin/products/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "delete", ids }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        setError(data?.error || "Could not delete selected products.");
+        return;
+      }
+      setSelectedProductIds([]);
+      setNotice(`Deleted ${data.deleted ?? ids.length} product${ids.length === 1 ? "" : "s"}.`);
+      try {
+        sessionStorage.removeItem("atlanta-catalog-v1");
+      } catch {
+        // ignore
+      }
+      await loadAll();
+    } catch {
+      setError("Could not delete selected products.");
+    } finally {
+      setBulkBusy(false);
+    }
+  }
+
+  async function saveTransfer(event: React.FormEvent) {
+    event.preventDefault();
+    if (!transferModal || transferModal.ids.length === 0) return;
+    if (!transferModal.category.trim()) {
+      setError("Choose a target category.");
+      return;
+    }
+    setBulkBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/admin/products/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "transfer",
+          ids: transferModal.ids,
+          category: transferModal.category,
+          subcategory: transferModal.subcategory,
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        setError(data?.error || "Could not transfer products.");
+        return;
+      }
+      const count = transferModal.ids.length;
+      setTransferModal(null);
+      setSelectedProductIds([]);
+      setNotice(
+        `Transferred ${count} product${count === 1 ? "" : "s"} to ${transferModal.category}.`,
+      );
+      try {
+        sessionStorage.removeItem("atlanta-catalog-v1");
+      } catch {
+        // ignore
+      }
+      await loadAll();
+    } catch {
+      setError("Could not transfer products.");
+    } finally {
+      setBulkBusy(false);
+    }
   }
 
   function openCreateCategory() {
@@ -1032,7 +1161,10 @@ export default function AdminDashboard() {
               </p>
               <FilterPills
                 value={productCategory}
-                onChange={setProductCategory}
+                onChange={(value) => {
+                  setProductCategory(value);
+                  setSelectedProductIds([]);
+                }}
                 items={[
                   { id: "all", label: "All", count: products.length },
                   ...categories.map((category) => ({
@@ -1049,10 +1181,54 @@ export default function AdminDashboard() {
                 Showing {filteredProducts.length} product{filteredProducts.length === 1 ? "" : "s"}
               </p>
             </div>
+
+            <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={allFilteredSelected}
+                    ref={(el) => {
+                      if (el) el.indeterminate = someFilteredSelected && !allFilteredSelected;
+                    }}
+                    onChange={toggleSelectAllFiltered}
+                    className="h-4 w-4 rounded border-slate-300"
+                  />
+                  Select all shown
+                </label>
+                <span className="text-xs font-semibold text-slate-500">
+                  {selectedProductIds.length} selected
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={selectedProductIds.length === 0 || bulkBusy}
+                  onClick={() => openTransferModal(selectedProductIds)}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0090d0] px-3.5 py-2 text-sm font-bold text-white hover:bg-[#0073ab] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <ArrowRightLeft className="h-4 w-4" />
+                  Transfer
+                </button>
+                <button
+                  type="button"
+                  disabled={selectedProductIds.length === 0 || bulkBusy}
+                  onClick={() => void runBulkDelete(selectedProductIds)}
+                  className="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-3.5 py-2 text-sm font-bold text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Trash2 className="h-4 w-4" />
+                  Delete
+                </button>
+              </div>
+            </div>
+
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[720px] text-left text-sm">
+              <table className="w-full min-w-[780px] text-left text-sm">
                 <thead className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
                   <tr>
+                    <th className="py-3 pr-3 w-10">
+                      <span className="sr-only">Select</span>
+                    </th>
                     <th className="py-3 pr-3">Product</th>
                     <th className="py-3 pr-3">Category</th>
                     <th className="py-3 pr-3">Price</th>
@@ -1065,7 +1241,7 @@ export default function AdminDashboard() {
                     {productCategory === "all" && productGroups.length > 1 ? (
                       <tr className="bg-slate-50">
                         <td
-                          colSpan={5}
+                          colSpan={6}
                           className="py-2.5 pr-3 text-xs font-extrabold uppercase tracking-wider text-slate-600"
                         >
                           {group.name}
@@ -1075,8 +1251,22 @@ export default function AdminDashboard() {
                         </td>
                       </tr>
                     ) : null}
-                    {group.items.map((product) => (
-                      <tr key={product.id} className="border-b border-slate-100">
+                    {group.items.map((product) => {
+                      const selected = selectedProductIds.includes(product.id);
+                      return (
+                      <tr
+                        key={product.id}
+                        className={`border-b border-slate-100 ${selected ? "bg-sky-50/60" : ""}`}
+                      >
+                        <td className="py-3 pr-3">
+                          <input
+                            type="checkbox"
+                            checked={selected}
+                            onChange={() => toggleProductSelected(product.id)}
+                            className="h-4 w-4 rounded border-slate-300"
+                            aria-label={`Select ${product.title}`}
+                          />
+                        </td>
                         <td className="py-3 pr-3">
                           <div className="flex items-center gap-3">
                             <img
@@ -1119,20 +1309,33 @@ export default function AdminDashboard() {
                         </td>
                         <td className="py-3 text-right">
                           <button
+                            type="button"
+                            onClick={() => openTransferModal([product.id])}
+                            className="mr-2 inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100"
+                            title="Transfer"
+                          >
+                            <ArrowRightLeft className="h-3.5 w-3.5" />
+                            Transfer
+                          </button>
+                          <button
+                            type="button"
                             onClick={() => openEditProduct(product)}
                             className="mr-2 inline-flex rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+                            title="Edit"
                           >
                             <Pencil className="h-4 w-4" />
                           </button>
                           <button
+                            type="button"
                             onClick={() => void removeProduct(product)}
                             className="inline-flex rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
+                            title="Delete"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </td>
                       </tr>
-                    ))}
+                    )})}
                   </tbody>
                 ))}
               </table>
@@ -1571,6 +1774,108 @@ export default function AdminDashboard() {
             >
               {savingProduct ? "Saving..." : "Save product"}
             </button>
+          </form>
+        </Modal>
+      ) : null}
+
+      {transferModal ? (
+        <Modal
+          title={
+            transferModal.ids.length === 1
+              ? "Transfer product"
+              : `Transfer ${transferModal.ids.length} products`
+          }
+          onClose={() => (bulkBusy ? null : setTransferModal(null))}
+        >
+          <form onSubmit={saveTransfer} className="space-y-3">
+            <p className="rounded-xl border border-sky-100 bg-sky-50 px-3 py-2 text-sm text-slate-700">
+              Move the selected product{transferModal.ids.length === 1 ? "" : "s"} into another
+              main category and subcategory. This updates the live catalog immediately.
+            </p>
+            <label className="block">
+              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                Target main category
+              </span>
+              <select
+                required
+                value={transferModal.category}
+                onChange={(event) =>
+                  setTransferModal((current) =>
+                    current
+                      ? {
+                          ...current,
+                          category: event.target.value,
+                          subcategory: "",
+                        }
+                      : current,
+                  )
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+              >
+                <option value="">Select category</option>
+                {[...categories]
+                  .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                  .map((category) => (
+                    <option key={category.id} value={category.categoryKey}>
+                      {category.name}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                Target subcategory
+              </span>
+              {transferCategorySubs.length > 0 ? (
+                <select
+                  value={transferModal.subcategory}
+                  onChange={(event) =>
+                    setTransferModal((current) =>
+                      current ? { ...current, subcategory: event.target.value } : current,
+                    )
+                  }
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                >
+                  <option value="">Select subcategory</option>
+                  {[...transferCategorySubs]
+                    .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                    .map((sub) => (
+                      <option key={sub.id} value={sub.filterKey}>
+                        {sub.name}
+                      </option>
+                    ))}
+                </select>
+              ) : (
+                <input
+                  value={transferModal.subcategory}
+                  onChange={(event) =>
+                    setTransferModal((current) =>
+                      current ? { ...current, subcategory: event.target.value } : current,
+                    )
+                  }
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                  placeholder="Optional subcategory"
+                />
+              )}
+            </label>
+            <div className="flex gap-2 pt-1">
+              <button
+                type="button"
+                disabled={bulkBusy}
+                onClick={() => setTransferModal(null)}
+                className="flex-1 rounded-xl border border-slate-300 py-3 text-sm font-bold uppercase tracking-wider text-slate-700 disabled:opacity-60"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={bulkBusy || !transferModal.category}
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0090d0] py-3 text-sm font-bold uppercase tracking-wider text-white disabled:opacity-60"
+              >
+                <ArrowRightLeft className="h-4 w-4" />
+                {bulkBusy ? "Transferring..." : "Transfer now"}
+              </button>
+            </div>
           </form>
         </Modal>
       ) : null}

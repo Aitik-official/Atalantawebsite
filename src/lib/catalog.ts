@@ -234,6 +234,48 @@ export async function deleteProduct(id: string) {
   return result.deletedCount > 0;
 }
 
+export async function bulkDeleteProducts(ids: string[]) {
+  const uniqueIds = Array.from(new Set(ids.map((id) => id.trim()).filter(Boolean)));
+  if (uniqueIds.length === 0) return { deleted: 0 };
+
+  const col = await productsColReady();
+  const result = await col.deleteMany({
+    $or: [{ id: { $in: uniqueIds } }, { slug: { $in: uniqueIds } }],
+  });
+  if (result.deletedCount > 0) await syncProductFallback();
+  return { deleted: result.deletedCount ?? 0 };
+}
+
+export async function bulkTransferProducts(
+  ids: string[],
+  category: string,
+  subcategory = "",
+) {
+  const uniqueIds = Array.from(new Set(ids.map((id) => id.trim()).filter(Boolean)));
+  const nextCategory = category.trim();
+  if (uniqueIds.length === 0) throw new Error("Select at least one product.");
+  if (!nextCategory) throw new Error("Target category is required.");
+
+  const col = await productsColReady();
+  const result = await col.updateMany(
+    { $or: [{ id: { $in: uniqueIds } }, { slug: { $in: uniqueIds } }] },
+    {
+      $set: {
+        category: nextCategory,
+        subcategory: subcategory.trim(),
+        updatedAt: new Date().toISOString(),
+      },
+    },
+  );
+  if ((result.modifiedCount ?? 0) > 0 || (result.matchedCount ?? 0) > 0) {
+    await syncProductFallback();
+  }
+  return {
+    matched: result.matchedCount ?? 0,
+    modified: result.modifiedCount ?? 0,
+  };
+}
+
 export async function createCategory(input: CategoryInput) {
   const col = await categoriesColReady();
   const name = input.name.trim();
