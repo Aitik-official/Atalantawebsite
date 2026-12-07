@@ -126,6 +126,7 @@ export function findSubcategoryBySlug(
         (normalizedSub === "dining-tables" && sub.slug === "others") ||
         (normalizedSub === "stools" && sub.slug === "others") ||
         (normalizedSub === "shoe-racks" && sub.slug === "cabinets") ||
+        (normalizedSub === "visitor-chair" && sub.slug === "visitor-chairs") ||
         (normalizedSub === "ward-robes" && sub.slug === "wardrobes") ||
         (normalizedSub === "ward-robesg" && sub.slug === "wardrobes"),
     ) || null

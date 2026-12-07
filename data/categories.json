@@ -154,16 +154,6 @@
         "displayOrder": 1
       },
       {
-        "id": "office-institutional--visitor-chair",
-        "name": "Visitor Chair",
-        "slug": "visitor-chair",
-        "filterKey": "Institutional Visitor Chairs",
-        "href": "/office-institutional/visitor-chair",
-        "desc": "Conference and airport-style multi-seater waiting area tandem chairs.",
-        "visible": true,
-        "displayOrder": 2
-      },
-      {
         "id": "office-institutional--hostel-beds",
         "name": "Hostel Beds",
         "slug": "hostel-beds",

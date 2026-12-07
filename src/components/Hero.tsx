@@ -146,13 +146,6 @@ export default function Hero() {
           image: "/admin/products/17169786440.jpg",
         },
         {
-          name: "VISITOR CHAIR",
-          href: "/office-institutional/visitor-chair",
-          productTitle: "Waiting Area Multi-Seater Chair",
-          price: "Starting from ₹3,600",
-          image: "/admin/products/17161211600.jpg",
-        },
-        {
           name: "WARDROBES & STORAGE",
           href: "/office-furniture/wardrobes",
           productTitle: "Heavy Steel Personal Locker Unit",

@@ -39,6 +39,11 @@ const nextConfig: NextConfig = {
           destination: "/office-furniture/wardrobes",
           permanent: true,
         },
+        {
+          source: `/${base}/visitor-chair`,
+          destination: "/office-furniture/visitor-chairs",
+          permanent: true,
+        },
       ]),
       // Plastic Furniture merges: cabinets+shoe racks, dining/stools → others.
       {

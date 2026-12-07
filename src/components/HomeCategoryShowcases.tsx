@@ -429,7 +429,6 @@ export default function HomeCategoryShowcases() {
                 { name: "ALL INSTITUTIONAL", key: "all" },
                 { name: "COMPUTER TABLE", key: "computer-table" },
                 { name: "OFFICE DESK", key: "office-desk" },
-                { name: "VISITOR CHAIR", key: "visitor-chair" },
                 { name: "HOSTEL BEDS", key: "hostel-beds" },
               ].map((pill) => (
                 <button

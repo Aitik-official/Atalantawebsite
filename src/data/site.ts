@@ -127,7 +127,7 @@ export const navCategories: NavCategory[] = [
       { name: "WARDROBES & STORAGE", slug: "wardrobes", filterKey: "Wardrobes & Storage", href: "/office-furniture/wardrobes", count: 9, desc: "Executive CRCA steel wardrobes and almirahs, personal lockers (12/15/18 doors), library, pigeon-hole and file storage cupboards." },
       { name: "DIRECTOR CHAIR", slug: "director-chair", filterKey: "Director Chairs", href: "/office-furniture/director-chair", count: 4, desc: "Luxury high-back ergonomic leatherette & mesh director thrones." },
       { name: "EXECUTIVE CHAIRS", slug: "executive-chairs", filterKey: "Executive Chairs", href: "/office-furniture/executive-chairs", count: 3, desc: "Synchro-tilt mid-back breathable mesh ergonomic task chairs." },
-      { name: "VISITOR CHAIRS", slug: "visitor-chairs", filterKey: "Visitor Chairs", href: "/office-furniture/visitor-chairs", count: 3, desc: "Heavy-gauge cantilever and 4-leg guest conference chairs." },
+      { name: "VISITOR CHAIRS", slug: "visitor-chairs", filterKey: "Visitor Chairs", href: "/office-furniture/visitor-chairs", count: 14, desc: "Heavy-gauge cantilever, 4-leg guest conference chairs, and multi-seater waiting area seating." },
       { name: "STUDENT DESKS & BENCHES", slug: "student-desk", filterKey: "Student Desks & Benches", href: "/office-furniture/student-desk", count: 9, desc: "Dual student benches, single and dual student desks, and ergonomic study desks." },
     ],
   },
@@ -140,7 +140,6 @@ export const navCategories: NavCategory[] = [
     subcategories: [
       { name: "COMPUTER TABLE", slug: "computer-table", filterKey: "Computer Tables", href: "/office-institutional/computer-table", count: 3, desc: "IT lab workstations with keyboard trays and CPU storage compartments." },
       { name: "OFFICE DESK", slug: "office-desk", filterKey: "Office Desks", href: "/office-institutional/office-desk", count: 6, desc: "Italia, Glare, Impression, and Swiss corporate executive desks." },
-      { name: "VISITOR CHAIR", slug: "visitor-chair", filterKey: "Institutional Visitor Chairs", href: "/office-institutional/visitor-chair", count: 11, desc: "Conference and airport-style multi-seater waiting area tandem chairs." },
       { name: "HOSTEL BEDS", slug: "hostel-beds", filterKey: "Hostel Beds", href: "/office-institutional/hostel-beds", count: 4, desc: "Heavy steel single and bunk dual-deck hostel beds with safety rails." },
     ],
   },
@@ -191,7 +190,6 @@ export const navItems: NavItem[] = [
     children: [
       { label: "COMPUTER TABLE", href: "/office-institutional/computer-table", slug: "computer-table" },
       { label: "OFFICE DESK", href: "/office-institutional/office-desk", slug: "office-desk" },
-      { label: "VISITOR CHAIR", href: "/office-institutional/visitor-chair", slug: "visitor-chair" },
       { label: "HOSTEL BEDS", href: "/office-institutional/hostel-beds", slug: "hostel-beds" },
     ],
   },
@@ -289,7 +287,7 @@ export const categoriesData = [
     image: "/admin/products/17188714390.jpg",
     accent: "from-emerald-600/20 to-stone-900/40",
     badge: "Schools & IT Labs",
-    popularItems: ["Computer Lab Table", "Office Desk", "Institutional Visitor Chair", "Double Deck Hostel Bed"],
+    popularItems: ["Computer Lab Table", "Office Desk", "Double Deck Hostel Bed"],
   },
   {
     id: "waste",
@@ -394,6 +392,7 @@ export function getSubcategoryBySlug(categorySlug: string, subSlug: string) {
         (normalizedSub === "dining-tables" && s.slug === "others") ||
         (normalizedSub === "stools" && s.slug === "others") ||
         (normalizedSub === "shoe-racks" && s.slug === "cabinets") ||
+        (normalizedSub === "visitor-chair" && s.slug === "visitor-chairs") ||
         (normalizedSub === "ward-robes" && s.slug === "wardrobes") ||
         (normalizedSub === "ward-robesg" && s.slug === "wardrobes")
     ) || null
