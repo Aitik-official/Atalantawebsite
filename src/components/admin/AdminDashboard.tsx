@@ -1788,10 +1788,59 @@ export default function AdminDashboard() {
           onClose={() => (bulkBusy ? null : setTransferModal(null))}
         >
           <form onSubmit={saveTransfer} className="space-y-3">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Products ready to transfer
+              </p>
+              <div className="max-h-48 space-y-2 overflow-y-auto">
+                {transferModal.ids.map((id) => {
+                  const product = products.find((item) => item.id === id);
+                  if (!product) return null;
+                  const currentCategory =
+                    categories.find(
+                      (category) =>
+                        category.categoryKey.toLowerCase() === product.category.toLowerCase(),
+                    )?.name || product.category;
+                  const currentSub =
+                    categories
+                      .find(
+                        (category) =>
+                          category.categoryKey.toLowerCase() === product.category.toLowerCase(),
+                      )
+                      ?.subcategories.find(
+                        (sub) =>
+                          sub.filterKey.toLowerCase() === product.subcategory.toLowerCase() ||
+                          sub.name.toLowerCase() === product.subcategory.toLowerCase(),
+                      )?.name || product.subcategory || "No subcategory";
+                  return (
+                    <div
+                      key={id}
+                      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2"
+                    >
+                      <img
+                        src={product.image || "/logo/atlanta-logo.png"}
+                        alt=""
+                        className="h-10 w-10 rounded-lg border border-slate-200 bg-slate-50 object-contain"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold text-slate-900">{product.title}</p>
+                        <p className="truncate text-xs text-slate-500">
+                          Already in: <span className="font-semibold text-slate-700">{currentCategory}</span>
+                          {" · "}
+                          <span className="font-semibold text-slate-700">{currentSub}</span>
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             <p className="rounded-xl border border-sky-100 bg-sky-50 px-3 py-2 text-sm text-slate-700">
-              Move the selected product{transferModal.ids.length === 1 ? "" : "s"} into another
-              main category and subcategory. This updates the live catalog immediately.
+              Choose where to move {transferModal.ids.length === 1 ? "this product" : "these products"}.
+              Subcategory is optional.
             </p>
+
             <label className="block">
               <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
                 Target main category
@@ -1824,7 +1873,7 @@ export default function AdminDashboard() {
             </label>
             <label className="block">
               <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
-                Target subcategory
+                Target subcategory <span className="normal-case tracking-normal text-slate-400">(optional)</span>
               </span>
               {transferCategorySubs.length > 0 ? (
                 <select
@@ -1836,7 +1885,7 @@ export default function AdminDashboard() {
                   }
                   className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
                 >
-                  <option value="">Select subcategory</option>
+                  <option value="">No subcategory / keep blank</option>
                   {[...transferCategorySubs]
                     .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
                     .map((sub) => (
