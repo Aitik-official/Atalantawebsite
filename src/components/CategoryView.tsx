@@ -15,6 +15,7 @@ import {
 import { ProductItem, site, whatsappHref } from "@/data/site";
 import ProductCard from "./ProductCard";
 import ProductQuickViewModal from "./ProductQuickViewModal";
+import { visibleSortedSubcategories } from "@/lib/catalog-helpers";
 import { useCatalog } from "./CatalogProvider";
 
 interface CategoryViewProps {
@@ -32,7 +33,7 @@ export default function CategoryView({ categorySlug, subcategorySlug }: Category
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc" | "name">("featured");
   const [quickViewProduct, setQuickViewProduct] = useState<ProductItem | null>(null);
 
-  const subcategories = category?.subcategories || [];
+  const subcategories = category ? visibleSortedSubcategories(category) : [];
 
   const productsList = useMemo(() => {
     let prods = productsFor(categorySlug, selectedSub === "all" ? undefined : selectedSub);

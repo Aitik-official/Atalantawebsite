@@ -59,18 +59,32 @@ export function seedCategories(): StoredCategory[] {
   });
 }
 
+export function isVisibleFlag(value: boolean | undefined) {
+  return value !== false;
+}
+
+export function sortByDisplayOrder<T extends { displayOrder?: number }>(items: T[]) {
+  return [...items].sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+}
+
+export function visibleSortedSubcategories(category: StoredCategory) {
+  return sortByDisplayOrder(category.subcategories.filter((sub) => isVisibleFlag(sub.visible)));
+}
+
 export function categoriesToNavItems(categories: StoredCategory[]): NavItem[] {
-  const catalogItems: NavItem[] = categories.map((category) => ({
-    label: category.navLabel || category.name.toUpperCase(),
-    href: category.href,
-    slug: category.slug,
-    categoryKey: category.categoryKey,
-    children: category.subcategories.map((sub) => ({
-      label: sub.name.toUpperCase(),
-      href: sub.href,
-      slug: sub.slug,
-    })),
-  }));
+  const catalogItems: NavItem[] = sortByDisplayOrder(categories)
+    .filter((category) => isVisibleFlag(category.visible))
+    .map((category) => ({
+      label: category.navLabel || category.name.toUpperCase(),
+      href: category.href,
+      slug: category.slug,
+      categoryKey: category.categoryKey,
+      children: visibleSortedSubcategories(category).map((sub) => ({
+        label: sub.name.toUpperCase(),
+        href: sub.href,
+        slug: sub.slug,
+      })),
+    }));
 
   return [
     { label: "HOME", href: "/" },
@@ -108,7 +122,10 @@ export function findSubcategoryBySlug(
         sub.name.toLowerCase().replace(/ /g, "-") === normalizedSub ||
         sub.filterKey.toLowerCase().replace(/ /g, "-") === normalizedSub ||
         (normalizedSub === "student-dest" && sub.slug === "student-desk") ||
-        (normalizedSub === "dning-tables" && sub.slug === "dining-tables") ||
+        (normalizedSub === "dning-tables" && sub.slug === "others") ||
+        (normalizedSub === "dining-tables" && sub.slug === "others") ||
+        (normalizedSub === "stools" && sub.slug === "others") ||
+        (normalizedSub === "shoe-racks" && sub.slug === "cabinets") ||
         (normalizedSub === "ward-robes" && sub.slug === "wardrobes") ||
         (normalizedSub === "ward-robesg" && sub.slug === "wardrobes"),
     ) || null
@@ -141,7 +158,7 @@ export function normalizeSubcategories(
 ): StoredSubcategory[] {
   const taken = new Set<string>();
   return items
-    .map((item) => {
+    .map((item, index) => {
       const name = item.name.trim();
       if (!name) return null;
       const slug = uniqueSlug(slugify(item.slug || name), taken);
@@ -153,9 +170,15 @@ export function normalizeSubcategories(
         filterKey: (item.filterKey || name).trim(),
         desc: (item.desc || "").trim(),
         href: item.href || `${parent.href.replace(/\/$/, "")}/${slug}`,
+        visible: item.visible !== false,
+        displayOrder:
+          typeof item.displayOrder === "number" && Number.isFinite(item.displayOrder)
+            ? item.displayOrder
+            : index,
       };
     })
-    .filter((item): item is StoredSubcategory => Boolean(item));
+    .filter((item): item is StoredSubcategory => Boolean(item))
+    .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
 }
 
 function toTitle(value: string) {
@@ -173,4 +196,6 @@ type CategorySubInput = {
   filterKey?: string;
   desc?: string;
   href?: string;
+  visible?: boolean;
+  displayOrder?: number;
 };

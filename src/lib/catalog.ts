@@ -4,6 +4,7 @@ import {
   normalizeSubcategories,
   parsePrice,
   slugify,
+  sortByDisplayOrder,
   uniqueSlug,
 } from "./catalog-helpers";
 import type {
@@ -108,7 +109,7 @@ export async function getCategories(): Promise<StoredCategory[]> {
       docs = await col.find({}).sort({ createdAt: 1 }).toArray();
     }
     if (docs.length === 0) return readFallbackCategories();
-    return docs.map(toCategory);
+    return sortByDisplayOrder(docs.map(toCategory));
   } catch (error) {
     console.error("[catalog] getCategories failed:", describeMongoError(error));
     throw error;
@@ -244,6 +245,12 @@ export async function createCategory(input: CategoryInput) {
     existing.map((category) => category.slug),
   );
   const href = input.href?.trim() || `/catalog/${slug}`;
+  const existingOrders = await col.find({}, { projection: { displayOrder: 1 } }).toArray();
+  const nextOrder =
+    typeof input.displayOrder === "number" && Number.isFinite(input.displayOrder)
+      ? input.displayOrder
+      : existingOrders.reduce((max, item) => Math.max(max, item.displayOrder ?? 0), -1) + 1;
+
   const category: CategoryDoc = {
     id: randomUUID(),
     name,
@@ -255,6 +262,8 @@ export async function createCategory(input: CategoryInput) {
     description: input.description?.trim() || "",
     image: input.image?.trim() || "",
     badge: input.badge?.trim() || "New Collection",
+    visible: input.visible !== false,
+    displayOrder: nextOrder,
     subcategories: [],
     createdAt: new Date().toISOString(),
   };
@@ -281,6 +290,11 @@ export async function updateCategory(id: string, input: CategoryInput) {
     image: input.image?.trim() ?? current.image,
     badge: input.badge?.trim() ?? current.badge,
     href: input.href?.trim() || current.href,
+    visible: input.visible !== false,
+    displayOrder:
+      typeof input.displayOrder === "number" && Number.isFinite(input.displayOrder)
+        ? input.displayOrder
+        : (current.displayOrder ?? 0),
     subcategories: current.subcategories,
   };
   next.subcategories = normalizeSubcategories(next, input.subcategories ?? current.subcategories);

@@ -28,7 +28,7 @@ export default function Hero() {
       title: "PREMIUM POLYMER SEATING",
       highlight: "MOLDED PERFECTION",
       subtitle:
-        "100% Virgin Polypropylene chairs, dining tables, banquet seating, and stools engineered for lifelong strength.",
+        "100% Virgin Polypropylene chairs, banquet seating, cabinets and utility pieces engineered for lifelong strength.",
       bgImage:
         "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85",
       categoryName: "PLASTIC FURNITURE",
@@ -43,18 +43,11 @@ export default function Hero() {
           image: "/admin/products/17164641970.png",
         },
         {
-          name: "DINING TABLES",
-          href: "/plastic-furniture/dining-tables",
-          productTitle: "Atlanta 4-Seater Dining Table",
-          price: "Starting from ₹4,499",
-          image: "https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?auto=format&fit=crop&w=800&q=80",
-        },
-        {
-          name: "STOOLS",
-          href: "/plastic-furniture/stools",
-          productTitle: "Deo Round Stool Series",
-          price: "Starting from ₹499",
-          image: "/admin/products/17134409740.png",
+          name: "CABINETS & SHOE RACKS",
+          href: "/plastic-furniture/cabinets",
+          productTitle: "Plastic Cabinets & Shoe Racks",
+          price: "Starting from ₹2,499",
+          image: "https://images.unsplash.com/photo-1595428774223-ef526ba21c60?auto=format&fit=crop&w=800&q=80",
         },
         {
           name: "PARTY HALLS",
@@ -62,6 +55,13 @@ export default function Hero() {
           productTitle: "Arizona Lawn & Banquet Armchair",
           price: "Starting from ₹2,499",
           image: "/admin/products/17164643560.png",
+        },
+        {
+          name: "OTHERS",
+          href: "/plastic-furniture/others",
+          productTitle: "Dining Tables, Stools & More",
+          price: "Starting from ₹499",
+          image: "/admin/products/17134409740.png",
         },
       ],
     },

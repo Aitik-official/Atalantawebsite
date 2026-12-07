@@ -63,6 +63,8 @@ type CategoryFormState = {
   description: string;
   image: string;
   badge: string;
+  visible: boolean;
+  displayOrder: number;
   /** id/slug/filterKey are carried through edits so URLs and product matching stay stable. */
   subcategories: Array<{
     id?: string;
@@ -70,6 +72,8 @@ type CategoryFormState = {
     filterKey?: string;
     name: string;
     desc: string;
+    visible: boolean;
+    displayOrder: number;
   }>;
 };
 
@@ -95,7 +99,9 @@ const emptyCategoryForm = (): CategoryFormState => ({
   description: "",
   image: "",
   badge: "New Collection",
-  subcategories: [{ name: "", desc: "" }],
+  visible: true,
+  displayOrder: 0,
+  subcategories: [{ name: "", desc: "", visible: true, displayOrder: 0 }],
 });
 
 async function parseJsonResponse(response: Response) {
@@ -447,7 +453,9 @@ export default function AdminDashboard() {
 
   function openCreateCategory() {
     setEditingCategory(null);
-    setCategoryForm(emptyCategoryForm());
+    const nextOrder =
+      categories.reduce((max, category) => Math.max(max, category.displayOrder ?? 0), -1) + 1;
+    setCategoryForm({ ...emptyCategoryForm(), displayOrder: nextOrder });
     setCategoryModal("create");
   }
 
@@ -458,16 +466,22 @@ export default function AdminDashboard() {
       description: category.description,
       image: category.image,
       badge: category.badge,
+      visible: category.visible !== false,
+      displayOrder: category.displayOrder ?? 0,
       subcategories:
         category.subcategories.length > 0
-          ? category.subcategories.map((sub) => ({
-              id: sub.id,
-              slug: sub.slug,
-              filterKey: sub.filterKey,
-              name: sub.name,
-              desc: sub.desc,
-            }))
-          : [{ name: "", desc: "" }],
+          ? [...category.subcategories]
+              .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+              .map((sub, index) => ({
+                id: sub.id,
+                slug: sub.slug,
+                filterKey: sub.filterKey,
+                name: sub.name,
+                desc: sub.desc,
+                visible: sub.visible !== false,
+                displayOrder: sub.displayOrder ?? index,
+              }))
+          : [{ name: "", desc: "", visible: true, displayOrder: 0 }],
     });
     setCategoryModal("edit");
   }
@@ -481,7 +495,18 @@ export default function AdminDashboard() {
       description: categoryForm.description,
       image: categoryForm.image,
       badge: categoryForm.badge,
-      subcategories: categoryForm.subcategories.filter((sub) => sub.name.trim()),
+      visible: categoryForm.visible,
+      displayOrder: Number(categoryForm.displayOrder) || 0,
+      subcategories: categoryForm.subcategories
+        .filter((sub) => sub.name.trim())
+        .map((sub, index) => ({
+          ...sub,
+          visible: sub.visible !== false,
+          displayOrder:
+            typeof sub.displayOrder === "number" && Number.isFinite(sub.displayOrder)
+              ? sub.displayOrder
+              : index,
+        })),
     };
     try {
       const response = await fetch(
@@ -1130,18 +1155,33 @@ export default function AdminDashboard() {
               </button>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {categories.map((category) => {
+              {[...categories]
+                .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                .map((category) => {
                 const count = products.filter(
                   (product) => product.category === category.categoryKey,
                 ).length;
+                const hidden = category.visible === false;
                 return (
                   <article
                     key={category.id}
-                    className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm"
+                    className={`rounded-3xl border bg-white p-5 shadow-sm ${
+                      hidden ? "border-amber-200 opacity-75" : "border-slate-200"
+                    }`}
                   >
                     <div className="mb-3 flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-lg font-extrabold text-slate-900">{category.name}</h3>
+                        <div className="mb-1 flex flex-wrap items-center gap-2">
+                          <h3 className="text-lg font-extrabold text-slate-900">{category.name}</h3>
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                            Order {category.displayOrder ?? 0}
+                          </span>
+                          {hidden ? (
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                              Hidden
+                            </span>
+                          ) : null}
+                        </div>
                         <p className="text-xs font-semibold uppercase tracking-wider text-[#0090d0]">
                           {count} products · {category.subcategories.length} subcategories
                         </p>
@@ -1172,12 +1212,20 @@ export default function AdminDashboard() {
                       {category.description || "No description yet."}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {category.subcategories.map((sub) => (
+                      {[...category.subcategories]
+                        .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                        .map((sub) => (
                         <span
                           key={sub.id}
-                          className="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-sky-800"
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                            sub.visible === false
+                              ? "bg-amber-50 text-amber-800"
+                              : "bg-sky-50 text-sky-800"
+                          }`}
                         >
                           {sub.name}
+                          {typeof sub.displayOrder === "number" ? ` · ${sub.displayOrder}` : ""}
+                          {sub.visible === false ? " · hidden" : ""}
                         </span>
                       ))}
                     </div>
@@ -1334,61 +1382,76 @@ export default function AdminDashboard() {
               onChange={(value) => setProductForm((form) => ({ ...form, title: value }))}
               required
             />
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Category
-                </span>
-                <select
-                  required
-                  value={productForm.category}
-                  onChange={(event) =>
-                    setProductForm((form) => ({
-                      ...form,
-                      category: event.target.value,
-                      subcategory: "",
-                    }))
-                  }
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
-                >
-                  <option value="">Select category</option>
-                  {categories.map((category) => (
-                    <option key={category.id} value={category.categoryKey}>
-                      {category.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
-                  Subcategory
-                </span>
-                {selectedCategorySubs.length > 0 ? (
+            <div className="rounded-2xl border border-sky-100 bg-sky-50/60 p-3">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-sky-800">
+                {productModal === "edit"
+                  ? "Transfer product to another category"
+                  : "Assign category"}
+              </p>
+              <p className="mb-3 text-xs text-slate-600">
+                Change the main category and subcategory to move this product. Saving updates the
+                live catalog and navbar filters immediately.
+              </p>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <label className="block">
+                  <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                    Main category
+                  </span>
                   <select
-                    value={productForm.subcategory}
+                    required
+                    value={productForm.category}
                     onChange={(event) =>
-                      setProductForm((form) => ({ ...form, subcategory: event.target.value }))
+                      setProductForm((form) => ({
+                        ...form,
+                        category: event.target.value,
+                        subcategory: "",
+                      }))
                     }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
                   >
-                    <option value="">Select subcategory</option>
-                    {selectedCategorySubs.map((sub) => (
-                      <option key={sub.id} value={sub.filterKey}>
-                        {sub.name}
+                    <option value="">Select category</option>
+                    {[...categories]
+                      .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                      .map((category) => (
+                      <option key={category.id} value={category.categoryKey}>
+                        {category.name}
                       </option>
                     ))}
                   </select>
-                ) : (
-                  <input
-                    value={productForm.subcategory}
-                    onChange={(event) =>
-                      setProductForm((form) => ({ ...form, subcategory: event.target.value }))
-                    }
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
-                    placeholder="e.g. Plastic Chairs"
-                  />
-                )}
-              </label>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                    Subcategory
+                  </span>
+                  {selectedCategorySubs.length > 0 ? (
+                    <select
+                      value={productForm.subcategory}
+                      onChange={(event) =>
+                        setProductForm((form) => ({ ...form, subcategory: event.target.value }))
+                      }
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                    >
+                      <option value="">Select subcategory</option>
+                      {[...selectedCategorySubs]
+                        .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                        .map((sub) => (
+                        <option key={sub.id} value={sub.filterKey}>
+                          {sub.name}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input
+                      value={productForm.subcategory}
+                      onChange={(event) =>
+                        setProductForm((form) => ({ ...form, subcategory: event.target.value }))
+                      }
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
+                      placeholder="e.g. Plastic Chairs"
+                    />
+                  )}
+                </label>
+              </div>
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field
@@ -1524,6 +1587,35 @@ export default function AdminDashboard() {
               onChange={(value) => setCategoryForm((form) => ({ ...form, name: value }))}
               required
             />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Navbar display order
+                </span>
+                <input
+                  type="number"
+                  value={categoryForm.displayOrder}
+                  onChange={(event) =>
+                    setCategoryForm((form) => ({
+                      ...form,
+                      displayOrder: Number(event.target.value) || 0,
+                    }))
+                  }
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                />
+              </label>
+              <label className="flex items-end gap-2 pb-2">
+                <input
+                  type="checkbox"
+                  checked={categoryForm.visible}
+                  onChange={(event) =>
+                    setCategoryForm((form) => ({ ...form, visible: event.target.checked }))
+                  }
+                  className="h-4 w-4 rounded border-slate-300"
+                />
+                <span className="text-sm font-semibold text-slate-700">Show in navbar</span>
+              </label>
+            </div>
             <Field
               label="Badge"
               value={categoryForm.badge}
@@ -1557,7 +1649,15 @@ export default function AdminDashboard() {
                   onClick={() =>
                     setCategoryForm((form) => ({
                       ...form,
-                      subcategories: [...form.subcategories, { name: "", desc: "" }],
+                      subcategories: [
+                        ...form.subcategories,
+                        {
+                          name: "",
+                          desc: "",
+                          visible: true,
+                          displayOrder: form.subcategories.length,
+                        },
+                      ],
                     }))
                   }
                   className="text-xs font-bold text-[#0090d0]"
@@ -1565,21 +1665,62 @@ export default function AdminDashboard() {
                   Add subcategory
                 </button>
               </div>
-              <div className="space-y-2">
+              <p className="mb-2 text-xs text-slate-500">
+                Use display order for the navbar dropdown sequence. Uncheck “Show” to hide a
+                subcategory without deleting it.
+              </p>
+              <div className="space-y-3">
                 {categoryForm.subcategories.map((sub, index) => (
-                  <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <input
-                      value={sub.name}
-                      onChange={(event) =>
-                        setCategoryForm((form) => {
-                          const next = [...form.subcategories];
-                          next[index] = { ...next[index], name: event.target.value };
-                          return { ...form, subcategories: next };
-                        })
-                      }
-                      placeholder="Subcategory name"
-                      className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                    />
+                  <div
+                    key={sub.id || index}
+                    className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 space-y-2"
+                  >
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_auto]">
+                      <input
+                        value={sub.name}
+                        onChange={(event) =>
+                          setCategoryForm((form) => {
+                            const next = [...form.subcategories];
+                            next[index] = { ...next[index], name: event.target.value };
+                            return { ...form, subcategories: next };
+                          })
+                        }
+                        placeholder="Subcategory name"
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                      <input
+                        type="number"
+                        value={sub.displayOrder}
+                        onChange={(event) =>
+                          setCategoryForm((form) => {
+                            const next = [...form.subcategories];
+                            next[index] = {
+                              ...next[index],
+                              displayOrder: Number(event.target.value) || 0,
+                            };
+                            return { ...form, subcategories: next };
+                          })
+                        }
+                        title="Display order"
+                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:w-24"
+                        placeholder="Order"
+                      />
+                      <label className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
+                        <input
+                          type="checkbox"
+                          checked={sub.visible !== false}
+                          onChange={(event) =>
+                            setCategoryForm((form) => {
+                              const next = [...form.subcategories];
+                              next[index] = { ...next[index], visible: event.target.checked };
+                              return { ...form, subcategories: next };
+                            })
+                          }
+                          className="h-4 w-4 rounded border-slate-300"
+                        />
+                        Show
+                      </label>
+                    </div>
                     <input
                       value={sub.desc}
                       onChange={(event) =>
@@ -1590,8 +1731,22 @@ export default function AdminDashboard() {
                         })
                       }
                       placeholder="Short description"
-                      className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
                     />
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCategoryForm((form) => ({
+                            ...form,
+                            subcategories: form.subcategories.filter((_, i) => i !== index),
+                          }))
+                        }
+                        className="text-xs font-semibold text-red-600 hover:underline"
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>

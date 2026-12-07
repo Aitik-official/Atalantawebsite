@@ -11,7 +11,7 @@ const solutions = [
     categorySlug: "plastic-furniture",
     title: "Plastic Furniture",
     description:
-      "Discover plastic chairs, dining tables and stools for homes, events, cafeterias and gathering spaces. Choose from a range of styles for everyday use and larger seating requirements.",
+      "Discover plastic chairs, party hall seating, cabinets, shoe racks and utility pieces for homes, events and gathering spaces.",
     button: "Explore Plastic Furniture",
     href: "/plastic-furniture",
   },

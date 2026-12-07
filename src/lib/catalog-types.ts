@@ -9,6 +9,10 @@ export type StoredSubcategory = {
   filterKey: string;
   desc: string;
   href: string;
+  /** When false, hidden from navbar and category filter pills. Default true. */
+  visible?: boolean;
+  /** Lower numbers appear first in the navbar dropdown. */
+  displayOrder?: number;
 };
 
 export type StoredCategory = {
@@ -22,6 +26,10 @@ export type StoredCategory = {
   description: string;
   image: string;
   badge: string;
+  /** When false, hidden from the main navbar. Default true. */
+  visible?: boolean;
+  /** Lower numbers appear first in the navbar. */
+  displayOrder?: number;
   subcategories: StoredSubcategory[];
 };
 
@@ -72,6 +80,8 @@ export type CategoryInput = {
   description?: string;
   image?: string;
   badge?: string;
+  visible?: boolean;
+  displayOrder?: number;
   subcategories?: Array<{
     id?: string;
     name: string;
@@ -79,5 +89,7 @@ export type CategoryInput = {
     filterKey?: string;
     desc?: string;
     href?: string;
+    visible?: boolean;
+    displayOrder?: number;
   }>;
 };

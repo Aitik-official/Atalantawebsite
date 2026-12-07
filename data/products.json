@@ -1,25 +1,824 @@
 [
   {
-    "id": "4b6f0b6e-4a68-4abb-a44a-ae0491e81e55",
-    "slug": "nova-premium-chair",
-    "title": "NOVA PREMIUM CHAIR",
+    "id": "xl-vintage",
+    "slug": "vintage",
+    "title": "djndjdj",
     "category": "Plastic Furniture",
     "subcategory": "Plastic Chairs",
     "tags": [],
-    "price": "1899",
-    "priceNumber": 1899,
+    "price": "",
+    "priceNumber": 0,
     "mrp": "",
-    "image": "https://atlantaworld.in/admin/products/17164641970.png",
+    "image": "/api/uploads/ca8a8111-6e97-4eb9-b096-6f2d711cb1e8",
     "gallery": [
-      "https://atlantaworld.in/admin/products/17164641970.png"
+      "/api/uploads/ca8a8111-6e97-4eb9-b096-6f2d711cb1e8"
     ],
     "inStock": true,
     "rating": "5.0",
     "reviewsCount": 0,
     "warranty": "1 Year Manufacturer Warranty",
     "material": "",
-    "description": "Premium virgin polymer chair added from the Atlanta admin panel.",
-    "specifications": {}
+    "description": "VINTAGE from the Atlanta plastic furniture range. Available in White, Black and Brown.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f4f5"
+      },
+      {
+        "name": "Black",
+        "hex": "#1a1a1a"
+      },
+      {
+        "name": "Brown",
+        "hex": "#6b3e26"
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-hd-5001",
+    "slug": "spine-series-hd-5001",
+    "title": "SPINE SERIES HD 5001",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75?v=3",
+    "gallery": [
+      "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series HD 5001 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "HD 5001"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-hd-5002",
+    "slug": "spine-series-hd-5002",
+    "title": "SPINE SERIES HD 5002",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e?v=3",
+    "gallery": [
+      "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series HD 5002 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "HD 5002"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-hd-5003",
+    "slug": "spine-series-hd-5003",
+    "title": "SPINE SERIES HD 5003",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77?v=3",
+    "gallery": [
+      "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series HD 5003 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "HD 5003"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-hd-6001",
+    "slug": "spine-series-hd-6001",
+    "title": "SPINE SERIES HD 6001",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7?v=3",
+    "gallery": [
+      "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series HD 6001 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "HD 6001"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-mb-7001",
+    "slug": "spine-series-mb-7001",
+    "title": "SPINE SERIES MB 7001",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf?v=3",
+    "gallery": [
+      "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series MB 7001 from the Atlanta Spine Series of plastic chairs. Available in Brown, Wooden and MBG.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "MB 7001"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b",
+        "image": null
+      },
+      {
+        "name": "MBG",
+        "hex": "#d9c3a0",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-spine-series-mb-7002",
+    "slug": "spine-series-mb-7002",
+    "title": "SPINE SERIES MB 7002",
+    "category": "Plastic Furniture",
+    "subcategory": "Plastic Chairs",
+    "tags": [
+      "Spine Series"
+    ],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88?v=3",
+    "gallery": [
+      "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Spine Series MB 7002 from the Atlanta Spine Series of plastic chairs. Available in Brown, Wooden and MBG.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Spine Series",
+      "Model": "MB 7002"
+    },
+    "colors": [
+      {
+        "name": "Brown",
+        "hex": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "Wooden",
+        "hex": "#8b5a2b",
+        "image": null
+      },
+      {
+        "name": "MBG",
+        "hex": "#d9c3a0",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-2-feet",
+    "slug": "cabinet-2-feet",
+    "title": "CABINET 2 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets & Shoe Racks",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0?v=3",
+    "gallery": [
+      "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 2 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "2 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0",
+        "image": null
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a",
+        "image": null
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-3-feet",
+    "slug": "cabinet-3-feet",
+    "title": "CABINET 3 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets & Shoe Racks",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf?v=3",
+    "gallery": [
+      "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 3 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "3 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0",
+        "image": null
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a",
+        "image": null
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-4-feet",
+    "slug": "cabinet-4-feet",
+    "title": "CABINET 4 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets & Shoe Racks",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616?v=3",
+    "gallery": [
+      "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 4 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "4 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0",
+        "image": null
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a",
+        "image": null
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-5-feet",
+    "slug": "cabinet-5-feet",
+    "title": "CABINET 5 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets & Shoe Racks",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013?v=3",
+    "gallery": [
+      "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 5 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "5 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0",
+        "image": null
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a",
+        "image": null
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-cabinet-6-feet",
+    "slug": "cabinet-6-feet",
+    "title": "CABINET 6 FEET",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets & Shoe Racks",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd?v=3",
+    "gallery": [
+      "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic cabinet in 6 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Size": "6 Feet"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0",
+        "image": null
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a",
+        "image": null
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-shoe-rack",
+    "slug": "shoe-rack",
+    "title": "SHOE RACK",
+    "category": "Plastic Furniture",
+    "subcategory": "Cabinets & Shoe Racks",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677?v=3",
+    "gallery": [
+      "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Atlanta plastic shoe rack. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "BRW / MBG",
+        "hex": "#6b3e26",
+        "hex2": "#d9c3a0",
+        "image": null
+      },
+      {
+        "name": "MBG / BRWN",
+        "hex": "#d9c3a0",
+        "hex2": "#6b3e26",
+        "image": null
+      },
+      {
+        "name": "GRY / BLACK",
+        "hex": "#9ca3af",
+        "hex2": "#1a1a1a",
+        "image": null
+      },
+      {
+        "name": "RED / BLUE",
+        "hex": "#c41e3a",
+        "hex2": "#1e5fd0",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-ct-teatime",
+    "slug": "ct-teatime",
+    "title": "CT - TEATIME",
+    "category": "Plastic Furniture",
+    "subcategory": "Others",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2?v=3",
+    "gallery": [
+      "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "CT - TEATIME from the Atlanta plastic furniture range.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": []
+  },
+  {
+    "id": "xl-bath-stool",
+    "slug": "bath-stool",
+    "title": "BATH STOOL",
+    "category": "Plastic Furniture",
+    "subcategory": "Others",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=3",
+    "gallery": [
+      "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=3",
+      "/api/uploads/635216e2-6637-d221-a753-39939242c0a0?v=3",
+      "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "BATH STOOL from the Atlanta plastic furniture range. Available in Blue, Red and Orange.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "Blue",
+        "hex": "#1e5fd0",
+        "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=3"
+      },
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/635216e2-6637-d221-a753-39939242c0a0?v=3"
+      },
+      {
+        "name": "Orange",
+        "hex": "#ea580c",
+        "image": "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9?v=3"
+      }
+    ]
+  },
+  {
+    "id": "xl-baby-desk",
+    "slug": "baby-desk",
+    "title": "BABY DESK",
+    "category": "Plastic Furniture",
+    "subcategory": "Others",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=3",
+    "gallery": [
+      "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=3",
+      "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "BABY DESK from the Atlanta plastic furniture range. Available in Green and Red.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#4caf50",
+        "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=3"
+      },
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46?v=3"
+      }
+    ]
+  },
+  {
+    "id": "xl-premium-chairs",
+    "slug": "premium-chairs",
+    "title": "PREMIUM CHAIRS",
+    "category": "Plastic Furniture",
+    "subcategory": "Party Halls",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591?v=3",
+    "gallery": [
+      "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591?v=3",
+      "/api/uploads/0f2643c6-88cf-1533-edf8-86d28d0107c8?v=3",
+      "/api/uploads/69ac6a0a-9202-d0cd-d668-cefe8dc20ad0?v=3",
+      "/api/uploads/4ea324be-99a4-5b5c-9f6c-fb2b83ec7ed6?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "Premium chairs from the Atlanta party hall range. Available in a Gold / White colour combination.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World"
+    },
+    "colors": [
+      {
+        "name": "Gold / White",
+        "hex": "#c9a227",
+        "hex2": "#f4f4f5",
+        "image": null
+      }
+    ]
+  },
+  {
+    "id": "xl-traditional-chairs-hd",
+    "slug": "traditional-chairs-hd",
+    "title": "TRADITIONAL CHAIRS (HD)",
+    "category": "Plastic Furniture",
+    "subcategory": "Party Halls",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=3",
+    "gallery": [
+      "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=3",
+      "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d?v=3",
+      "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "TRADITIONAL CHAIRS (HD) from the Atlanta plastic furniture range. Available in Green, Red and Yellow.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Traditional (HD)"
+    },
+    "colors": [
+      {
+        "name": "Green",
+        "hex": "#4caf50",
+        "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=3"
+      },
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d?v=3"
+      },
+      {
+        "name": "Yellow",
+        "hex": "#eab308",
+        "image": "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629?v=3"
+      }
+    ]
+  },
+  {
+    "id": "xl-traditional-chairs-reg",
+    "slug": "traditional-chairs-reg",
+    "title": "TRADITIONAL CHAIRS (REG)",
+    "category": "Plastic Furniture",
+    "subcategory": "Party Halls",
+    "tags": [],
+    "price": "Price on request",
+    "priceNumber": 0,
+    "mrp": "",
+    "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=3",
+    "gallery": [
+      "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=3",
+      "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687?v=3",
+      "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9?v=3"
+    ],
+    "inStock": true,
+    "rating": "5.0",
+    "reviewsCount": 0,
+    "warranty": "1 Year Manufacturer Warranty",
+    "material": "",
+    "description": "TRADITIONAL CHAIRS (REG) from the Atlanta plastic furniture range. Available in Red, White and P.Blue.",
+    "specifications": {
+      "Manufacturer": "Atlanta Furniture / Atlanta World",
+      "Series": "Traditional (REG)"
+    },
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#c41e3a",
+        "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=3"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f5",
+        "image": "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687?v=3"
+      },
+      {
+        "name": "P.Blue",
+        "hex": "#2563eb",
+        "image": "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9?v=3"
+      }
+    ]
   },
   {
     "id": "Mg==",
@@ -57,31 +856,38 @@
     "colors": [
       {
         "name": "White",
-        "hex": "#f4f4f5"
+        "hex": "#f4f4f5",
+        "image": null
       },
       {
         "name": "Black",
-        "hex": "#1a1a1a"
+        "hex": "#1a1a1a",
+        "image": null
       },
       {
         "name": "Red",
-        "hex": "#c41e3a"
+        "hex": "#c41e3a",
+        "image": null
       },
       {
         "name": "Brown",
-        "hex": "#6b3e26"
+        "hex": "#6b3e26",
+        "image": null
       },
       {
         "name": "P.Green",
-        "hex": "#3aa655"
+        "hex": "#3aa655",
+        "image": null
       },
       {
         "name": "A.Green",
-        "hex": "#9acd32"
+        "hex": "#9acd32",
+        "image": null
       },
       {
         "name": "Wooden",
-        "hex": "#8b5a2b"
+        "hex": "#8b5a2b",
+        "image": null
       }
     ]
   },
@@ -344,15 +1150,18 @@
     "colors": [
       {
         "name": "Black",
-        "hex": "#1a1a1a"
+        "hex": "#1a1a1a",
+        "image": null
       },
       {
         "name": "Brown",
-        "hex": "#6b3e26"
+        "hex": "#6b3e26",
+        "image": null
       },
       {
         "name": "P.Green",
-        "hex": "#3aa655"
+        "hex": "#3aa655",
+        "image": null
       }
     ]
   },
@@ -536,7 +1345,7 @@
     "slug": "rhino-step-stool-MTY",
     "title": "RHINO STEP STOOL",
     "category": "Plastic Furniture",
-    "subcategory": "Stools",
+    "subcategory": "Others",
     "tags": [
       "Popular"
     ],
@@ -568,7 +1377,7 @@
     "slug": "deo-round-stool-MTc",
     "title": "DEO  ROUND STOOL",
     "category": "Plastic Furniture",
-    "subcategory": "Stools",
+    "subcategory": "Others",
     "tags": [
       "Bestseller",
       "Heavy Duty"
@@ -600,7 +1409,7 @@
     "slug": "duke-stool-MTg",
     "title": "DUKE STOOL",
     "category": "Plastic Furniture",
-    "subcategory": "Stools",
+    "subcategory": "Others",
     "tags": [],
     "price": "₹499",
     "priceNumber": 499,
@@ -2285,7 +3094,7 @@
     "slug": "atlanta-4-seater-polymer-dining-table",
     "title": "ATLANTA 4-SEATER POLYMER DINING TABLE",
     "category": "Plastic Furniture",
-    "subcategory": "Dining Tables",
+    "subcategory": "Others",
     "tags": [
       "Bestseller",
       "100% Virgin PP",
@@ -2319,7 +3128,7 @@
     "slug": "atlanta-6-seater-rectangular-dining-table",
     "title": "ATLANTA 6-SEATER RECTANGULAR DINING TABLE",
     "category": "Plastic Furniture",
-    "subcategory": "Dining Tables",
+    "subcategory": "Others",
     "tags": [
       "Popular",
       "Heavy Duty",
@@ -2352,7 +3161,7 @@
     "slug": "atlanta-round-patio-cafe-table",
     "title": "ATLANTA ROUND PATIO & CAFE TABLE",
     "category": "Plastic Furniture",
-    "subcategory": "Dining Tables",
+    "subcategory": "Others",
     "tags": [
       "Compact",
       "Patio Cafe",
@@ -2384,7 +3193,7 @@
     "slug": "atlanta-banquet-folding-dining-table",
     "title": "ATLANTA BANQUET FOLDING DINING TABLE",
     "category": "Plastic Furniture",
-    "subcategory": "Dining Tables",
+    "subcategory": "Others",
     "tags": [
       "Foldable",
       "Event Series",
@@ -2631,787 +3440,5 @@
       "Dimensions": "900mm (W) x 600mm (D) x 750mm (H)",
       "Storage": "Integrated Metal Wire Book Basket"
     }
-  },
-  {
-    "id": "xl-vintage",
-    "slug": "vintage",
-    "title": "VINTAGE",
-    "category": "Plastic Furniture",
-    "subcategory": "Plastic Chairs",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/491c3adb-94bd-1976-e3ba-461ef4c9a0a6?v=3",
-    "gallery": [
-      "/api/uploads/491c3adb-94bd-1976-e3ba-461ef4c9a0a6?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "VINTAGE from the Atlanta plastic furniture range. Available in White, Black and Brown.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World"
-    },
-    "colors": [
-      {
-        "name": "White",
-        "hex": "#f4f4f5"
-      },
-      {
-        "name": "Black",
-        "hex": "#1a1a1a"
-      },
-      {
-        "name": "Brown",
-        "hex": "#6b3e26"
-      }
-    ]
-  },
-  {
-    "id": "xl-spine-series-hd-5001",
-    "slug": "spine-series-hd-5001",
-    "title": "SPINE SERIES HD 5001",
-    "category": "Plastic Furniture",
-    "subcategory": "Plastic Chairs",
-    "tags": [
-      "Spine Series"
-    ],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75?v=3",
-    "gallery": [
-      "/api/uploads/90efa99f-e4d5-c9c2-c1d7-c0ec344f6d75?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Spine Series HD 5001 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Series": "Spine Series",
-      "Model": "HD 5001"
-    },
-    "colors": [
-      {
-        "name": "Brown",
-        "hex": "#6b3e26"
-      },
-      {
-        "name": "Wooden",
-        "hex": "#8b5a2b"
-      }
-    ]
-  },
-  {
-    "id": "xl-spine-series-hd-5002",
-    "slug": "spine-series-hd-5002",
-    "title": "SPINE SERIES HD 5002",
-    "category": "Plastic Furniture",
-    "subcategory": "Plastic Chairs",
-    "tags": [
-      "Spine Series"
-    ],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e?v=3",
-    "gallery": [
-      "/api/uploads/3fb951c6-af67-3954-6687-2d7c484b460e?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Spine Series HD 5002 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Series": "Spine Series",
-      "Model": "HD 5002"
-    },
-    "colors": [
-      {
-        "name": "Brown",
-        "hex": "#6b3e26"
-      },
-      {
-        "name": "Wooden",
-        "hex": "#8b5a2b"
-      }
-    ]
-  },
-  {
-    "id": "xl-spine-series-hd-5003",
-    "slug": "spine-series-hd-5003",
-    "title": "SPINE SERIES HD 5003",
-    "category": "Plastic Furniture",
-    "subcategory": "Plastic Chairs",
-    "tags": [
-      "Spine Series"
-    ],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77?v=3",
-    "gallery": [
-      "/api/uploads/23ab4000-133e-4cbd-4c86-852c10d4ff77?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Spine Series HD 5003 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Series": "Spine Series",
-      "Model": "HD 5003"
-    },
-    "colors": [
-      {
-        "name": "Brown",
-        "hex": "#6b3e26"
-      },
-      {
-        "name": "Wooden",
-        "hex": "#8b5a2b"
-      }
-    ]
-  },
-  {
-    "id": "xl-spine-series-hd-6001",
-    "slug": "spine-series-hd-6001",
-    "title": "SPINE SERIES HD 6001",
-    "category": "Plastic Furniture",
-    "subcategory": "Plastic Chairs",
-    "tags": [
-      "Spine Series"
-    ],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7?v=3",
-    "gallery": [
-      "/api/uploads/edf37d2a-bb55-fdf9-0edd-11435f2caff7?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Spine Series HD 6001 from the Atlanta Spine Series of plastic chairs. Available in Brown and Wooden.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Series": "Spine Series",
-      "Model": "HD 6001"
-    },
-    "colors": [
-      {
-        "name": "Brown",
-        "hex": "#6b3e26"
-      },
-      {
-        "name": "Wooden",
-        "hex": "#8b5a2b"
-      }
-    ]
-  },
-  {
-    "id": "xl-spine-series-mb-7001",
-    "slug": "spine-series-mb-7001",
-    "title": "SPINE SERIES MB 7001",
-    "category": "Plastic Furniture",
-    "subcategory": "Plastic Chairs",
-    "tags": [
-      "Spine Series"
-    ],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf?v=3",
-    "gallery": [
-      "/api/uploads/bf65ba47-3959-ebed-74dc-62ab9493e3bf?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Spine Series MB 7001 from the Atlanta Spine Series of plastic chairs. Available in Brown, Wooden and MBG.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Series": "Spine Series",
-      "Model": "MB 7001"
-    },
-    "colors": [
-      {
-        "name": "Brown",
-        "hex": "#6b3e26"
-      },
-      {
-        "name": "Wooden",
-        "hex": "#8b5a2b"
-      },
-      {
-        "name": "MBG",
-        "hex": "#d9c3a0"
-      }
-    ]
-  },
-  {
-    "id": "xl-spine-series-mb-7002",
-    "slug": "spine-series-mb-7002",
-    "title": "SPINE SERIES MB 7002",
-    "category": "Plastic Furniture",
-    "subcategory": "Plastic Chairs",
-    "tags": [
-      "Spine Series"
-    ],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88?v=3",
-    "gallery": [
-      "/api/uploads/dc1389c1-73dc-16ba-6c68-5c61445bee88?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Spine Series MB 7002 from the Atlanta Spine Series of plastic chairs. Available in Brown, Wooden and MBG.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Series": "Spine Series",
-      "Model": "MB 7002"
-    },
-    "colors": [
-      {
-        "name": "Brown",
-        "hex": "#6b3e26"
-      },
-      {
-        "name": "Wooden",
-        "hex": "#8b5a2b"
-      },
-      {
-        "name": "MBG",
-        "hex": "#d9c3a0"
-      }
-    ]
-  },
-  {
-    "id": "xl-cabinet-2-feet",
-    "slug": "cabinet-2-feet",
-    "title": "CABINET 2 FEET",
-    "category": "Plastic Furniture",
-    "subcategory": "Cabinets",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0?v=3",
-    "gallery": [
-      "/api/uploads/245def04-de2e-6ff0-ca53-d0b1032d69c0?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Atlanta plastic cabinet in 2 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Size": "2 Feet"
-    },
-    "colors": [
-      {
-        "name": "BRW / MBG",
-        "hex": "#6b3e26",
-        "hex2": "#d9c3a0"
-      },
-      {
-        "name": "MBG / BRWN",
-        "hex": "#d9c3a0",
-        "hex2": "#6b3e26"
-      },
-      {
-        "name": "GRY / BLACK",
-        "hex": "#9ca3af",
-        "hex2": "#1a1a1a"
-      },
-      {
-        "name": "RED / BLUE",
-        "hex": "#c41e3a",
-        "hex2": "#1e5fd0"
-      }
-    ]
-  },
-  {
-    "id": "xl-cabinet-3-feet",
-    "slug": "cabinet-3-feet",
-    "title": "CABINET 3 FEET",
-    "category": "Plastic Furniture",
-    "subcategory": "Cabinets",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf?v=3",
-    "gallery": [
-      "/api/uploads/3a8a519c-2b57-64a0-f173-4e6b18cc21cf?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Atlanta plastic cabinet in 3 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Size": "3 Feet"
-    },
-    "colors": [
-      {
-        "name": "BRW / MBG",
-        "hex": "#6b3e26",
-        "hex2": "#d9c3a0"
-      },
-      {
-        "name": "MBG / BRWN",
-        "hex": "#d9c3a0",
-        "hex2": "#6b3e26"
-      },
-      {
-        "name": "GRY / BLACK",
-        "hex": "#9ca3af",
-        "hex2": "#1a1a1a"
-      },
-      {
-        "name": "RED / BLUE",
-        "hex": "#c41e3a",
-        "hex2": "#1e5fd0"
-      }
-    ]
-  },
-  {
-    "id": "xl-cabinet-4-feet",
-    "slug": "cabinet-4-feet",
-    "title": "CABINET 4 FEET",
-    "category": "Plastic Furniture",
-    "subcategory": "Cabinets",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616?v=3",
-    "gallery": [
-      "/api/uploads/f844d84a-a56c-9ce6-0673-2eb8d0ff6616?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Atlanta plastic cabinet in 4 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Size": "4 Feet"
-    },
-    "colors": [
-      {
-        "name": "BRW / MBG",
-        "hex": "#6b3e26",
-        "hex2": "#d9c3a0"
-      },
-      {
-        "name": "MBG / BRWN",
-        "hex": "#d9c3a0",
-        "hex2": "#6b3e26"
-      },
-      {
-        "name": "GRY / BLACK",
-        "hex": "#9ca3af",
-        "hex2": "#1a1a1a"
-      },
-      {
-        "name": "RED / BLUE",
-        "hex": "#c41e3a",
-        "hex2": "#1e5fd0"
-      }
-    ]
-  },
-  {
-    "id": "xl-cabinet-5-feet",
-    "slug": "cabinet-5-feet",
-    "title": "CABINET 5 FEET",
-    "category": "Plastic Furniture",
-    "subcategory": "Cabinets",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013?v=3",
-    "gallery": [
-      "/api/uploads/70abcae7-8dbf-80d2-a5d2-caefa6b0d013?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Atlanta plastic cabinet in 5 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Size": "5 Feet"
-    },
-    "colors": [
-      {
-        "name": "BRW / MBG",
-        "hex": "#6b3e26",
-        "hex2": "#d9c3a0"
-      },
-      {
-        "name": "MBG / BRWN",
-        "hex": "#d9c3a0",
-        "hex2": "#6b3e26"
-      },
-      {
-        "name": "GRY / BLACK",
-        "hex": "#9ca3af",
-        "hex2": "#1a1a1a"
-      },
-      {
-        "name": "RED / BLUE",
-        "hex": "#c41e3a",
-        "hex2": "#1e5fd0"
-      }
-    ]
-  },
-  {
-    "id": "xl-cabinet-6-feet",
-    "slug": "cabinet-6-feet",
-    "title": "CABINET 6 FEET",
-    "category": "Plastic Furniture",
-    "subcategory": "Cabinets",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd?v=3",
-    "gallery": [
-      "/api/uploads/67b06f75-29be-8748-f989-4c4cbb63a1bd?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Atlanta plastic cabinet in 6 Feet size. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Size": "6 Feet"
-    },
-    "colors": [
-      {
-        "name": "BRW / MBG",
-        "hex": "#6b3e26",
-        "hex2": "#d9c3a0"
-      },
-      {
-        "name": "MBG / BRWN",
-        "hex": "#d9c3a0",
-        "hex2": "#6b3e26"
-      },
-      {
-        "name": "GRY / BLACK",
-        "hex": "#9ca3af",
-        "hex2": "#1a1a1a"
-      },
-      {
-        "name": "RED / BLUE",
-        "hex": "#c41e3a",
-        "hex2": "#1e5fd0"
-      }
-    ]
-  },
-  {
-    "id": "xl-shoe-rack",
-    "slug": "shoe-rack",
-    "title": "SHOE RACK",
-    "category": "Plastic Furniture",
-    "subcategory": "Shoe Racks",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677?v=3",
-    "gallery": [
-      "/api/uploads/6ba48f80-548f-b649-774d-43bfa3fea677?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Atlanta plastic shoe rack. Available in four colour combinations: BRW / MBG, MBG / BRWN, GRY / BLACK, RED / BLUE.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World"
-    },
-    "colors": [
-      {
-        "name": "BRW / MBG",
-        "hex": "#6b3e26",
-        "hex2": "#d9c3a0"
-      },
-      {
-        "name": "MBG / BRWN",
-        "hex": "#d9c3a0",
-        "hex2": "#6b3e26"
-      },
-      {
-        "name": "GRY / BLACK",
-        "hex": "#9ca3af",
-        "hex2": "#1a1a1a"
-      },
-      {
-        "name": "RED / BLUE",
-        "hex": "#c41e3a",
-        "hex2": "#1e5fd0"
-      }
-    ]
-  },
-  {
-    "id": "xl-ct-teatime",
-    "slug": "ct-teatime",
-    "title": "CT - TEATIME",
-    "category": "Plastic Furniture",
-    "subcategory": "Others",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2?v=3",
-    "gallery": [
-      "/api/uploads/e5a1ca87-463c-ba39-4869-85bb92dfbed2?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "CT - TEATIME from the Atlanta plastic furniture range.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World"
-    },
-    "colors": []
-  },
-  {
-    "id": "xl-bath-stool",
-    "slug": "bath-stool",
-    "title": "BATH STOOL",
-    "category": "Plastic Furniture",
-    "subcategory": "Others",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=3",
-    "gallery": [
-      "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=3",
-      "/api/uploads/635216e2-6637-d221-a753-39939242c0a0?v=3",
-      "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "BATH STOOL from the Atlanta plastic furniture range. Available in Blue, Red and Orange.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World"
-    },
-    "colors": [
-      {
-        "name": "Blue",
-        "hex": "#1e5fd0",
-        "image": "/api/uploads/b34aced5-9dbd-1ebc-f56b-9cd96cd8a59c?v=3"
-      },
-      {
-        "name": "Red",
-        "hex": "#c41e3a",
-        "image": "/api/uploads/635216e2-6637-d221-a753-39939242c0a0?v=3"
-      },
-      {
-        "name": "Orange",
-        "hex": "#ea580c",
-        "image": "/api/uploads/ce2a306d-445a-86ea-e341-b967c5e280c9?v=3"
-      }
-    ]
-  },
-  {
-    "id": "xl-baby-desk",
-    "slug": "baby-desk",
-    "title": "BABY DESK",
-    "category": "Plastic Furniture",
-    "subcategory": "Others",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=3",
-    "gallery": [
-      "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=3",
-      "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "BABY DESK from the Atlanta plastic furniture range. Available in Green and Red.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World"
-    },
-    "colors": [
-      {
-        "name": "Green",
-        "hex": "#4caf50",
-        "image": "/api/uploads/2d59ea9e-dc9c-8acc-5bd2-7316a244b725?v=3"
-      },
-      {
-        "name": "Red",
-        "hex": "#c41e3a",
-        "image": "/api/uploads/a4999064-4527-01d5-e0b3-4dfbc111ad46?v=3"
-      }
-    ]
-  },
-  {
-    "id": "xl-premium-chairs",
-    "slug": "premium-chairs",
-    "title": "PREMIUM CHAIRS",
-    "category": "Plastic Furniture",
-    "subcategory": "Party Halls",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591?v=3",
-    "gallery": [
-      "/api/uploads/e092cd1a-3df6-7ce2-2c61-b100bb3a0591?v=3",
-      "/api/uploads/0f2643c6-88cf-1533-edf8-86d28d0107c8?v=3",
-      "/api/uploads/69ac6a0a-9202-d0cd-d668-cefe8dc20ad0?v=3",
-      "/api/uploads/4ea324be-99a4-5b5c-9f6c-fb2b83ec7ed6?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "Premium chairs from the Atlanta party hall range. Available in a Gold / White colour combination.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World"
-    },
-    "colors": [
-      {
-        "name": "Gold / White",
-        "hex": "#c9a227",
-        "hex2": "#f4f4f5"
-      }
-    ]
-  },
-  {
-    "id": "xl-traditional-chairs-hd",
-    "slug": "traditional-chairs-hd",
-    "title": "TRADITIONAL CHAIRS (HD)",
-    "category": "Plastic Furniture",
-    "subcategory": "Party Halls",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=3",
-    "gallery": [
-      "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=3",
-      "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d?v=3",
-      "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "TRADITIONAL CHAIRS (HD) from the Atlanta plastic furniture range. Available in Green, Red and Yellow.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Series": "Traditional (HD)"
-    },
-    "colors": [
-      {
-        "name": "Green",
-        "hex": "#4caf50",
-        "image": "/api/uploads/51a48935-05dd-70c0-42d1-787e37582fc3?v=3"
-      },
-      {
-        "name": "Red",
-        "hex": "#c41e3a",
-        "image": "/api/uploads/2aef4e89-7fed-c393-809e-ee09675f761d?v=3"
-      },
-      {
-        "name": "Yellow",
-        "hex": "#eab308",
-        "image": "/api/uploads/7c00172a-b089-f347-3e19-834ce41a4629?v=3"
-      }
-    ]
-  },
-  {
-    "id": "xl-traditional-chairs-reg",
-    "slug": "traditional-chairs-reg",
-    "title": "TRADITIONAL CHAIRS (REG)",
-    "category": "Plastic Furniture",
-    "subcategory": "Party Halls",
-    "tags": [],
-    "price": "Price on request",
-    "priceNumber": 0,
-    "mrp": "",
-    "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=3",
-    "gallery": [
-      "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=3",
-      "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687?v=3",
-      "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9?v=3"
-    ],
-    "inStock": true,
-    "rating": "5.0",
-    "reviewsCount": 0,
-    "warranty": "1 Year Manufacturer Warranty",
-    "material": "",
-    "description": "TRADITIONAL CHAIRS (REG) from the Atlanta plastic furniture range. Available in Red, White and P.Blue.",
-    "specifications": {
-      "Manufacturer": "Atlanta Furniture / Atlanta World",
-      "Series": "Traditional (REG)"
-    },
-    "colors": [
-      {
-        "name": "Red",
-        "hex": "#c41e3a",
-        "image": "/api/uploads/22e99d83-0de1-3ce6-1548-1760f9992595?v=3"
-      },
-      {
-        "name": "White",
-        "hex": "#f4f4f5",
-        "image": "/api/uploads/82e1129e-2c15-4486-de8c-c82df7e37687?v=3"
-      },
-      {
-        "name": "P.Blue",
-        "hex": "#2563eb",
-        "image": "/api/uploads/72eb933c-82f0-dc0c-7b97-a51f3571dcf9?v=3"
-      }
-    ]
   }
 ]

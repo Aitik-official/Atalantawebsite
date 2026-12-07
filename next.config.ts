@@ -40,6 +40,22 @@ const nextConfig: NextConfig = {
           permanent: true,
         },
       ]),
+      // Plastic Furniture merges: cabinets+shoe racks, dining/stools → others.
+      {
+        source: "/plastic-furniture/shoe-racks",
+        destination: "/plastic-furniture/cabinets",
+        permanent: true,
+      },
+      {
+        source: "/plastic-furniture/dining-tables",
+        destination: "/plastic-furniture/others",
+        permanent: true,
+      },
+      {
+        source: "/plastic-furniture/stools",
+        destination: "/plastic-furniture/others",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

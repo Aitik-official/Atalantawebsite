@@ -111,13 +111,10 @@ export const navCategories: NavCategory[] = [
     href: "/plastic-furniture",
     categoryKey: "Plastic Furniture",
     subcategories: [
-      { name: "PLASTIC CHAIRS", slug: "plastic-chairs", filterKey: "Plastic Chairs", href: "/plastic-furniture/plastic-chairs", count: 14, desc: "High-grade molded armless & arm-rest virgin polypropylene chairs." },
-      { name: "DINING TABLES", slug: "dining-tables", filterKey: "Dining Tables", href: "/plastic-furniture/dining-tables", count: 4, desc: "Heavy-duty 4-seater & 6-seater banquet and cafeteria polymer tables." },
-      { name: "STOOLS", slug: "stools", filterKey: "Stools", href: "/plastic-furniture/stools", count: 3, desc: "Rhino step stools, Deo round stools, and Duke utility stools." },
+      { name: "PLASTIC CHAIRS", slug: "plastic-chairs", filterKey: "Plastic Chairs", href: "/plastic-furniture/plastic-chairs", count: 20, desc: "High-grade molded armless & arm-rest virgin polypropylene chairs." },
+      { name: "CABINETS & SHOE RACKS", slug: "cabinets", filterKey: "Cabinets & Shoe Racks", href: "/plastic-furniture/cabinets", count: 6, desc: "Plastic cabinets and shoe racks in multiple sizes and colour combinations." },
       { name: "PARTY HALLS", slug: "party-halls", filterKey: "Party Halls", href: "/plastic-furniture/party-halls", count: 6, desc: "Stackable banquet seating, lawn and event venue polymer series." },
-      { name: "CABINETS", slug: "cabinets", filterKey: "Cabinets", href: "/plastic-furniture/cabinets", count: 5, desc: "Plastic cabinets in 2, 3, 4, 5 and 6 feet sizes with multiple colour combinations." },
-      { name: "SHOE RACKS", slug: "shoe-racks", filterKey: "Shoe Racks", href: "/plastic-furniture/shoe-racks", count: 1, desc: "Plastic shoe racks available in multiple colour combinations." },
-      { name: "OTHERS", slug: "others", filterKey: "Others", href: "/plastic-furniture/others", count: 4, desc: "CT Teatime table, baby chair, bath stool and baby desk." },
+      { name: "OTHERS", slug: "others", filterKey: "Others", href: "/plastic-furniture/others", count: 11, desc: "Dining tables, stools, teatime tables, baby chairs, bath stools and utility pieces." },
     ],
   },
   {
@@ -168,11 +165,8 @@ export const navItems: NavItem[] = [
     categoryKey: "Plastic Furniture",
     children: [
       { label: "PLASTIC CHAIRS", href: "/plastic-furniture/plastic-chairs", slug: "plastic-chairs" },
-      { label: "DINING TABLES", href: "/plastic-furniture/dining-tables", slug: "dining-tables" },
-      { label: "STOOLS", href: "/plastic-furniture/stools", slug: "stools" },
+      { label: "CABINETS & SHOE RACKS", href: "/plastic-furniture/cabinets", slug: "cabinets" },
       { label: "PARTY HALLS", href: "/plastic-furniture/party-halls", slug: "party-halls" },
-      { label: "CABINETS", href: "/plastic-furniture/cabinets", slug: "cabinets" },
-      { label: "SHOE RACKS", href: "/plastic-furniture/shoe-racks", slug: "shoe-racks" },
       { label: "OTHERS", href: "/plastic-furniture/others", slug: "others" },
     ],
   },
@@ -396,7 +390,10 @@ export function getSubcategoryBySlug(categorySlug: string, subSlug: string) {
         s.slug === normalizedSub ||
         s.name.toLowerCase().replace(/ /g, "-") === normalizedSub ||
         (normalizedSub === "student-dest" && s.slug === "student-desk") ||
-        (normalizedSub === "dning-tables" && s.slug === "dining-tables") ||
+        (normalizedSub === "dning-tables" && s.slug === "others") ||
+        (normalizedSub === "dining-tables" && s.slug === "others") ||
+        (normalizedSub === "stools" && s.slug === "others") ||
+        (normalizedSub === "shoe-racks" && s.slug === "cabinets") ||
         (normalizedSub === "ward-robes" && s.slug === "wardrobes") ||
         (normalizedSub === "ward-robesg" && s.slug === "wardrobes")
     ) || null
