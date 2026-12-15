@@ -1,0 +1,163 @@
+[
+  {
+    "id": "hero-plastic-furniture",
+    "title": "PREMIUM POLYMER SEATING",
+    "highlight": "MOLDED PERFECTION",
+    "subtitle": "100% Virgin Polypropylene chairs, banquet seating, cabinets and utility pieces engineered for lifelong strength.",
+    "bgImage": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85",
+    "categoryName": "PLASTIC FURNITURE",
+    "categoryLink": "/plastic-furniture",
+    "tabLabel": "Plastic Furniture",
+    "displayOrder": 0,
+    "visible": true,
+    "subcategories": [
+      {
+        "name": "PLASTIC CHAIRS",
+        "href": "/plastic-furniture/plastic-chairs",
+        "productTitle": "Crystal Premium Polymer Chair",
+        "price": "Starting from ₹1,999",
+        "image": "/admin/products/17164641970.png"
+      },
+      {
+        "name": "CABINETS & SHOE RACKS",
+        "href": "/plastic-furniture/cabinets",
+        "productTitle": "Plastic Cabinets & Shoe Racks",
+        "price": "Starting from ₹2,499",
+        "image": "https://images.unsplash.com/photo-1595428774223-ef526ba21c60?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "name": "PARTY HALLS",
+        "href": "/plastic-furniture/party-halls",
+        "productTitle": "Arizona Lawn & Banquet Armchair",
+        "price": "Starting from ₹2,499",
+        "image": "/admin/products/17164643560.png"
+      },
+      {
+        "name": "OTHERS",
+        "href": "/plastic-furniture/others",
+        "productTitle": "Dining Tables, Stools & More",
+        "price": "Starting from ₹499",
+        "image": "/admin/products/17134409740.png"
+      }
+    ]
+  },
+  {
+    "id": "hero-office-furniture",
+    "title": "EXECUTIVE OFFICE SUITES",
+    "highlight": "ERGONOMIC MASTERY",
+    "subtitle": "Synchro-tilt director and task mesh chairs, steel wardrobes, and visitor cantilever seating for corporate workspaces.",
+    "bgImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=85",
+    "categoryName": "OFFICE FURNITURE",
+    "categoryLink": "/office-furniture",
+    "tabLabel": "Office Furniture",
+    "displayOrder": 1,
+    "visible": true,
+    "subcategories": [
+      {
+        "name": "WARDROBES & STORAGE",
+        "href": "/office-furniture/wardrobes",
+        "productTitle": "Steel 2-Door Office Wardrobe",
+        "price": "Starting from ₹12,499",
+        "image": "/admin/products/17169790490.jpg"
+      },
+      {
+        "name": "DIRECTOR CHAIR",
+        "href": "/office-furniture/director-chair",
+        "productTitle": "Director Executive Chair 1001",
+        "price": "Starting from ₹7,999",
+        "image": "/admin/products/17161205220.jpg"
+      },
+      {
+        "name": "EXECUTIVE CHAIRS",
+        "href": "/office-furniture/executive-chairs",
+        "productTitle": "Task Mesh Executive Chair 7001",
+        "price": "Starting from ₹4,800",
+        "image": "/admin/products/17161209700.jpg"
+      },
+      {
+        "name": "VISITOR CHAIRS",
+        "href": "/office-furniture/visitor-chairs",
+        "productTitle": "Visitor Cantilever Chair 7003",
+        "price": "Starting from ₹3,800",
+        "image": "/admin/products/17161210760.jpg"
+      },
+      {
+        "name": "STUDENT DESKS & BENCHES",
+        "href": "/office-furniture/student-desk",
+        "productTitle": "Ergonomic Student Study Desk",
+        "price": "Starting from ₹3,150",
+        "image": "/admin/products/17169784300.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hero-office-institutional",
+    "title": "CAMPUS & CLASSROOM",
+    "highlight": "STUDENT BENCHES & DESKS",
+    "subtitle": "Heavy-gauge CRCA robotically welded dual desks, computer tables, lockers, and hostel bunk beds for institutions.",
+    "bgImage": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2000&q=85",
+    "categoryName": "OFFICE & INSTITUTIONAL",
+    "categoryLink": "/office-institutional",
+    "tabLabel": "Office & Institutional",
+    "displayOrder": 2,
+    "visible": true,
+    "subcategories": [
+      {
+        "name": "STUDENT DESKS & BENCHES",
+        "href": "/office-furniture/student-desk",
+        "productTitle": "Dual Student Bench Series I",
+        "price": "Starting from ₹2,850",
+        "image": "/admin/products/17169780110.jpg"
+      },
+      {
+        "name": "COMPUTER TABLE",
+        "href": "/office-institutional/computer-table",
+        "productTitle": "IT Lab Workstation Table",
+        "price": "Starting from ₹5,400",
+        "image": "/admin/products/17169788090.jpg"
+      },
+      {
+        "name": "OFFICE DESK",
+        "href": "/office-institutional/office-desk",
+        "productTitle": "Corporate Executive Office Desk",
+        "price": "Starting from ₹8,999",
+        "image": "/admin/products/17169786440.jpg"
+      },
+      {
+        "name": "WARDROBES & STORAGE",
+        "href": "/office-furniture/wardrobes",
+        "productTitle": "Heavy Steel Personal Locker Unit",
+        "price": "Starting from ₹14,200",
+        "image": "/admin/products/17169790490.jpg"
+      },
+      {
+        "name": "HOSTEL BEDS",
+        "href": "/office-institutional/hostel-beds",
+        "productTitle": "Heavy Steel Hostel Bunk Bed",
+        "price": "Starting from ₹7,500",
+        "image": "/admin/products/17169780110.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hero-waste-management",
+    "title": "HEAVY-DUTY SANITATION",
+    "highlight": "COMMERCIAL WHEELIE BINS",
+    "subtitle": "100L, 120L, and 240L high-molecular-density virgin HDPE mobile bins with shock-absorbing solid rubber transport wheels.",
+    "bgImage": "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=2000&q=85",
+    "categoryName": "WASTE MANAGEMENT",
+    "categoryLink": "/waste-management",
+    "tabLabel": "Waste Management",
+    "displayOrder": 3,
+    "visible": true,
+    "subcategories": [
+      {
+        "name": "DUSTBIN",
+        "href": "/waste-management/dustbin",
+        "productTitle": "240L Heavy-Duty Wheelie Bin",
+        "price": "Starting from ₹4,129",
+        "image": "/admin/products/17172400200.jpg"
+      }
+    ]
+  }
+]

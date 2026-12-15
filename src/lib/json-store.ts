@@ -4,9 +4,16 @@ import productsJson from "../../data/products.json";
 import categoriesJson from "../../data/categories.json";
 import enquiriesJson from "../../data/enquiries.json";
 import testimonialsJson from "../../data/testimonials.json";
+import heroSlidesJson from "../../data/hero-slides.json";
 import { products as bundledProducts, testimonials as bundledTestimonials } from "@/data/site";
 import { seedCategories } from "./catalog-helpers";
-import type { Enquiry, ProductItem, StoredCategory, Testimonial } from "./catalog-types";
+import type {
+  Enquiry,
+  HeroSlide,
+  ProductItem,
+  StoredCategory,
+  Testimonial,
+} from "./catalog-types";
 import { mediaUrl, withProductMedia } from "./media";
 import { normalizeProductColors } from "./product-colors";
 
@@ -73,6 +80,19 @@ export async function writeFallbackTestimonials(testimonials: Testimonial[]) {
   try {
     const file = path.join(process.cwd(), "data", "testimonials.json");
     await writeFile(file, `${JSON.stringify(testimonials, null, 2)}\n`, "utf8");
+  } catch {
+    // ignore read-only hosts
+  }
+}
+
+export async function readFallbackHeroSlides(): Promise<HeroSlide[]> {
+  return (Array.isArray(heroSlidesJson) ? heroSlidesJson : []) as HeroSlide[];
+}
+
+export async function writeFallbackHeroSlides(slides: HeroSlide[]) {
+  try {
+    const file = path.join(process.cwd(), "data", "hero-slides.json");
+    await writeFile(file, `${JSON.stringify(slides, null, 2)}\n`, "utf8");
   } catch {
     // ignore read-only hosts
   }

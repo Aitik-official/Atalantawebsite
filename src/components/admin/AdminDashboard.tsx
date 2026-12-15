@@ -7,6 +7,7 @@ import {
   ArrowRightLeft,
   Filter,
   Inbox,
+  Images,
   Layers,
   LayoutDashboard,
   LogOut,
@@ -34,6 +35,8 @@ import {
 import type {
   Enquiry,
   EnquiryStatus,
+  HeroSlide,
+  HeroSlideSubcategory,
   ProductColor,
   ProductItem,
   StoredCategory,
@@ -43,7 +46,7 @@ import { mediaUrl } from "@/lib/media";
 import { PRESET_PRODUCT_COLORS } from "@/lib/product-colors";
 import { swatchStyle } from "@/lib/color-style";
 
-type Tab = "overview" | "products" | "categories" | "testimonials" | "enquiries";
+type Tab = "overview" | "products" | "categories" | "hero" | "testimonials" | "enquiries";
 
 type TestimonialFormState = {
   quote: string;
@@ -53,6 +56,19 @@ type TestimonialFormState = {
   rating: number;
   visible: boolean;
   displayOrder: number;
+};
+
+type HeroFormState = {
+  title: string;
+  highlight: string;
+  subtitle: string;
+  bgImage: string;
+  categoryName: string;
+  categoryLink: string;
+  tabLabel: string;
+  visible: boolean;
+  displayOrder: number;
+  subcategories: HeroSlideSubcategory[];
 };
 
 type ProductFormState = {
@@ -128,6 +144,21 @@ const emptyTestimonialForm = (): TestimonialFormState => ({
   displayOrder: 0,
 });
 
+const emptyHeroForm = (): HeroFormState => ({
+  title: "",
+  highlight: "",
+  subtitle: "",
+  bgImage: "",
+  categoryName: "",
+  categoryLink: "/",
+  tabLabel: "",
+  visible: true,
+  displayOrder: 0,
+  subcategories: [
+    { name: "", href: "/", productTitle: "", price: "", image: "" },
+  ],
+});
+
 async function parseJsonResponse(response: Response) {
   const text = await response.text();
   try {
@@ -138,6 +169,7 @@ async function parseJsonResponse(response: Response) {
       categories?: StoredCategory[];
       enquiries?: Enquiry[];
       testimonials?: Testimonial[];
+      slides?: HeroSlide[];
     };
   } catch {
     throw new Error(
@@ -150,6 +182,7 @@ const navItems = [
   ["overview", "Overview", LayoutDashboard],
   ["products", "Products", Package],
   ["categories", "Categories", Layers],
+  ["hero", "Hero Slider", Images],
   ["testimonials", "Testimonials", Quote],
   ["enquiries", "Enquiries", Inbox],
 ] as const;
@@ -170,6 +203,7 @@ export default function AdminDashboard() {
   const [categories, setCategories] = useState<StoredCategory[]>([]);
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [heroSlides, setHeroSlides] = useState<HeroSlide[]>([]);
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -197,20 +231,27 @@ export default function AdminDashboard() {
   const [testimonialForm, setTestimonialForm] = useState<TestimonialFormState>(emptyTestimonialForm);
   const [savingTestimonial, setSavingTestimonial] = useState(false);
 
+  const [heroModal, setHeroModal] = useState<"create" | "edit" | null>(null);
+  const [editingHeroSlide, setEditingHeroSlide] = useState<HeroSlide | null>(null);
+  const [heroForm, setHeroForm] = useState<HeroFormState>(emptyHeroForm);
+  const [savingHero, setSavingHero] = useState(false);
+
   const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const [catalogRes, enquiryRes, testimonialRes] = await Promise.all([
+      const [catalogRes, enquiryRes, testimonialRes, heroRes] = await Promise.all([
         fetch("/api/catalog"),
         fetch("/api/admin/enquiries"),
         fetch("/api/admin/testimonials"),
+        fetch("/api/admin/hero"),
       ]);
       const catalog = await parseJsonResponse(catalogRes);
       const enquiryData = await parseJsonResponse(enquiryRes);
       const testimonialData = await parseJsonResponse(testimonialRes);
+      const heroData = await parseJsonResponse(heroRes);
       const messages: string[] = [];
       if (catalog?.ok) {
         setProducts((catalog.products as ProductItem[]) || []);
@@ -233,6 +274,14 @@ export default function AdminDashboard() {
         return;
       } else {
         messages.push(String(testimonialData?.error || "Could not load testimonials."));
+      }
+      if (heroData?.ok) {
+        setHeroSlides((heroData.slides as HeroSlide[]) || []);
+      } else if (heroRes.status === 401) {
+        setAuthed(false);
+        return;
+      } else {
+        messages.push(String(heroData?.error || "Could not load hero slides."));
       }
       if (messages.length) setError(messages.join(" "));
     } catch (error) {
@@ -291,6 +340,7 @@ export default function AdminDashboard() {
     setCategories([]);
     setEnquiries([]);
     setTestimonials([]);
+    setHeroSlides([]);
   }
 
   const newEnquiries = enquiries.filter((item) => item.status === "new").length;
@@ -794,6 +844,95 @@ export default function AdminDashboard() {
     await loadAll();
   }
 
+  function openCreateHeroSlide() {
+    setEditingHeroSlide(null);
+    const nextOrder =
+      heroSlides.reduce((max, item) => Math.max(max, item.displayOrder ?? 0), -1) + 1;
+    setHeroForm({ ...emptyHeroForm(), displayOrder: nextOrder });
+    setHeroModal("create");
+  }
+
+  function openEditHeroSlide(slide: HeroSlide) {
+    setEditingHeroSlide(slide);
+    setHeroForm({
+      title: slide.title,
+      highlight: slide.highlight || "",
+      subtitle: slide.subtitle || "",
+      bgImage: slide.bgImage || "",
+      categoryName: slide.categoryName,
+      categoryLink: slide.categoryLink || "/",
+      tabLabel: slide.tabLabel || slide.categoryName,
+      visible: slide.visible !== false,
+      displayOrder: slide.displayOrder ?? 0,
+      subcategories:
+        slide.subcategories?.length > 0
+          ? slide.subcategories.map((sub) => ({ ...sub }))
+          : [{ name: "", href: "/", productTitle: "", price: "", image: "" }],
+    });
+    setHeroModal("edit");
+  }
+
+  async function saveHeroSlide(event: React.FormEvent) {
+    event.preventDefault();
+    setSavingHero(true);
+    setError("");
+    const payload = {
+      title: heroForm.title,
+      highlight: heroForm.highlight,
+      subtitle: heroForm.subtitle,
+      bgImage: heroForm.bgImage,
+      categoryName: heroForm.categoryName,
+      categoryLink: heroForm.categoryLink,
+      tabLabel: heroForm.tabLabel || heroForm.categoryName,
+      visible: heroForm.visible,
+      displayOrder: Number(heroForm.displayOrder) || 0,
+      subcategories: heroForm.subcategories.filter((sub) => sub.name.trim()),
+    };
+    try {
+      const response = await fetch(
+        editingHeroSlide
+          ? `/api/admin/hero/${encodeURIComponent(editingHeroSlide.id)}`
+          : "/api/admin/hero",
+        {
+          method: editingHeroSlide ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+      );
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        setError(data?.error || "Could not save hero slide.");
+        return;
+      }
+      setHeroModal(null);
+      setNotice(editingHeroSlide ? "Hero slide updated." : "Hero slide added.");
+      try {
+        sessionStorage.removeItem("atlanta-catalog-v1");
+      } catch {
+        // ignore
+      }
+      await loadAll();
+    } catch {
+      setError("Could not save hero slide.");
+    } finally {
+      setSavingHero(false);
+    }
+  }
+
+  async function removeHeroSlide(slide: HeroSlide) {
+    if (!confirm(`Delete the “${slide.categoryName}” hero slide?`)) return;
+    const response = await fetch(`/api/admin/hero/${encodeURIComponent(slide.id)}`, {
+      method: "DELETE",
+    });
+    const data = await response.json();
+    if (!response.ok || !data?.ok) {
+      setError(data?.error || "Could not delete hero slide.");
+      return;
+    }
+    setNotice("Hero slide deleted.");
+    await loadAll();
+  }
+
   async function setEnquiryStatus(enquiry: Enquiry, status: EnquiryStatus) {
     const response = await fetch(`/api/admin/enquiries/${encodeURIComponent(enquiry.id)}`, {
       method: "PATCH",
@@ -1073,7 +1212,7 @@ export default function AdminDashboard() {
               />
             </section>
 
-            <section className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+            <section className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               <QuickAction
                 title="Manage products"
                 description="Edit prices, photos, colours, and stock."
@@ -1085,6 +1224,12 @@ export default function AdminDashboard() {
                 description="Keep series and subcategories tidy."
                 icon={Layers}
                 onClick={() => setTab("categories")}
+              />
+              <QuickAction
+                title="Hero slider images"
+                description={`${heroSlides.length} homepage slides · backgrounds & products.`}
+                icon={Images}
+                onClick={() => setTab("hero")}
               />
               <QuickAction
                 title="Edit testimonials"
@@ -1566,6 +1711,108 @@ export default function AdminDashboard() {
                 );
               })}
             </div>
+          </section>
+        ) : null}
+
+        {tab === "hero" ? (
+          <section>
+            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">Hero slider</h2>
+                <p className="text-sm text-slate-500">
+                  Change homepage background images and the product images inside each slide.
+                </p>
+              </div>
+              <button
+                onClick={openCreateHeroSlide}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0090d0] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0073ab]"
+              >
+                <Plus className="h-4 w-4" />
+                Add slide
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              {[...heroSlides]
+                .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                .map((slide) => (
+                  <article
+                    key={slide.id}
+                    className={`overflow-hidden rounded-3xl border bg-white shadow-sm ${
+                      slide.visible === false ? "border-amber-200 opacity-80" : "border-slate-200"
+                    }`}
+                  >
+                    <div className="relative h-36 bg-slate-100">
+                      {slide.bgImage ? (
+                        <img
+                          src={mediaUrl(slide.bgImage) || slide.bgImage}
+                          alt=""
+                          className="h-full w-full object-cover"
+                        />
+                      ) : null}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent" />
+                      <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
+                        <div>
+                          <p className="text-sm font-extrabold text-white">{slide.categoryName}</p>
+                          <p className="text-[11px] font-semibold text-sky-200">
+                            Order {slide.displayOrder ?? 0}
+                            {slide.visible === false ? " · Hidden" : ""}
+                          </p>
+                        </div>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => openEditHeroSlide(slide)}
+                            className="rounded-lg border border-white/30 bg-white/90 p-2 text-slate-700 hover:bg-white"
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </button>
+                          <button
+                            onClick={() => void removeHeroSlide(slide)}
+                            className="rounded-lg border border-red-200 bg-white/90 p-2 text-red-600 hover:bg-white"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex gap-2 overflow-x-auto p-4">
+                      {(slide.subcategories || []).map((sub, index) => (
+                        <div
+                          key={`${sub.name}-${index}`}
+                          className="w-24 shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-2"
+                        >
+                          <div className="mb-1 flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-white">
+                            {sub.image ? (
+                              <img
+                                src={mediaUrl(sub.image) || sub.image}
+                                alt=""
+                                className="h-full w-full object-contain p-1"
+                              />
+                            ) : (
+                              <Images className="h-5 w-5 text-slate-300" />
+                            )}
+                          </div>
+                          <p className="line-clamp-2 text-[10px] font-bold text-slate-700">
+                            {sub.name}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+            </div>
+            {heroSlides.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+                <Images className="mx-auto mb-3 h-8 w-8 text-slate-300" />
+                <p className="text-sm font-semibold text-slate-600">No hero slides yet.</p>
+                <button
+                  onClick={openCreateHeroSlide}
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0090d0] px-4 py-2.5 text-sm font-bold text-white"
+                >
+                  <Plus className="h-4 w-4" />
+                  Add the first slide
+                </button>
+              </div>
+            ) : null}
           </section>
         ) : null}
 
@@ -2328,6 +2575,190 @@ export default function AdminDashboard() {
               className="w-full rounded-xl bg-[#0090d0] py-3 text-sm font-bold uppercase tracking-wider text-white disabled:opacity-60"
             >
               {savingCategory ? "Saving..." : "Save category"}
+            </button>
+          </form>
+        </Modal>
+      ) : null}
+
+      {heroModal ? (
+        <Modal
+          title={heroModal === "edit" ? "Edit hero slide" : "Add hero slide"}
+          onClose={() => setHeroModal(null)}
+        >
+          <form onSubmit={saveHeroSlide} className="space-y-3">
+            <Field
+              label="Category name"
+              value={heroForm.categoryName}
+              onChange={(value) =>
+                setHeroForm((form) => ({
+                  ...form,
+                  categoryName: value,
+                  tabLabel: form.tabLabel || value,
+                  title: form.title || value,
+                }))
+              }
+              required
+            />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field
+                label="Slide title"
+                value={heroForm.title}
+                onChange={(value) => setHeroForm((form) => ({ ...form, title: value }))}
+              />
+              <Field
+                label="Category link"
+                value={heroForm.categoryLink}
+                onChange={(value) => setHeroForm((form) => ({ ...form, categoryLink: value }))}
+              />
+            </div>
+            <ImageField
+              label="Background slider image"
+              value={heroForm.bgImage}
+              onChange={(value) => setHeroForm((form) => ({ ...form, bgImage: value }))}
+            />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Display order
+                </span>
+                <input
+                  type="number"
+                  value={heroForm.displayOrder}
+                  onChange={(event) =>
+                    setHeroForm((form) => ({
+                      ...form,
+                      displayOrder: Number(event.target.value) || 0,
+                    }))
+                  }
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                />
+              </label>
+              <label className="flex items-end gap-2 pb-2">
+                <input
+                  type="checkbox"
+                  checked={heroForm.visible}
+                  onChange={(event) =>
+                    setHeroForm((form) => ({ ...form, visible: event.target.checked }))
+                  }
+                  className="h-4 w-4 rounded border-slate-300"
+                />
+                <span className="text-sm font-semibold text-slate-700">Show on homepage</span>
+              </label>
+            </div>
+            <div>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Product slider images
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHeroForm((form) => ({
+                      ...form,
+                      subcategories: [
+                        ...form.subcategories,
+                        { name: "", href: "/", productTitle: "", price: "", image: "" },
+                      ],
+                    }))
+                  }
+                  className="text-xs font-bold text-[#0090d0]"
+                >
+                  Add product slide
+                </button>
+              </div>
+              <div className="max-h-[420px] space-y-3 overflow-y-auto pr-1">
+                {heroForm.subcategories.map((sub, index) => (
+                  <div
+                    key={index}
+                    className="space-y-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-3"
+                  >
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <input
+                        value={sub.name}
+                        onChange={(event) =>
+                          setHeroForm((form) => {
+                            const next = [...form.subcategories];
+                            next[index] = { ...next[index], name: event.target.value };
+                            return { ...form, subcategories: next };
+                          })
+                        }
+                        placeholder="Subcategory name"
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                      <input
+                        value={sub.productTitle}
+                        onChange={(event) =>
+                          setHeroForm((form) => {
+                            const next = [...form.subcategories];
+                            next[index] = { ...next[index], productTitle: event.target.value };
+                            return { ...form, subcategories: next };
+                          })
+                        }
+                        placeholder="Product title"
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <input
+                        value={sub.href}
+                        onChange={(event) =>
+                          setHeroForm((form) => {
+                            const next = [...form.subcategories];
+                            next[index] = { ...next[index], href: event.target.value };
+                            return { ...form, subcategories: next };
+                          })
+                        }
+                        placeholder="/category/subcategory"
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                      <input
+                        value={sub.price}
+                        onChange={(event) =>
+                          setHeroForm((form) => {
+                            const next = [...form.subcategories];
+                            next[index] = { ...next[index], price: event.target.value };
+                            return { ...form, subcategories: next };
+                          })
+                        }
+                        placeholder="Starting from ₹..."
+                        className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                      />
+                    </div>
+                    <ImageField
+                      label="Product image"
+                      value={sub.image}
+                      onChange={(value) =>
+                        setHeroForm((form) => {
+                          const next = [...form.subcategories];
+                          next[index] = { ...next[index], image: value };
+                          return { ...form, subcategories: next };
+                        })
+                      }
+                    />
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setHeroForm((form) => ({
+                            ...form,
+                            subcategories: form.subcategories.filter((_, i) => i !== index),
+                          }))
+                        }
+                        className="text-xs font-semibold text-red-600 hover:underline"
+                      >
+                        Remove product slide
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <button
+              type="submit"
+              disabled={savingHero}
+              className="w-full rounded-xl bg-[#0090d0] py-3 text-sm font-bold uppercase tracking-wider text-white disabled:opacity-60"
+            >
+              {savingHero ? "Saving..." : "Save hero slide"}
             </button>
           </form>
         </Modal>

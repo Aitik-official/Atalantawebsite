@@ -11,181 +11,61 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { hero } from "@/data/site";
+import type { HeroSlide } from "@/lib/catalog-types";
+import { mediaUrl } from "@/lib/media";
 import Reveal from "./Reveal";
+import fallbackSlidesJson from "../../data/hero-slides.json";
+
+const fallbackHeroCategories = (fallbackSlidesJson as HeroSlide[]).map((slide) => ({
+  ...slide,
+  bgImage: mediaUrl(slide.bgImage) || slide.bgImage,
+  subcategories: (slide.subcategories || []).map((sub) => ({
+    ...sub,
+    image: mediaUrl(sub.image) || sub.image,
+  })),
+}));
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeSubIndex, setActiveSubIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [heroCategories, setHeroCategories] = useState(fallbackHeroCategories);
 
   const fallbackProductImage =
     "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80";
   const fallbackBgImage =
     "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85";
 
-  const heroCategories = [
-    {
-      title: "PREMIUM POLYMER SEATING",
-      highlight: "MOLDED PERFECTION",
-      subtitle:
-        "100% Virgin Polypropylene chairs, banquet seating, cabinets and utility pieces engineered for lifelong strength.",
-      bgImage:
-        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=85",
-      categoryName: "PLASTIC FURNITURE",
-      categoryLink: "/plastic-furniture",
-      tabLabel: "Plastic Furniture",
-      subcategories: [
-        {
-          name: "PLASTIC CHAIRS",
-          href: "/plastic-furniture/plastic-chairs",
-          productTitle: "Crystal Premium Polymer Chair",
-          price: "Starting from ₹1,999",
-          image: "/admin/products/17164641970.png",
-        },
-        {
-          name: "CABINETS & SHOE RACKS",
-          href: "/plastic-furniture/cabinets",
-          productTitle: "Plastic Cabinets & Shoe Racks",
-          price: "Starting from ₹2,499",
-          image: "https://images.unsplash.com/photo-1595428774223-ef526ba21c60?auto=format&fit=crop&w=800&q=80",
-        },
-        {
-          name: "PARTY HALLS",
-          href: "/plastic-furniture/party-halls",
-          productTitle: "Arizona Lawn & Banquet Armchair",
-          price: "Starting from ₹2,499",
-          image: "/admin/products/17164643560.png",
-        },
-        {
-          name: "OTHERS",
-          href: "/plastic-furniture/others",
-          productTitle: "Dining Tables, Stools & More",
-          price: "Starting from ₹499",
-          image: "/admin/products/17134409740.png",
-        },
-      ],
-    },
-    {
-      title: "EXECUTIVE OFFICE SUITES",
-      highlight: "ERGONOMIC MASTERY",
-      subtitle:
-        "Synchro-tilt director and task mesh chairs, steel wardrobes, and visitor cantilever seating for corporate workspaces.",
-      bgImage:
-        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=85",
-      categoryName: "OFFICE FURNITURE",
-      categoryLink: "/office-furniture",
-      tabLabel: "Office Furniture",
-      subcategories: [
-        {
-          name: "WARDROBES & STORAGE",
-          href: "/office-furniture/wardrobes",
-          productTitle: "Steel 2-Door Office Wardrobe",
-          price: "Starting from ₹12,499",
-          image: "/admin/products/17169790490.jpg",
-        },
-        {
-          name: "DIRECTOR CHAIR",
-          href: "/office-furniture/director-chair",
-          productTitle: "Director Executive Chair 1001",
-          price: "Starting from ₹7,999",
-          image: "/admin/products/17161205220.jpg",
-        },
-        {
-          name: "EXECUTIVE CHAIRS",
-          href: "/office-furniture/executive-chairs",
-          productTitle: "Task Mesh Executive Chair 7001",
-          price: "Starting from ₹4,800",
-          image: "/admin/products/17161209700.jpg",
-        },
-        {
-          name: "VISITOR CHAIRS",
-          href: "/office-furniture/visitor-chairs",
-          productTitle: "Visitor Cantilever Chair 7003",
-          price: "Starting from ₹3,800",
-          image: "/admin/products/17161210760.jpg",
-        },
-        {
-          name: "STUDENT DESKS & BENCHES",
-          href: "/office-furniture/student-desk",
-          productTitle: "Ergonomic Student Study Desk",
-          price: "Starting from ₹3,150",
-          image: "/admin/products/17169784300.jpg",
-        },
-      ],
-    },
-    {
-      title: "CAMPUS & CLASSROOM",
-      highlight: "STUDENT BENCHES & DESKS",
-      subtitle:
-        "Heavy-gauge CRCA robotically welded dual desks, computer tables, lockers, and hostel bunk beds for institutions.",
-      bgImage:
-        "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=2000&q=85",
-      categoryName: "OFFICE & INSTITUTIONAL",
-      categoryLink: "/office-institutional",
-      tabLabel: "Office & Institutional",
-      subcategories: [
-        {
-          name: "STUDENT DESKS & BENCHES",
-          href: "/office-furniture/student-desk",
-          productTitle: "Dual Student Bench Series I",
-          price: "Starting from ₹2,850",
-          image: "/admin/products/17169780110.jpg",
-        },
-        {
-          name: "COMPUTER TABLE",
-          href: "/office-institutional/computer-table",
-          productTitle: "IT Lab Workstation Table",
-          price: "Starting from ₹5,400",
-          image: "/admin/products/17169788090.jpg",
-        },
-        {
-          name: "OFFICE DESK",
-          href: "/office-institutional/office-desk",
-          productTitle: "Corporate Executive Office Desk",
-          price: "Starting from ₹8,999",
-          image: "/admin/products/17169786440.jpg",
-        },
-        {
-          name: "WARDROBES & STORAGE",
-          href: "/office-furniture/wardrobes",
-          productTitle: "Heavy Steel Personal Locker Unit",
-          price: "Starting from ₹14,200",
-          image: "/admin/products/17169790490.jpg",
-        },
-        {
-          name: "HOSTEL BEDS",
-          href: "/office-institutional/hostel-beds",
-          productTitle: "Heavy Steel Hostel Bunk Bed",
-          price: "Starting from ₹7,500",
-          image: "/admin/products/17169780110.jpg",
-        },
-      ],
-    },
-    {
-      title: "HEAVY-DUTY SANITATION",
-      highlight: "COMMERCIAL WHEELIE BINS",
-      subtitle:
-        "100L, 120L, and 240L high-molecular-density virgin HDPE mobile bins with shock-absorbing solid rubber transport wheels.",
-      bgImage:
-        "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=2000&q=85",
-      categoryName: "WASTE MANAGEMENT",
-      categoryLink: "/waste-management",
-      tabLabel: "Waste Management",
-      subcategories: [
-        {
-          name: "DUSTBIN",
-          href: "/waste-management/dustbin",
-          productTitle: "240L Heavy-Duty Wheelie Bin",
-          price: "Starting from ₹4,129",
-          image: "/admin/products/17172400200.jpg",
-        },
-      ],
-    },
-  ];
-
-  // Auto-play timer every 3 seconds (3000ms)
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    let cancelled = false;
+    fetch("/api/hero", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => {
+        if (cancelled || !data?.ok || !Array.isArray(data.slides) || data.slides.length === 0) {
+          return;
+        }
+        const next = (data.slides as HeroSlide[]).map((slide) => ({
+          ...slide,
+          bgImage: mediaUrl(slide.bgImage) || slide.bgImage,
+          subcategories: (slide.subcategories || []).map((sub) => ({
+            ...sub,
+            image: mediaUrl(sub.image) || sub.image,
+          })),
+        }));
+        setHeroCategories(next);
+        setCurrentSlide(0);
+        setActiveSubIndex(0);
+      })
+      .catch(() => {
+        // Keep JSON fallbacks if the API is unavailable.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isAutoPlaying || heroCategories.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => {
         const next = (prev + 1) % heroCategories.length;
@@ -196,15 +76,21 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, [isAutoPlaying, heroCategories.length]);
 
-  const activeCategory = heroCategories[currentSlide];
+  useEffect(() => {
+    if (currentSlide >= heroCategories.length) setCurrentSlide(0);
+  }, [heroCategories.length, currentSlide]);
+
+  const activeCategory = heroCategories[currentSlide] || heroCategories[0];
   const activeSubcategory =
-    activeCategory.subcategories[activeSubIndex] ||
-    activeCategory.subcategories[0];
+    activeCategory?.subcategories?.[activeSubIndex] ||
+    activeCategory?.subcategories?.[0];
 
   const handleSlideChange = (newIndex: number) => {
     setCurrentSlide(newIndex);
     setActiveSubIndex(0);
   };
+
+  if (!activeCategory || !activeSubcategory) return null;
 
   return (
     <section
@@ -212,11 +98,10 @@ export default function Hero() {
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
     >
-      {/* Background Images with smooth Cross-fade */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         {heroCategories.map((slide, idx) => (
           <div
-            key={idx}
+            key={slide.id || idx}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
               currentSlide === idx
                 ? "opacity-100 scale-100"
@@ -224,7 +109,7 @@ export default function Hero() {
             }`}
           >
             <img
-              src={slide.bgImage}
+              src={slide.bgImage || fallbackBgImage}
               alt={slide.title}
               className="h-full w-full object-cover object-center"
               onError={(e) => {
@@ -234,16 +119,13 @@ export default function Hero() {
           </div>
         ))}
 
-        {/* Refined soft luxury overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/40" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Content (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            {/* Eyebrow badge */}
             <Reveal variant="up" delay={50}>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#0090d0]/50 bg-[#0090d0]/15 px-4 py-1.5 backdrop-blur-md mb-5 shadow-lg shadow-sky-950/20">
                 <Sparkles
@@ -256,7 +138,6 @@ export default function Hero() {
               </div>
             </Reveal>
 
-            {/* Dynamic Animated Title */}
             <Reveal variant="up" delay={150}>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white mb-5 drop-shadow-md">
                 Furniture for Work, Learning and{" "}
@@ -266,14 +147,12 @@ export default function Hero() {
               </h1>
             </Reveal>
 
-            {/* Subtitle */}
             <Reveal variant="up" delay={250}>
               <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-xl font-normal drop-shadow">
                 Find practical furniture and facility solutions for homes, offices, schools and commercial spaces with Atlanta World. Explore plastic chairs and tables, ergonomic office seating, classroom desks, institutional furniture, steel storage and commercial dustbins—all designed to meet the needs of busy, everyday environments.
               </p>
             </Reveal>
 
-            {/* CTA Button Row */}
             <Reveal variant="up" delay={350}>
               <div className="flex flex-wrap items-center gap-4 mb-8">
                 <Link
@@ -294,7 +173,6 @@ export default function Hero() {
               </div>
             </Reveal>
 
-            {/* Key trust badges */}
             <Reveal variant="up" delay={450}>
               <div className="grid grid-cols-2 gap-3 pt-6 border-t border-white/15 text-xs sm:text-sm text-slate-200 font-semibold">
                 <div className="flex items-center gap-2">
@@ -309,11 +187,9 @@ export default function Hero() {
             </Reveal>
           </div>
 
-          {/* Right Visual Floating Showcase Card (5 Cols) */}
           <div className="lg:col-span-5 relative">
             <Reveal variant="scale" delay={200}>
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/20 bg-slate-900/90 backdrop-blur-2xl p-5 group transition-all">
-                {/* Header: Category Name + [View All] Link */}
                 <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="text-xs sm:text-sm font-extrabold text-sky-300 uppercase tracking-wider">
@@ -334,11 +210,10 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Subcategory Pills Row on the Card */}
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {activeCategory.subcategories.map((sub, sIdx) => (
                     <Link
-                      key={sIdx}
+                      key={`${sub.href}-${sIdx}`}
                       href={sub.href}
                       onMouseEnter={() => setActiveSubIndex(sIdx)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase transition-all ${
@@ -352,11 +227,10 @@ export default function Hero() {
                   ))}
                 </div>
 
-                {/* Spotlight Image Card on Clean White Background */}
                 <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-white shadow-inner mb-3 flex items-center justify-center p-3">
                   <img
                     key={activeSubcategory.image}
-                    src={activeSubcategory.image}
+                    src={activeSubcategory.image || fallbackProductImage}
                     alt={activeSubcategory.productTitle}
                     className="h-full w-full object-contain transition-all duration-500 group-hover:scale-105"
                     onError={(e) => {
@@ -365,7 +239,6 @@ export default function Hero() {
                   />
                 </div>
 
-                {/* Spotlight Info Card */}
                 <div className="flex items-center justify-between gap-3 pt-1">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#0090d0] block">
@@ -387,12 +260,10 @@ export default function Hero() {
                   </Link>
                 </div>
 
-                {/* Navigation Arrows */}
                 <button
                   onClick={() =>
                     handleSlideChange(
-                      (currentSlide - 1 + heroCategories.length) %
-                        heroCategories.length
+                      (currentSlide - 1 + heroCategories.length) % heroCategories.length,
                     )
                   }
                   className="absolute left-2 top-[48%] -translate-y-1/2 z-30 h-8 w-8 rounded-full bg-black/70 backdrop-blur-md text-white hover:bg-[#0090d0] shadow-lg flex items-center justify-center transition hover:scale-110 border border-white/20"
@@ -402,9 +273,7 @@ export default function Hero() {
                 </button>
                 <button
                   onClick={() =>
-                    handleSlideChange(
-                      (currentSlide + 1) % heroCategories.length
-                    )
+                    handleSlideChange((currentSlide + 1) % heroCategories.length)
                   }
                   className="absolute right-2 top-[48%] -translate-y-1/2 z-30 h-8 w-8 rounded-full bg-black/70 backdrop-blur-md text-white hover:bg-[#0090d0] shadow-lg flex items-center justify-center transition hover:scale-110 border border-white/20"
                   aria-label="Next slide"

@@ -72,6 +72,42 @@ export type TestimonialInput = {
   displayOrder?: number;
 };
 
+export type HeroSlideSubcategory = {
+  name: string;
+  href: string;
+  productTitle: string;
+  price: string;
+  image: string;
+};
+
+export type HeroSlide = {
+  id: string;
+  title: string;
+  highlight: string;
+  subtitle: string;
+  bgImage: string;
+  categoryName: string;
+  categoryLink: string;
+  tabLabel: string;
+  displayOrder?: number;
+  visible?: boolean;
+  subcategories: HeroSlideSubcategory[];
+  updatedAt?: string;
+};
+
+export type HeroSlideInput = {
+  title: string;
+  highlight?: string;
+  subtitle?: string;
+  bgImage?: string;
+  categoryName: string;
+  categoryLink?: string;
+  tabLabel?: string;
+  displayOrder?: number;
+  visible?: boolean;
+  subcategories?: HeroSlideSubcategory[];
+};
+
 export type ProductInput = {
   title: string;
   category: string;

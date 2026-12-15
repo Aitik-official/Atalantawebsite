@@ -1,6 +1,7 @@
 import {
   readFallbackCategories,
   readFallbackEnquiries,
+  readFallbackHeroSlides,
   readFallbackProducts,
   readFallbackTestimonials,
 } from "./json-store";
@@ -24,6 +25,7 @@ async function seedIfEmpty() {
   const categories = await getCollection("categories");
   const enquiries = await getCollection("enquiries");
   const testimonials = await getCollection("testimonials");
+  const heroSlides = await getCollection("hero_slides");
 
   await Promise.all([
     products.createIndex({ id: 1 }, { unique: true }),
@@ -34,14 +36,18 @@ async function seedIfEmpty() {
     enquiries.createIndex({ createdAt: -1 }),
     testimonials.createIndex({ id: 1 }, { unique: true }),
     testimonials.createIndex({ displayOrder: 1 }),
+    heroSlides.createIndex({ id: 1 }, { unique: true }),
+    heroSlides.createIndex({ displayOrder: 1 }),
   ]);
 
-  const [productCount, categoryCount, enquiryCount, testimonialCount] = await Promise.all([
-    products.countDocuments(),
-    categories.countDocuments(),
-    enquiries.countDocuments(),
-    testimonials.countDocuments(),
-  ]);
+  const [productCount, categoryCount, enquiryCount, testimonialCount, heroCount] =
+    await Promise.all([
+      products.countDocuments(),
+      categories.countDocuments(),
+      enquiries.countDocuments(),
+      testimonials.countDocuments(),
+      heroSlides.countDocuments(),
+    ]);
 
   if (productCount === 0) {
     const seed = await readFallbackProducts();
@@ -75,6 +81,20 @@ async function seedIfEmpty() {
           visible: item.visible !== false,
           displayOrder: item.displayOrder ?? index,
           createdAt: item.createdAt || new Date().toISOString(),
+        })),
+      );
+    }
+  }
+
+  if (heroCount === 0) {
+    const seed = await readFallbackHeroSlides();
+    if (seed.length) {
+      await heroSlides.insertMany(
+        seed.map((item, index) => ({
+          ...item,
+          visible: item.visible !== false,
+          displayOrder: item.displayOrder ?? index,
+          updatedAt: new Date().toISOString(),
         })),
       );
     }
