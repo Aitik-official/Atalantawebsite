@@ -15,6 +15,7 @@ import {
   Palette,
   Pencil,
   Plus,
+  Quote,
   Search,
   Trash2,
   Upload,
@@ -28,6 +29,7 @@ import {
   RefreshCw,
   Sparkles,
   AlertTriangle,
+  Star,
 } from "lucide-react";
 import type {
   Enquiry,
@@ -35,12 +37,23 @@ import type {
   ProductColor,
   ProductItem,
   StoredCategory,
+  Testimonial,
 } from "@/lib/catalog-types";
 import { mediaUrl } from "@/lib/media";
 import { PRESET_PRODUCT_COLORS } from "@/lib/product-colors";
 import { swatchStyle } from "@/lib/color-style";
 
-type Tab = "overview" | "products" | "categories" | "enquiries";
+type Tab = "overview" | "products" | "categories" | "testimonials" | "enquiries";
+
+type TestimonialFormState = {
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  rating: number;
+  visible: boolean;
+  displayOrder: number;
+};
 
 type ProductFormState = {
   title: string;
@@ -105,6 +118,16 @@ const emptyCategoryForm = (): CategoryFormState => ({
   subcategories: [{ name: "", desc: "", visible: true, displayOrder: 0 }],
 });
 
+const emptyTestimonialForm = (): TestimonialFormState => ({
+  quote: "",
+  author: "",
+  role: "",
+  company: "",
+  rating: 5,
+  visible: true,
+  displayOrder: 0,
+});
+
 async function parseJsonResponse(response: Response) {
   const text = await response.text();
   try {
@@ -114,6 +137,7 @@ async function parseJsonResponse(response: Response) {
       products?: ProductItem[];
       categories?: StoredCategory[];
       enquiries?: Enquiry[];
+      testimonials?: Testimonial[];
     };
   } catch {
     throw new Error(
@@ -126,6 +150,7 @@ const navItems = [
   ["overview", "Overview", LayoutDashboard],
   ["products", "Products", Package],
   ["categories", "Categories", Layers],
+  ["testimonials", "Testimonials", Quote],
   ["enquiries", "Enquiries", Inbox],
 ] as const;
 
@@ -144,6 +169,7 @@ export default function AdminDashboard() {
   const [products, setProducts] = useState<ProductItem[]>([]);
   const [categories, setCategories] = useState<StoredCategory[]>([]);
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -166,18 +192,25 @@ export default function AdminDashboard() {
   const [categoryForm, setCategoryForm] = useState<CategoryFormState>(emptyCategoryForm);
   const [savingCategory, setSavingCategory] = useState(false);
 
+  const [testimonialModal, setTestimonialModal] = useState<"create" | "edit" | null>(null);
+  const [editingTestimonial, setEditingTestimonial] = useState<Testimonial | null>(null);
+  const [testimonialForm, setTestimonialForm] = useState<TestimonialFormState>(emptyTestimonialForm);
+  const [savingTestimonial, setSavingTestimonial] = useState(false);
+
   const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const [catalogRes, enquiryRes] = await Promise.all([
+      const [catalogRes, enquiryRes, testimonialRes] = await Promise.all([
         fetch("/api/catalog"),
         fetch("/api/admin/enquiries"),
+        fetch("/api/admin/testimonials"),
       ]);
       const catalog = await parseJsonResponse(catalogRes);
       const enquiryData = await parseJsonResponse(enquiryRes);
+      const testimonialData = await parseJsonResponse(testimonialRes);
       const messages: string[] = [];
       if (catalog?.ok) {
         setProducts((catalog.products as ProductItem[]) || []);
@@ -192,6 +225,14 @@ export default function AdminDashboard() {
         return;
       } else {
         messages.push(String(enquiryData?.error || "Could not load enquiries."));
+      }
+      if (testimonialData?.ok) {
+        setTestimonials((testimonialData.testimonials as Testimonial[]) || []);
+      } else if (testimonialRes.status === 401) {
+        setAuthed(false);
+        return;
+      } else {
+        messages.push(String(testimonialData?.error || "Could not load testimonials."));
       }
       if (messages.length) setError(messages.join(" "));
     } catch (error) {
@@ -249,6 +290,7 @@ export default function AdminDashboard() {
     setProducts([]);
     setCategories([]);
     setEnquiries([]);
+    setTestimonials([]);
   }
 
   const newEnquiries = enquiries.filter((item) => item.status === "new").length;
@@ -677,6 +719,81 @@ export default function AdminDashboard() {
     await loadAll();
   }
 
+  function openCreateTestimonial() {
+    setEditingTestimonial(null);
+    const nextOrder =
+      testimonials.reduce((max, item) => Math.max(max, item.displayOrder ?? 0), -1) + 1;
+    setTestimonialForm({ ...emptyTestimonialForm(), displayOrder: nextOrder });
+    setTestimonialModal("create");
+  }
+
+  function openEditTestimonial(item: Testimonial) {
+    setEditingTestimonial(item);
+    setTestimonialForm({
+      quote: item.quote,
+      author: item.author,
+      role: item.role || "",
+      company: item.company || "",
+      rating: item.rating || 5,
+      visible: item.visible !== false,
+      displayOrder: item.displayOrder ?? 0,
+    });
+    setTestimonialModal("edit");
+  }
+
+  async function saveTestimonial(event: React.FormEvent) {
+    event.preventDefault();
+    setSavingTestimonial(true);
+    setError("");
+    const payload = {
+      quote: testimonialForm.quote,
+      author: testimonialForm.author,
+      role: testimonialForm.role,
+      company: testimonialForm.company,
+      rating: Number(testimonialForm.rating) || 5,
+      visible: testimonialForm.visible,
+      displayOrder: Number(testimonialForm.displayOrder) || 0,
+    };
+    try {
+      const response = await fetch(
+        editingTestimonial
+          ? `/api/admin/testimonials/${encodeURIComponent(editingTestimonial.id)}`
+          : "/api/admin/testimonials",
+        {
+          method: editingTestimonial ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        },
+      );
+      const data = await response.json();
+      if (!response.ok || !data?.ok) {
+        setError(data?.error || "Could not save testimonial.");
+        return;
+      }
+      setTestimonialModal(null);
+      setNotice(editingTestimonial ? "Testimonial updated." : "Testimonial added.");
+      await loadAll();
+    } catch {
+      setError("Could not save testimonial.");
+    } finally {
+      setSavingTestimonial(false);
+    }
+  }
+
+  async function removeTestimonial(item: Testimonial) {
+    if (!confirm(`Delete the testimonial from “${item.author}”?`)) return;
+    const response = await fetch(`/api/admin/testimonials/${encodeURIComponent(item.id)}`, {
+      method: "DELETE",
+    });
+    const data = await response.json();
+    if (!response.ok || !data?.ok) {
+      setError(data?.error || "Could not delete testimonial.");
+      return;
+    }
+    setNotice("Testimonial deleted.");
+    await loadAll();
+  }
+
   async function setEnquiryStatus(enquiry: Enquiry, status: EnquiryStatus) {
     const response = await fetch(`/api/admin/enquiries/${encodeURIComponent(enquiry.id)}`, {
       method: "PATCH",
@@ -730,7 +847,7 @@ export default function AdminDashboard() {
             </p>
             <h1 className="mt-2 text-2xl font-extrabold text-slate-900">Admin Panel</h1>
             <p className="mt-2 text-sm text-slate-500">
-              Sign in to manage products, categories, and customer enquiries.
+              Sign in to manage products, categories, testimonials, and customer enquiries.
             </p>
           </div>
           <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-600">
@@ -913,7 +1030,7 @@ export default function AdminDashboard() {
               </div>
             </section>
 
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
               <StatCard
                 label="Products"
                 value={products.length}
@@ -927,6 +1044,13 @@ export default function AdminDashboard() {
                 icon={Layers}
                 hint="Series lines"
                 onClick={() => setTab("categories")}
+              />
+              <StatCard
+                label="Testimonials"
+                value={testimonials.length}
+                icon={Quote}
+                hint="Client feedback"
+                onClick={() => setTab("testimonials")}
               />
               <StatCard
                 label="New enquiries"
@@ -949,7 +1073,7 @@ export default function AdminDashboard() {
               />
             </section>
 
-            <section className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <section className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
               <QuickAction
                 title="Manage products"
                 description="Edit prices, photos, colours, and stock."
@@ -961,6 +1085,12 @@ export default function AdminDashboard() {
                 description="Keep series and subcategories tidy."
                 icon={Layers}
                 onClick={() => setTab("categories")}
+              />
+              <QuickAction
+                title="Edit testimonials"
+                description={`${testimonials.length} reviews shown on the website.`}
+                icon={Quote}
+                onClick={() => setTab("testimonials")}
               />
               <QuickAction
                 title="Enquiry inbox"
@@ -1436,6 +1566,93 @@ export default function AdminDashboard() {
                 );
               })}
             </div>
+          </section>
+        ) : null}
+
+        {tab === "testimonials" ? (
+          <section>
+            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-lg font-extrabold text-slate-900">Testimonials</h2>
+                <p className="text-sm text-slate-500">
+                  Add and edit client feedback shown on the homepage and Clients page.
+                </p>
+              </div>
+              <button
+                onClick={openCreateTestimonial}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0090d0] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0073ab]"
+              >
+                <Plus className="h-4 w-4" />
+                Add testimonial
+              </button>
+            </div>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {[...testimonials]
+                .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+                .map((item) => (
+                  <article
+                    key={item.id}
+                    className={`rounded-3xl border bg-white p-5 shadow-sm ${
+                      item.visible === false ? "border-amber-200 opacity-80" : "border-slate-200"
+                    }`}
+                  >
+                    <div className="mb-3 flex items-start justify-between gap-3">
+                      <div>
+                        <div className="mb-1 flex flex-wrap items-center gap-2">
+                          <h3 className="text-base font-extrabold text-slate-900">{item.author}</h3>
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                            Order {item.displayOrder ?? 0}
+                          </span>
+                          {item.visible === false ? (
+                            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                              Hidden
+                            </span>
+                          ) : null}
+                        </div>
+                        <p className="text-xs font-semibold text-[#0090d0]">
+                          {item.role || "Client"}
+                          {item.company ? ` · ${item.company}` : ""}
+                        </p>
+                      </div>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => openEditTestimonial(item)}
+                          className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
+                        <button
+                          onClick={() => void removeTestimonial(item)}
+                          className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="mb-3 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-amber-600">
+                      {Array.from({ length: item.rating || 5 }).map((_, index) => (
+                        <Star key={index} className="h-3.5 w-3.5 fill-current" />
+                      ))}
+                    </div>
+                    <p className="text-sm leading-relaxed text-slate-600 italic">
+                      “{item.quote}”
+                    </p>
+                  </article>
+                ))}
+            </div>
+            {testimonials.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+                <Quote className="mx-auto mb-3 h-8 w-8 text-slate-300" />
+                <p className="text-sm font-semibold text-slate-600">No testimonials yet.</p>
+                <button
+                  onClick={openCreateTestimonial}
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0090d0] px-4 py-2.5 text-sm font-bold text-white"
+                >
+                  <Plus className="h-4 w-4" />
+                  Add the first testimonial
+                </button>
+              </div>
+            ) : null}
           </section>
         ) : null}
 
@@ -2111,6 +2328,103 @@ export default function AdminDashboard() {
               className="w-full rounded-xl bg-[#0090d0] py-3 text-sm font-bold uppercase tracking-wider text-white disabled:opacity-60"
             >
               {savingCategory ? "Saving..." : "Save category"}
+            </button>
+          </form>
+        </Modal>
+      ) : null}
+
+      {testimonialModal ? (
+        <Modal
+          title={testimonialModal === "edit" ? "Edit testimonial" : "Add testimonial"}
+          onClose={() => setTestimonialModal(null)}
+        >
+          <form onSubmit={saveTestimonial} className="space-y-3">
+            <label className="block">
+              <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                Quote
+              </span>
+              <textarea
+                required
+                rows={4}
+                value={testimonialForm.quote}
+                onChange={(event) =>
+                  setTestimonialForm((form) => ({ ...form, quote: event.target.value }))
+                }
+                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                placeholder="Client feedback quote"
+              />
+            </label>
+            <Field
+              label="Author name"
+              value={testimonialForm.author}
+              onChange={(value) => setTestimonialForm((form) => ({ ...form, author: value }))}
+              required
+            />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field
+                label="Role / title"
+                value={testimonialForm.role}
+                onChange={(value) => setTestimonialForm((form) => ({ ...form, role: value }))}
+              />
+              <Field
+                label="Company"
+                value={testimonialForm.company}
+                onChange={(value) => setTestimonialForm((form) => ({ ...form, company: value }))}
+              />
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Rating (1–5)
+                </span>
+                <input
+                  type="number"
+                  min={1}
+                  max={5}
+                  value={testimonialForm.rating}
+                  onChange={(event) =>
+                    setTestimonialForm((form) => ({
+                      ...form,
+                      rating: Number(event.target.value) || 5,
+                    }))
+                  }
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Display order
+                </span>
+                <input
+                  type="number"
+                  value={testimonialForm.displayOrder}
+                  onChange={(event) =>
+                    setTestimonialForm((form) => ({
+                      ...form,
+                      displayOrder: Number(event.target.value) || 0,
+                    }))
+                  }
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm"
+                />
+              </label>
+            </div>
+            <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+              <input
+                type="checkbox"
+                checked={testimonialForm.visible}
+                onChange={(event) =>
+                  setTestimonialForm((form) => ({ ...form, visible: event.target.checked }))
+                }
+                className="h-4 w-4 rounded border-slate-300"
+              />
+              Show on website
+            </label>
+            <button
+              type="submit"
+              disabled={savingTestimonial}
+              className="w-full rounded-xl bg-[#0090d0] py-3 text-sm font-bold uppercase tracking-wider text-white disabled:opacity-60"
+            >
+              {savingTestimonial ? "Saving..." : "Save testimonial"}
             </button>
           </form>
         </Modal>

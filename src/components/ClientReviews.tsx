@@ -1,43 +1,62 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Star, Quote, Building2, CheckCircle, ArrowRight, ShieldCheck } from "lucide-react";
-import { testimonials } from "@/data/site";
+import { Star, Quote, Building2, CheckCircle, ShieldCheck } from "lucide-react";
+import type { Testimonial } from "@/lib/catalog-types";
+import { testimonials as fallbackTestimonials } from "@/data/site";
 import Reveal from "./Reveal";
+
+type ReviewCard = Pick<Testimonial, "quote" | "author" | "role" | "company" | "rating">;
+
+const fallbackReviews: ReviewCard[] = fallbackTestimonials.map((item) => ({
+  quote: item.quote,
+  author: item.author,
+  role: item.role,
+  company: item.company,
+  rating: item.rating,
+}));
 
 export default function ClientReviews() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+  const [allReviews, setAllReviews] = useState<ReviewCard[]>(fallbackReviews);
 
-  // Extended client list for a rich, diverse review carousel
-  const allReviews = [
-    ...testimonials,
-    {
-      quote:
-        "Our co-working network installed Atlanta Task Mesh 8002 chairs across 250 workstations. Outstanding durability, zero mechanical failure across 2 years of 14-hour daily shifts.",
-      author: "Vikram Malhotra",
-      role: "Operations VP",
-      company: "WorkSphere Hubs, Bangalore & Pune",
-      rating: 5,
-    },
-    {
-      quote:
-        "We procured 350+ heavy-gauge CRCA double-tier hostel beds and study tables for our residential medical academy campus. Sturdy robotic welds with zero squeaking.",
-      author: "Dr. Arvind Deshmukh",
-      role: "Dean of Administration",
-      company: "Apex Institute of Health Sciences, Nagpur",
-      rating: 5,
-    },
-  ];
-
-  // Auto-advance carousel every 4 seconds in a loop
   useEffect(() => {
-    if (isHovered) return;
+    let cancelled = false;
+    fetch("/api/testimonials", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => {
+        if (cancelled || !data?.ok || !Array.isArray(data.testimonials)) return;
+        const next = (data.testimonials as Testimonial[])
+          .filter((item) => item.visible !== false && item.quote?.trim() && item.author?.trim())
+          .map((item) => ({
+            quote: item.quote,
+            author: item.author,
+            role: item.role || "",
+            company: item.company || "",
+            rating: item.rating || 5,
+          }));
+        if (next.length > 0) setAllReviews(next);
+      })
+      .catch(() => {
+        // Keep bundled fallbacks if the API is unavailable.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isHovered || allReviews.length <= 1) return;
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % allReviews.length);
     }, 4000);
     return () => clearInterval(interval);
   }, [isHovered, allReviews.length]);
+
+  useEffect(() => {
+    if (currentIndex >= allReviews.length) setCurrentIndex(0);
+  }, [allReviews.length, currentIndex]);
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? allReviews.length - 1 : prev - 1));
@@ -47,14 +66,14 @@ export default function ClientReviews() {
     setCurrentIndex((prev) => (prev + 1) % allReviews.length);
   };
 
+  if (allReviews.length === 0) return null;
+
   return (
     <section className="py-20 lg:py-28 bg-slate-50 text-slate-900 relative border-t border-slate-200 overflow-hidden">
-      {/* Ambient background glows */}
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-sky-200/20 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
       <div className="absolute top-1/2 right-0 w-72 h-72 bg-[#0090d0]/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header & Navigation Row */}
         <Reveal variant="up" delay={50}>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
@@ -70,7 +89,6 @@ export default function ClientReviews() {
               </p>
             </div>
 
-            {/* Carousel Controls */}
             <div className="flex items-center gap-3 shrink-0">
               <span className="text-xs font-bold text-slate-500 mr-2">
                 {currentIndex + 1} / {allReviews.length}
@@ -93,17 +111,14 @@ export default function ClientReviews() {
           </div>
         </Reveal>
 
-        {/* Carousel Slider Window */}
         <div
           className="relative overflow-hidden w-full py-4"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {/* Subtle gradient side fades */}
           <div className="absolute left-0 top-0 bottom-0 w-12 md:w-24 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-12 md:w-24 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
 
-          {/* Sliding Track: Moves smoothly 1 card at a time */}
           <div
             className="flex gap-6 transition-transform duration-500 ease-in-out"
             style={{
@@ -117,7 +132,6 @@ export default function ClientReviews() {
               >
                 <div className="relative h-full flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-7 sm:p-8 shadow-sm hover:shadow-xl hover:border-[#0090d0]/40 transition duration-300">
                   <div>
-                    {/* Top Quote & Rating Row */}
                     <div className="flex items-center justify-between gap-4 mb-5">
                       <div className="h-10 w-10 rounded-2xl bg-sky-50 border border-[#0090d0]/30 flex items-center justify-center text-[#0090d0]">
                         <Quote className="h-5 w-5" />
@@ -126,28 +140,35 @@ export default function ClientReviews() {
                         {[...Array(item.rating)].map((_, i) => (
                           <Star key={i} className="h-3.5 w-3.5 fill-current" />
                         ))}
-                        <span className="ml-1 text-slate-800 text-[11px]">5.0</span>
+                        <span className="ml-1 text-slate-800 text-[11px]">
+                          {(item.rating || 5).toFixed(1)}
+                        </span>
                       </div>
                     </div>
 
-                    {/* Review Quote Body */}
                     <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-6 font-medium italic">
                       "{item.quote}"
                     </p>
                   </div>
 
-                  {/* Author & Client Meta */}
                   <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                     <div>
                       <h4 className="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-1.5">
                         {item.author}
                         <CheckCircle className="h-4 w-4 text-[#0090d0]" />
                       </h4>
-                      <p className="text-xs text-[#0090d0] font-bold mt-0.5">{item.role}</p>
-                      <p className="text-xs text-slate-500 font-medium">{item.company}</p>
+                      {item.role ? (
+                        <p className="text-xs text-[#0090d0] font-bold mt-0.5">{item.role}</p>
+                      ) : null}
+                      {item.company ? (
+                        <p className="text-xs text-slate-500 font-medium">{item.company}</p>
+                      ) : null}
                     </div>
 
-                    <div className="h-8 w-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0" title="Verified Institutional Buyer">
+                    <div
+                      className="h-8 w-8 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0"
+                      title="Verified Institutional Buyer"
+                    >
                       <ShieldCheck className="h-4 w-4" />
                     </div>
                   </div>
@@ -157,7 +178,6 @@ export default function ClientReviews() {
           </div>
         </div>
 
-        {/* Bottom Carousel Indicator & Live State */}
         <div className="flex items-center justify-between mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500 font-medium">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />

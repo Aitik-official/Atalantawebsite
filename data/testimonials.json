@@ -1,0 +1,68 @@
+[
+  {
+    "id": "testimonial-dr-rajesh-sharma",
+    "quote": "Atlanta Furniture supplied over 400 dual student benches and 60 computer lab tables for our high school campus. The structural finish and durability after 3 years of daily usage are exceptional.",
+    "author": "Dr. Rajesh Sharma",
+    "role": "Trustee & Director",
+    "company": "St. Xavier's Educational Trust, Mumbai",
+    "rating": 5,
+    "visible": true,
+    "displayOrder": 0,
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "testimonial-priya-varma",
+    "quote": "We outfitted our entire 3-story corporate office with Atlanta Director and Executive mesh chairs. Their ergonomic support has significantly improved team comfort and reduced back complaints.",
+    "author": "Priya Varma",
+    "role": "Head of Facilities & Infrastructure",
+    "company": "Apex Global Technologies",
+    "rating": 5,
+    "visible": true,
+    "displayOrder": 1,
+    "createdAt": "2024-01-02T00:00:00.000Z"
+  },
+  {
+    "id": "testimonial-sunil-gokhale",
+    "quote": "The heavy-duty 240L and 120L Atlanta wheeled dustbins are indestructible. They handle extreme weather and heavy daily waste collection in our residential township effortlessly.",
+    "author": "Sunil Gokhale",
+    "role": "Estate Manager",
+    "company": "Palms Greenfield Residency",
+    "rating": 5,
+    "visible": true,
+    "displayOrder": 2,
+    "createdAt": "2024-01-03T00:00:00.000Z"
+  },
+  {
+    "id": "testimonial-anand-mehra",
+    "quote": "We placed bulk orders for Atlanta Crystal and Arizona polymer chairs for our banquet banquet chain. Brilliant shine, lightweight yet able to handle 180kg without a wobble. Highly recommended!",
+    "author": "Anand Mehra",
+    "role": "Managing Partner",
+    "company": "Royal Heritage Banquets & Hospitality",
+    "rating": 5,
+    "visible": true,
+    "displayOrder": 3,
+    "createdAt": "2024-01-04T00:00:00.000Z"
+  },
+  {
+    "id": "testimonial-vikram-malhotra",
+    "quote": "Our co-working network installed Atlanta Task Mesh 8002 chairs across 250 workstations. Outstanding durability, zero mechanical failure across 2 years of 14-hour daily shifts.",
+    "author": "Vikram Malhotra",
+    "role": "Operations VP",
+    "company": "WorkSphere Hubs, Bangalore & Pune",
+    "rating": 5,
+    "visible": true,
+    "displayOrder": 4,
+    "createdAt": "2024-01-05T00:00:00.000Z"
+  },
+  {
+    "id": "testimonial-arvind-deshmukh",
+    "quote": "We procured 350+ heavy-gauge CRCA double-tier hostel beds and study tables for our residential medical academy campus. Sturdy robotic welds with zero squeaking.",
+    "author": "Dr. Arvind Deshmukh",
+    "role": "Dean of Administration",
+    "company": "Apex Institute of Health Sciences, Nagpur",
+    "rating": 5,
+    "visible": true,
+    "displayOrder": 5,
+    "createdAt": "2024-01-06T00:00:00.000Z"
+  }
+]

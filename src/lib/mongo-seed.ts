@@ -1,4 +1,9 @@
-import { readFallbackCategories, readFallbackEnquiries, readFallbackProducts } from "./json-store";
+import {
+  readFallbackCategories,
+  readFallbackEnquiries,
+  readFallbackProducts,
+  readFallbackTestimonials,
+} from "./json-store";
 import { getCollection, isMongoConfigured } from "./mongodb";
 
 let seedPromise: Promise<void> | null = null;
@@ -18,6 +23,7 @@ async function seedIfEmpty() {
   const products = await getCollection("products");
   const categories = await getCollection("categories");
   const enquiries = await getCollection("enquiries");
+  const testimonials = await getCollection("testimonials");
 
   await Promise.all([
     products.createIndex({ id: 1 }, { unique: true }),
@@ -26,12 +32,15 @@ async function seedIfEmpty() {
     categories.createIndex({ slug: 1 }, { unique: true }),
     enquiries.createIndex({ id: 1 }, { unique: true }),
     enquiries.createIndex({ createdAt: -1 }),
+    testimonials.createIndex({ id: 1 }, { unique: true }),
+    testimonials.createIndex({ displayOrder: 1 }),
   ]);
 
-  const [productCount, categoryCount, enquiryCount] = await Promise.all([
+  const [productCount, categoryCount, enquiryCount, testimonialCount] = await Promise.all([
     products.countDocuments(),
     categories.countDocuments(),
     enquiries.countDocuments(),
+    testimonials.countDocuments(),
   ]);
 
   if (productCount === 0) {
@@ -55,5 +64,19 @@ async function seedIfEmpty() {
   if (enquiryCount === 0) {
     const seed = await readFallbackEnquiries();
     if (seed.length) await enquiries.insertMany(seed);
+  }
+
+  if (testimonialCount === 0) {
+    const seed = await readFallbackTestimonials();
+    if (seed.length) {
+      await testimonials.insertMany(
+        seed.map((item, index) => ({
+          ...item,
+          visible: item.visible !== false,
+          displayOrder: item.displayOrder ?? index,
+          createdAt: item.createdAt || new Date().toISOString(),
+        })),
+      );
+    }
   }
 }

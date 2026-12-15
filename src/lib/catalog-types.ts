@@ -49,6 +49,29 @@ export type Enquiry = {
   createdAt: string;
 };
 
+export type Testimonial = {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  rating: number;
+  visible?: boolean;
+  displayOrder?: number;
+  createdAt: string;
+  updatedAt?: string;
+};
+
+export type TestimonialInput = {
+  quote: string;
+  author: string;
+  role?: string;
+  company?: string;
+  rating?: number;
+  visible?: boolean;
+  displayOrder?: number;
+};
+
 export type ProductInput = {
   title: string;
   category: string;
